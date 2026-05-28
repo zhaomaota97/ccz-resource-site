@@ -318,10 +318,10 @@
       </select>
       <div class="flex gap-5 flex-wrap items-start">
         <!-- 布阵网格：真实地图底 + 地形色层 + 单位 -->
-        <div>
+        <div style="flex:1 1 460px; min-width:300px; max-width:680px">
           <div class="text-slate-400 text-xs mb-1">布阵示意 ({{grid.nx}}×{{grid.ny}} 格，{{(curLevel.units||[]).length}} 单位) · 悬停格子看地形</div>
-          <svg :viewBox="`0 0 ${grid.nx*28} ${grid.ny*28}`" :width="grid.nx*28"
-               style="width:auto;max-width:100%;height:auto;display:block"
+          <svg :width="gridPx.w" :height="gridPx.h" :viewBox="`0 0 ${grid.nx*28} ${grid.ny*28}`"
+               style="display:block; max-width:100%; height:auto"
                class="bg-slate-950 rounded border border-slate-700">
             <image v-if="curTerrain" :href="`assets/images/scene/${String(levelId).padStart(3,'0')}.png`"
                    x="0" y="0" :width="grid.nx*28" :height="grid.ny*28" preserveAspectRatio="none"/>
@@ -794,6 +794,11 @@ createApp({
       return {nx, ny};
     },
     curTerrain() { return this.terrainMap[this.levelId] || null; },
+    gridPx() {
+      const nx = this.grid.nx || 1, ny = this.grid.ny || 1;
+      const s = Math.max(6, Math.min(28, 600 / nx, 680 / ny)); // px/格，整图限制在 ~600×680 内
+      return { w: Math.round(nx * s), h: Math.round(ny * s) };
+    },
     terrainLegend() {
       const tm = this.curTerrain; if (!tm) return [];
       const seen = new Set();
