@@ -317,17 +317,33 @@
         <option v-for="b in scripts.battles" :key="b.id" :value="b.id">{{b.id}} · {{b.name}}</option>
       </select>
       <div class="flex gap-5 flex-wrap items-start">
-        <!-- 布阵网格 -->
+        <!-- 布阵网格：真实地图底 + 地形色层 + 单位 -->
         <div>
-          <div class="text-slate-400 text-xs mb-1">布阵示意 ({{grid.nx}}×{{grid.ny}} 格，{{(curLevel.units||[]).length}} 单位)</div>
-          <svg :width="grid.nx*22" :height="grid.ny*22" :viewBox="`0 0 ${grid.nx*22} ${grid.ny*22}`" class="bg-slate-950 rounded border border-slate-700">
-            <g v-for="gx in grid.nx" :key="'vx'+gx"><line :x1="gx*22" y1="0" :x2="gx*22" :y2="grid.ny*22" stroke="#1e293b"/></g>
-            <g v-for="gy in grid.ny" :key="'vy'+gy"><line x1="0" :y1="gy*22" :x2="grid.nx*22" :y2="gy*22" stroke="#1e293b"/></g>
+          <div class="text-slate-400 text-xs mb-1">布阵示意 ({{grid.nx}}×{{grid.ny}} 格，{{(curLevel.units||[]).length}} 单位) · 悬停格子看地形</div>
+          <svg :viewBox="`0 0 ${grid.nx*28} ${grid.ny*28}`" :width="grid.nx*28"
+               style="width:auto;max-width:100%;height:auto;display:block"
+               class="bg-slate-950 rounded border border-slate-700">
+            <image v-if="curTerrain" :href="`assets/images/scene/${String(levelId).padStart(3,'0')}.png`"
+                   x="0" y="0" :width="grid.nx*28" :height="grid.ny*28" preserveAspectRatio="none"/>
+            <template v-if="curTerrain">
+              <g v-for="(row,cy) in curTerrain.tiles" :key="'tr'+cy">
+                <rect v-for="(id,cx) in row" :key="cx" :x="cx*28" :y="cy*28" width="28" height="28" :fill="terrainColor(id)">
+                  <title>{{terrainTip(id)}}</title>
+                </rect>
+              </g>
+            </template>
+            <g v-for="gx in grid.nx" :key="'vx'+gx"><line :x1="gx*28" y1="0" :x2="gx*28" :y2="grid.ny*28" stroke="rgba(0,0,0,.35)"/></g>
+            <g v-for="gy in grid.ny" :key="'vy'+gy"><line x1="0" :y1="gy*28" :x2="grid.nx*28" :y2="gy*28" stroke="rgba(0,0,0,.35)"/></g>
             <g v-for="(u,i) in (curLevel.units||[])" :key="i">
-              <circle :cx="u.x*22+11" :cy="u.y*22+11" r="9" :fill="sideColor(u.side)" stroke="#fff" stroke-width="1"/>
-              <text :x="u.x*22+11" :y="u.y*22+15" text-anchor="middle" font-size="9" fill="#fff">{{u.id<200?u.name.slice(0,1):''}}</text>
+              <circle :cx="u.x*28+14" :cy="u.y*28+14" r="11" :fill="sideColor(u.side)" stroke="#fff" stroke-width="1.5"/>
+              <text :x="u.x*28+14" :y="u.y*28+18" text-anchor="middle" font-size="11" fill="#fff">{{u.id<200?u.name.slice(0,1):''}}</text>
             </g>
           </svg>
+          <div v-if="curTerrain" class="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-xs text-slate-400" style="max-width:560px">
+            <span v-for="t in terrainLegend" :key="t.id" class="inline-flex items-center gap-1">
+              <i :style="{width:'11px',height:'11px',borderRadius:'2px',display:'inline-block',border:'1px solid rgba(0,0,0,.4)',background:t.color}"></i>{{t.name}}
+            </span>
+          </div>
         </div>
         <!-- 战斗地图 + 小地图 -->
         <div>
