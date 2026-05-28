@@ -1,0 +1,505 @@
+0x44274c: push ebp
+0x44274d: mov ebp, esp
+0x44274f: push ecx
+0x442750: mov dword ptr [ebp - 4], ecx
+0x442753: push 1
+0x442755: mov ecx, dword ptr [ebp - 4]
+0x442758: call 0x443120   ; -> 0x443120
+0x44275d: mov eax, dword ptr [ebp - 4]
+0x442760: mov ecx, dword ptr [ebp + 8]
+0x442763: mov dword ptr [eax], ecx
+0x442765: mov edx, dword ptr [ebp + 0xc]
+0x442768: push edx
+0x442769: call 0x449b7b   ; -> 0x449b7b
+0x44276e: add esp, 4
+0x442771: push eax
+0x442772: mov ecx, dword ptr [ebp - 4]
+0x442775: call 0x43fbd0   ; -> 0x43fbd0
+0x44277a: mov eax, dword ptr [ebp + 0xc]
+0x44277d: push eax
+0x44277e: call 0x449ae8   ; -> 0x449ae8
+0x442783: add esp, 4
+0x442786: push eax
+0x442787: mov ecx, dword ptr [ebp - 4]
+0x44278a: call 0x406670   ; -> 0x406670
+0x44278f: mov ecx, dword ptr [ebp + 0xc]
+0x442792: and ecx, 4
+0x442795: push ecx
+0x442796: mov edx, dword ptr [ebp + 0xc]
+0x442799: and edx, 8
+0x44279c: push edx
+0x44279d: mov al, byte ptr [ebp + 0x14]
+0x4427a0: push eax
+0x4427a1: mov cl, byte ptr [ebp + 0x10]
+0x4427a4: push ecx
+0x4427a5: mov ecx, dword ptr [ebp - 4]
+0x4427a8: call 0x442b03   ; -> 0x442b03
+0x4427ad: mov ecx, dword ptr [ebp + 8]
+0x4427b0: imul ecx, ecx, 0x48
+0x4427b3: add ecx, 0x4a1b68   ; <单位数组@4a1b68>
+0x4427b9: call 0x40721b   ; -> 0x40721b
+0x4427be: mov edx, dword ptr [ebp - 4]
+0x4427c1: mov dword ptr [edx + 0x10], eax
+0x4427c4: mov ecx, dword ptr [ebp + 8]
+0x4427c7: imul ecx, ecx, 0x48
+0x4427ca: add ecx, 0x4a1b68   ; <单位数组@4a1b68>
+0x4427d0: call 0x40724a   ; -> 0x40724a
+0x4427d5: mov ecx, dword ptr [ebp - 4]
+0x4427d8: mov dword ptr [ecx + 0x14], eax
+0x4427db: mov edx, dword ptr [ebp - 4]
+0x4427de: mov byte ptr [edx + 0x18], 3
+0x4427e2: mov eax, dword ptr [ebp - 4]
+0x4427e5: mov byte ptr [eax + 0x19], 3
+0x4427e9: mov ecx, dword ptr [ebp - 4]
+0x4427ec: mov byte ptr [ecx + 0x1a], 3
+0x4427f0: mov edx, dword ptr [ebp - 4]
+0x4427f3: mov byte ptr [edx + 0x1b], 3
+0x4427f7: mov eax, dword ptr [ebp - 4]
+0x4427fa: mov byte ptr [eax + 0x1c], 3
+0x4427fe: mov ecx, dword ptr [ebp - 4]
+0x442801: mov byte ptr [ecx + 0x1d], 3
+0x442805: mov edx, dword ptr [ebp - 4]
+0x442808: mov byte ptr [edx + 0x1e], 0
+0x44280c: mov eax, dword ptr [ebp + 8]
+0x44280f: push eax
+0x442810: call 0x41a190   ; -> 0x41a190
+0x442815: add esp, 4
+0x442818: test eax, eax
+0x44281a: je 0x442851
+0x44281c: push 0xff
+0x442821: push 1
+0x442823: mov ecx, dword ptr [ebp + 8]
+0x442826: imul ecx, ecx, 0x48
+0x442829: add ecx, 0x4a1b68   ; <单位数组@4a1b68>
+0x44282f: call 0x4327a0   ; -> 0x4327a0
+0x442834: push eax
+0x442835: call 0x47fab5   ; -> 0x47fab5
+0x44283a: add esp, 0xc
+0x44283d: push eax
+0x44283e: mov ecx, dword ptr [ebp + 8]
+0x442841: imul ecx, ecx, 0x48
+0x442844: add ecx, 0x4a1b68   ; <单位数组@4a1b68>
+0x44284a: call 0x443160   ; -> 0x443160
+0x44284f: jmp 0x44288a
+0x442851: push 0
+0x442853: mov ecx, dword ptr [ebp + 8]
+0x442856: imul ecx, ecx, 0x48
+0x442859: add ecx, 0x4a1b68   ; <单位数组@4a1b68>
+0x44285f: call 0x443160   ; -> 0x443160
+0x442864: push 0
+0x442866: mov ecx, dword ptr [ebp + 8]
+0x442869: imul ecx, ecx, 0x48
+0x44286c: add ecx, 0x4a1b68   ; <单位数组@4a1b68>
+0x442872: call 0x443180   ; -> 0x443180
+0x442877: push 0
+0x442879: mov ecx, dword ptr [ebp + 8]
+0x44287c: imul ecx, ecx, 0x48
+0x44287f: add ecx, 0x4a1b68   ; <单位数组@4a1b68>
+0x442885: call 0x443100   ; -> 0x443100
+0x44288a: mov esp, ebp
+0x44288c: pop ebp
+0x44288d: ret 0x10
+0x442890: push ebp
+0x442891: mov ebp, esp
+0x442893: sub esp, 0x18
+0x442896: mov dword ptr [ebp - 0x10], ecx
+0x442899: mov eax, dword ptr [ebp - 0x10]
+0x44289c: mov ecx, dword ptr [eax]
+0x44289e: imul ecx, ecx, 0x48
+0x4428a1: add ecx, 0x4a1b68   ; <单位数组@4a1b68>
+0x4428a7: mov dword ptr [ebp - 0xc], ecx
+0x4428aa: mov ecx, dword ptr [ebp - 0x10]
+0x4428ad: call 0x41df70   ; -> 0x41df70
+0x4428b2: mov byte ptr [ebp - 8], al
+0x4428b5: mov edx, dword ptr [ebp - 0x10]
+0x4428b8: cmp dword ptr [edx], 0xae
+0x4428be: jb 0x4428f2
+0x4428c0: mov ecx, 0x4b0770   ; <global 0x4b0770>
+0x4428c5: call 0x409560   ; -> 0x409560
+0x4428ca: and eax, 0xff
+0x4428cf: mov dword ptr [ebp - 0x14], eax
+0x4428d2: cmp dword ptr [ebp - 0x14], 3
+0x4428d6: ja 0x4428f2
+0x4428d8: mov eax, dword ptr [ebp - 0x14]
+0x4428db: jmp dword ptr [eax*4 + 0x4429e9]
+0x4428e2: mov byte ptr [ebp + 8], 0
+0x4428e6: jmp 0x4428f2
+0x4428e8: mov byte ptr [ebp + 8], 1
+0x4428ec: jmp 0x4428f2
+0x4428ee: mov byte ptr [ebp + 8], 2
+0x4428f2: mov cl, byte ptr [ebp + 8]
+0x4428f5: mov byte ptr [ebp - 0x18], cl
+0x4428f8: cmp byte ptr [ebp - 0x18], 0
+0x4428fc: je 0x44299a
+0x442902: cmp byte ptr [ebp - 0x18], 1
+0x442906: je 0x442913
+0x442908: cmp byte ptr [ebp - 0x18], 2
+0x44290c: je 0x442945
+0x44290e: jmp 0x44299a
+0x442913: mov edx, dword ptr [ebp - 8]
+0x442916: and edx, 0xff
+0x44291c: cmp edx, 0x26
+0x44291f: jg 0x442943
+0x442921: mov eax, dword ptr [ebp + 0xc]
+0x442924: and eax, 0xff
+0x442929: cmp eax, 0xf
+0x44292c: jl 0x442943
+0x44292e: mov cl, byte ptr [ebp - 8]
+0x442931: add cl, 1
+0x442934: mov byte ptr [ebp - 8], cl
+0x442937: mov dl, byte ptr [ebp - 8]
+0x44293a: push edx
+0x44293b: mov ecx, dword ptr [ebp - 0xc]
+0x44293e: call 0x40dff0   ; -> 0x40dff0
+0x442943: jmp 0x44299a
+0x442945: mov eax, dword ptr [ebp - 8]
+0x442948: and eax, 0xff
+0x44294d: cmp eax, 0x26
+0x442950: jg 0x44299a
+0x442952: mov ecx, dword ptr [ebp + 0xc]
+0x442955: and ecx, 0xff
+0x44295b: cmp ecx, 0x1e
+0x44295e: jl 0x442977
+0x442960: mov dl, byte ptr [ebp - 8]
+0x442963: add dl, 2
+0x442966: mov byte ptr [ebp - 8], dl
+0x442969: mov al, byte ptr [ebp - 8]
+0x44296c: push eax
+0x44296d: mov ecx, dword ptr [ebp - 0xc]
+0x442970: call 0x40dff0   ; -> 0x40dff0
+0x442975: jmp 0x44299a
+0x442977: mov ecx, dword ptr [ebp + 0xc]
+0x44297a: and ecx, 0xff
+0x442980: cmp ecx, 0xf
+0x442983: jl 0x44299a
+0x442985: mov dl, byte ptr [ebp - 8]
+0x442988: add dl, 1
+0x44298b: mov byte ptr [ebp - 8], dl
+0x44298e: mov al, byte ptr [ebp - 8]
+0x442991: push eax
+0x442992: mov ecx, dword ptr [ebp - 0xc]
+0x442995: call 0x40dff0   ; -> 0x40dff0
+0x44299a: mov cl, byte ptr [ebp + 0xc]
+0x44299d: push ecx
+0x44299e: mov ecx, dword ptr [ebp - 0xc]
+0x4429a1: call 0x40e010   ; -> 0x40e010
+0x4429a6: mov byte ptr [ebp - 4], 0
+0x4429aa: jmp 0x4429b5
+0x4429ac: mov dl, byte ptr [ebp - 4]
+0x4429af: add dl, 1
+0x4429b2: mov byte ptr [ebp - 4], dl
+0x4429b5: mov eax, dword ptr [ebp - 4]
+0x4429b8: and eax, 0xff
+0x4429bd: cmp eax, 7
+0x4429c0: jge 0x4429e3
+0x4429c2: mov ecx, dword ptr [ebp - 4]
+0x4429c5: and ecx, 0xff
+0x4429cb: push ecx
+0x4429cc: mov ecx, dword ptr [ebp - 0xc]
+0x4429cf: call 0x4089cb   ; -> 0x4089cb
+0x4429d4: push eax
+0x4429d5: mov dl, byte ptr [ebp - 4]
+0x4429d8: push edx
+0x4429d9: mov ecx, dword ptr [ebp - 0xc]
+0x4429dc: call 0x406e17   ; -> 0x406e17
+0x4429e1: jmp 0x4429ac
+0x4429e3: mov esp, ebp
+0x4429e5: pop ebp
+0x4429e6: ret 8
+0x4429e9: loop 0x442a13
+0x4429eb: inc esp
+0x4429ec: add al, ch
+0x4429ee: sub byte ptr [eax + eax - 0x12], al
+0x4429f2: sub byte ptr [eax + eax - 0x12], al
+0x4429f6: sub byte ptr [eax + eax + 0x55], al
+0x4429fa: mov ebp, esp
+0x4429fc: push ecx
+0x4429fd: mov dword ptr [ebp - 4], ecx
+0x442a00: cmp dword ptr [ebp + 0xc], 0xff
+0x442a07: je 0x442a1c
+0x442a09: cmp dword ptr [ebp + 0xc], 0x68
+0x442a0d: jae 0x442a1c
+0x442a0f: mov eax, dword ptr [ebp + 8]
+0x442a12: and eax, 0xff
+0x442a17: cmp eax, 2
+0x442a1a: jle 0x442a23
+0x442a1c: xor eax, eax
+0x442a1e: jmp 0x442ab5
+0x442a23: mov ecx, dword ptr [ebp - 4]
+0x442a26: call 0x418c90   ; -> 0x418c90
+0x442a2b: and eax, 0xff
+0x442a30: test eax, eax
+0x442a32: je 0x442a3f
+0x442a34: mov ecx, dword ptr [ebp - 4]
+0x442a37: cmp dword ptr [ecx], 0xffff
+0x442a3d: jne 0x442a43
+0x442a3f: xor eax, eax
+0x442a41: jmp 0x442ab5
+0x442a43: cmp dword ptr [ebp + 0xc], 0
+0x442a47: jne 0x442a64
+0x442a49: push 0
+0x442a4b: mov dl, byte ptr [ebp + 8]
+0x442a4e: push edx
+0x442a4f: mov eax, dword ptr [ebp - 4]
+0x442a52: mov ecx, dword ptr [eax]
+0x442a54: imul ecx, ecx, 0x48
+0x442a57: add ecx, 0x4a1b68   ; <单位数组@4a1b68>
+0x442a5d: call 0x407fe7   ; -> 0x407fe7
+0x442a62: jmp 0x442aa2
+0x442a64: cmp dword ptr [ebp + 0xc], 1
+0x442a68: jne 0x442a83
+0x442a6a: mov cl, byte ptr [ebp + 8]
+0x442a6d: push ecx
+0x442a6e: mov edx, dword ptr [ebp - 4]
+0x442a71: mov ecx, dword ptr [edx]
+0x442a73: imul ecx, ecx, 0x48
+0x442a76: add ecx, 0x4a1b68   ; <单位数组@4a1b68>
+0x442a7c: call 0x407dc4   ; -> 0x407dc4
+0x442a81: jmp 0x442aa2
+0x442a83: mov al, byte ptr [ebp + 0x10]
+0x442a86: push eax
+0x442a87: mov ecx, dword ptr [ebp + 0xc]
+0x442a8a: push ecx
+0x442a8b: mov dl, byte ptr [ebp + 8]
+0x442a8e: push edx
+0x442a8f: mov eax, dword ptr [ebp - 4]
+0x442a92: mov ecx, dword ptr [eax]
+0x442a94: imul ecx, ecx, 0x48
+0x442a97: add ecx, 0x4a1b68   ; <单位数组@4a1b68>
+0x442a9d: call 0x407dec   ; -> 0x407dec
+0x442aa2: mov ecx, dword ptr [ebp - 4]
+0x442aa5: mov edx, dword ptr [ecx]
+0x442aa7: push edx
+0x442aa8: call 0x479a01   ; -> 0x479a01
+0x442aad: add esp, 4
+0x442ab0: mov eax, 1
+0x442ab5: mov esp, ebp
+0x442ab7: pop ebp
+0x442ab8: ret 0xc
+0x442abb: push ebp
+0x442abc: mov ebp, esp
+0x442abe: push ecx
+0x442abf: mov dword ptr [ebp - 4], ecx
+0x442ac2: mov eax, dword ptr [ebp - 4]
+0x442ac5: mov cl, byte ptr [eax + 4]
+0x442ac8: push ecx
+0x442ac9: mov edx, dword ptr [ebp - 4]
+0x442acc: add edx, 6
+0x442acf: push edx
+0x442ad0: call 0x435900   ; -> 0x435900
+0x442ad5: add esp, 8
+0x442ad8: mov ecx, dword ptr [ebp - 4]
+0x442adb: call 0x43fcc9   ; -> 0x43fcc9
+0x442ae0: mov esp, ebp
+0x442ae2: pop ebp
+0x442ae3: ret 
+0x442ae4: push ebp
+0x442ae5: mov ebp, esp
+0x442ae7: push ecx
+0x442ae8: mov dword ptr [ebp - 4], ecx
+0x442aeb: push 0xff
+0x442af0: mov eax, dword ptr [ebp - 4]
+0x442af3: add eax, 6
+0x442af6: push eax
+0x442af7: call 0x435900   ; -> 0x435900
+0x442afc: add esp, 8
+0x442aff: mov esp, ebp
+0x442b01: pop ebp
+0x442b02: ret 
+0x442b03: push ebp
+0x442b04: mov ebp, esp
+0x442b06: sub esp, 0x10
+0x442b09: mov dword ptr [ebp - 0x10], ecx
+0x442b0c: lea ecx, [ebp - 4]
+0x442b0f: call 0x45f710   ; -> 0x45f710
+0x442b14: cmp dword ptr [ebp + 0x14], 0
+0x442b18: je 0x442b24
+0x442b1a: mov eax, 1
+0x442b1f: jmp 0x442bf0
+0x442b24: mov ecx, dword ptr [ebp - 0x10]
+0x442b27: call 0x418c90   ; -> 0x418c90
+0x442b2c: and eax, 0xff
+0x442b31: cmp eax, 1
+0x442b34: jne 0x442b8d
+0x442b36: push 2
+0x442b38: mov ecx, dword ptr [ebp - 0x10]
+0x442b3b: call 0x443120   ; -> 0x443120
+0x442b40: mov eax, dword ptr [ebp + 0x10]
+0x442b43: push eax
+0x442b44: mov ecx, dword ptr [ebp - 0x10]
+0x442b47: call 0x43fd34   ; -> 0x43fd34
+0x442b4c: mov cl, byte ptr [ebp + 0xc]
+0x442b4f: push ecx
+0x442b50: mov dl, byte ptr [ebp + 8]
+0x442b53: push edx
+0x442b54: lea ecx, [ebp - 8]
+0x442b57: call 0x418cd0   ; -> 0x418cd0
+0x442b5c: mov ecx, dword ptr [ebp - 0x10]
+0x442b5f: call 0x43b470   ; -> 0x43b470
+0x442b64: push eax
+0x442b65: mov ax, word ptr [ebp - 8]
+0x442b69: push eax
+0x442b6a: lea ecx, [ebp - 0xc]
+0x442b6d: push ecx
+0x442b6e: call 0x43f040   ; -> 0x43f040
+0x442b73: add esp, 0xc
+0x442b76: push eax
+0x442b77: lea ecx, [ebp - 4]
+0x442b7a: call 0x4065a0   ; -> 0x4065a0
+0x442b7f: mov dl, byte ptr [ebp - 4]
+0x442b82: mov byte ptr [ebp + 8], dl
+0x442b85: mov al, byte ptr [ebp - 3]
+0x442b88: mov byte ptr [ebp + 0xc], al
+0x442b8b: jmp 0x442bbb
+0x442b8d: mov ecx, dword ptr [ebp - 0x10]
+0x442b90: call 0x418c90   ; -> 0x418c90
+0x442b95: and eax, 0xff
+0x442b9a: cmp eax, 2
+0x442b9d: jne 0x442bbb
+0x442b9f: push 0xff
+0x442ba4: mov ecx, dword ptr [ebp - 0x10]
+0x442ba7: add ecx, 6
+0x442baa: push ecx
+0x442bab: call 0x435900   ; -> 0x435900
+0x442bb0: add esp, 8
+0x442bb3: mov ecx, dword ptr [ebp - 0x10]
+0x442bb6: call 0x43fcc9   ; -> 0x43fcc9
+0x442bbb: mov edx, dword ptr [ebp - 0x10]
+0x442bbe: mov al, byte ptr [ebp + 8]
+0x442bc1: mov byte ptr [edx + 6], al
+0x442bc4: mov ecx, dword ptr [ebp - 0x10]
+0x442bc7: mov dl, byte ptr [ebp + 0xc]
+0x442bca: mov byte ptr [ecx + 7], dl
+0x442bcd: mov eax, dword ptr [ebp - 0x10]
+0x442bd0: mov cl, byte ptr [eax + 4]
+0x442bd3: push ecx
+0x442bd4: mov edx, dword ptr [ebp - 0x10]
+0x442bd7: add edx, 6
+0x442bda: push edx
+0x442bdb: call 0x435900   ; -> 0x435900
+0x442be0: add esp, 8
+0x442be3: mov ecx, dword ptr [ebp - 0x10]
+0x442be6: call 0x43fcc9   ; -> 0x43fcc9
+0x442beb: mov eax, 1
+0x442bf0: mov esp, ebp
+0x442bf2: pop ebp
+0x442bf3: ret 0x10
+0x442bf6: push ebp
+0x442bf7: mov ebp, esp
+0x442bf9: push ecx
+0x442bfa: mov dword ptr [ebp - 4], ecx
+0x442bfd: mov eax, dword ptr [ebp - 4]
+0x442c00: mov ecx, dword ptr [eax]
+0x442c02: and ecx, 0xff
+0x442c08: mov edx, dword ptr [ebp + 8]
+0x442c0b: mov byte ptr [edx], cl
+0x442c0d: mov eax, dword ptr [ebp + 8]
+0x442c10: add eax, 1
+0x442c13: mov dword ptr [ebp + 8], eax
+0x442c16: mov ecx, dword ptr [ebp - 4]
+0x442c19: mov edx, dword ptr [ecx]
+0x442c1b: shr edx, 8
+0x442c1e: mov eax, dword ptr [ebp + 8]
+0x442c21: mov byte ptr [eax], dl
+0x442c23: mov ecx, dword ptr [ebp + 8]
+0x442c26: add ecx, 1
+0x442c29: mov dword ptr [ebp + 8], ecx
+0x442c2c: mov edx, dword ptr [ebp - 4]
+0x442c2f: mov eax, dword ptr [edx + 0x10]
+0x442c32: and eax, 0xff
+0x442c37: mov ecx, dword ptr [ebp + 8]
+0x442c3a: mov byte ptr [ecx], al
+0x442c3c: mov edx, dword ptr [ebp + 8]
+0x442c3f: add edx, 1
+0x442c42: mov dword ptr [ebp + 8], edx
+0x442c45: mov eax, dword ptr [ebp - 4]
+0x442c48: mov ecx, dword ptr [eax + 0x10]
+0x442c4b: shr ecx, 8
+0x442c4e: mov edx, dword ptr [ebp + 8]
+0x442c51: mov byte ptr [edx], cl
+0x442c53: mov eax, dword ptr [ebp + 8]
+0x442c56: add eax, 1
+0x442c59: mov dword ptr [ebp + 8], eax
+0x442c5c: mov ecx, dword ptr [ebp - 4]
+0x442c5f: mov edx, dword ptr [ecx + 0x14]
+0x442c62: and edx, 0xff
+0x442c68: mov eax, dword ptr [ebp + 8]
+0x442c6b: mov byte ptr [eax], dl
+0x442c6d: mov ecx, dword ptr [ebp + 8]
+0x442c70: add ecx, 1
+0x442c73: mov dword ptr [ebp + 8], ecx
+0x442c76: mov edx, dword ptr [ebp - 4]
+0x442c79: mov eax, dword ptr [edx + 0x14]
+0x442c7c: shr eax, 8
+0x442c7f: mov ecx, dword ptr [ebp + 8]
+0x442c82: mov byte ptr [ecx], al
+0x442c84: mov edx, dword ptr [ebp + 8]
+0x442c87: add edx, 1
+0x442c8a: mov dword ptr [ebp + 8], edx
+0x442c8d: mov eax, dword ptr [ebp + 8]
+0x442c90: mov ecx, dword ptr [ebp - 4]
+0x442c93: mov dl, byte ptr [ecx + 4]
+0x442c96: mov byte ptr [eax], dl
+0x442c98: mov eax, dword ptr [ebp + 8]
+0x442c9b: add eax, 1
+0x442c9e: mov dword ptr [ebp + 8], eax
+0x442ca1: mov ecx, dword ptr [ebp + 8]
+0x442ca4: mov edx, dword ptr [ebp - 4]
+0x442ca7: mov al, byte ptr [edx + 5]
+0x442caa: mov byte ptr [ecx], al
+0x442cac: mov ecx, dword ptr [ebp + 8]
+0x442caf: add ecx, 1
+0x442cb2: mov dword ptr [ebp + 8], ecx
+0x442cb5: mov edx, dword ptr [ebp + 8]
+0x442cb8: mov eax, dword ptr [ebp - 4]
+0x442cbb: mov cl, byte ptr [eax + 6]
+0x442cbe: mov byte ptr [edx], cl
+0x442cc0: mov edx, dword ptr [ebp + 8]
+0x442cc3: add edx, 1
+0x442cc6: mov dword ptr [ebp + 8], edx
+0x442cc9: mov eax, dword ptr [ebp + 8]
+0x442ccc: mov ecx, dword ptr [ebp - 4]
+0x442ccf: mov dl, byte ptr [ecx + 7]
+0x442cd2: mov byte ptr [eax], dl
+0x442cd4: mov eax, dword ptr [ebp + 8]
+0x442cd7: add eax, 1
+0x442cda: mov dword ptr [ebp + 8], eax
+0x442cdd: mov ecx, dword ptr [ebp + 8]
+0x442ce0: mov edx, dword ptr [ebp - 4]
+0x442ce3: mov al, byte ptr [edx + 9]
+0x442ce6: mov byte ptr [ecx], al
+0x442ce8: mov ecx, dword ptr [ebp + 8]
+0x442ceb: add ecx, 1
+0x442cee: mov dword ptr [ebp + 8], ecx
+0x442cf1: mov edx, dword ptr [ebp + 8]
+0x442cf4: mov eax, dword ptr [ebp - 4]
+0x442cf7: mov cl, byte ptr [eax + 0xa]
+0x442cfa: mov byte ptr [edx], cl
+0x442cfc: mov edx, dword ptr [ebp + 8]
+0x442cff: add edx, 1
+0x442d02: mov dword ptr [ebp + 8], edx
+0x442d05: mov eax, dword ptr [ebp + 8]
+0x442d08: mov ecx, dword ptr [ebp - 4]
+0x442d0b: mov dl, byte ptr [ecx + 8]
+0x442d0e: mov byte ptr [eax], dl
+0x442d10: mov eax, dword ptr [ebp + 8]
+0x442d13: add eax, 1
+0x442d16: mov dword ptr [ebp + 8], eax
+0x442d19: mov ecx, dword ptr [ebp + 8]
+0x442d1c: mov edx, dword ptr [ebp - 4]
+0x442d1f: mov al, byte ptr [edx + 0xb]
+0x442d22: mov byte ptr [ecx], al
+0x442d24: mov ecx, dword ptr [ebp + 8]
+0x442d27: add ecx, 1
+0x442d2a: mov dword ptr [ebp + 8], ecx
+0x442d2d: mov edx, dword ptr [ebp + 8]
+0x442d30: mov eax, dword ptr [ebp - 4]
+0x442d33: mov cl, byte ptr [eax + 0xc]
+0x442d36: mov byte ptr [edx], cl
+0x442d38: mov edx, dword ptr [ebp + 8]
+0x442d3b: add edx, 1
+0x442d3e: mov dword ptr [ebp + 8], edx
+0x442d41: mov eax, dword ptr [ebp + 8]
+0x442d44: mov ecx, dword ptr [ebp - 4]
+0x442d47: mov dl, byte ptr [ecx + 0xd]
+0x442d4a: mov byte ptr [eax], dl
