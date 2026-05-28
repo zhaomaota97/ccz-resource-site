@@ -44,6 +44,7 @@
   /* 骨架屏 */
   @keyframes shimmer{ 0%{background-position:-400px 0;} 100%{background-position:400px 0;} }
   .skeleton{ background:linear-gradient(90deg,#1e293b 25%,#334155 50%,#1e293b 75%); background-size:800px 100%; animation:shimmer 1.4s infinite linear; border-radius:8px; }
+  .pxl{ image-rendering:pixelated; }
   /* 导航按钮微光 */
   .nav-btn.active{ box-shadow:0 4px 14px rgba(244,63,94,.4); }
   /* 卡片 */
@@ -123,7 +124,7 @@
               :class="expanded===tab+r.id ? 'bg-rose-500/10' : ''">
               <td v-for="c in cur.cols" :key="c.k" class="px-3 py-1.5 whitespace-nowrap">
                 <img v-if="c.img" :src="c.img(r)" :class="c.cls" class="bg-black border border-slate-700"
-                  @error="$event.target.style.visibility='hidden'">
+                  @load="$event.target.style.visibility=''" @error="$event.target.style.visibility='hidden'">
                 <span v-else-if="c.badge" class="px-2 py-0.5 rounded text-xs" :class="c.color(r[c.k])">{{c.fmt(r[c.k],r)}}</span>
                 <template v-else-if="c.bar">{{r[c.k]}}<span class="inline-block h-3 ml-1 bg-rose-500 rounded-sm align-middle"
                   :style="{width:Math.max(2,r[c.k]/c.bar*70)+'px'}"></span></template>
@@ -267,7 +268,7 @@
     <!-- 单位动画播放器 -->
     <section v-else-if="tab==='anim'" key="anim" class="anim-in">
       <h2 class="page-title text-xl font-bold mb-1">单位动画</h2>
-      <p class="text-slate-500 text-xs mb-3">精灵图逐帧播放。移动 11帧 / 攻击 12帧 / 特技 5帧（方形帧），含多朝向与动作姿态</p>
+      <p class="text-slate-500 text-xs mb-3">精灵图逐帧播放，可选<b class="text-amber-400">朝向</b>（下/上/左/右，右=左镜像）按方向正确播放；选「全部」看整张表。移动 11帧 / 攻击 12帧 / 特技 5帧。<span class="text-slate-600">编号旁<span class="text-amber-300">琥珀色标签</span>= 该图归属的武将/兵种（逆向 Ekd5.exe 所得，详见 <code class="text-rose-300">战斗立绘映射_逆向.md</code>）。</span></p>
       <div class="flex gap-2 mb-3 flex-wrap items-center">
         <button v-for="t in animTypes" :key="t.k" @click="anim.type=t.k;loadAnim()"
           class="px-3 py-1.5 rounded text-sm" :class="anim.type===t.k?'bg-rose-500 text-white':'bg-slate-700 hover:bg-slate-600'">{{t.label}}</button>
@@ -277,6 +278,14 @@
           class="w-16 px-2 py-1 rounded bg-slate-700 border border-slate-600 text-sm text-center outline-none">
         <button @click="anim.id=Math.min(curAnimType.max,anim.id+1);loadAnim()" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-sm">▶</button>
         <span class="text-slate-500 text-xs">(0–{{curAnimType.max}})</span>
+        <span v-if="curOwner" class="ml-2 px-2 py-1 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-sm font-medium">{{curOwner}}</span>
+      </div>
+      <!-- 朝向选择（仅移动/攻击有方向帧；右=左镜像）-->
+      <div class="flex gap-2 mb-3 flex-wrap items-center">
+        <span class="text-slate-500 text-sm">朝向</span>
+        <button v-for="d in dirOptions" :key="d" @click="setDir(d)"
+          class="px-3 py-1 rounded text-sm" :class="anim.dir===d?'bg-amber-500 text-slate-900 font-semibold':'bg-slate-700 hover:bg-slate-600'">{{d}}</button>
+        <span class="text-slate-500 text-xs ml-1">{{animDirSets[anim.type] ? '（本帧组：'+curSeq.list.join(',')+(curSeq.flip?' 镜像':'')+'）' : '此类型无朝向，播放整表'}}</span>
       </div>
       <div class="flex gap-6 flex-wrap items-start">
         <!-- 动画画布 -->
@@ -284,10 +293,10 @@
           <canvas ref="animCanvas" class="bg-slate-950 rounded border border-slate-700" style="image-rendering:pixelated"></canvas>
           <div class="flex items-center gap-2 mt-2 text-sm">
             <button @click="anim.playing=!anim.playing" class="px-3 py-1 rounded bg-slate-700 hover:bg-slate-600 w-16">{{anim.playing?'⏸ 暂停':'▶ 播放'}}</button>
-            <span class="text-slate-400">帧 {{anim.frame+1}}/{{anim.frames}}</span>
+            <span class="text-slate-400">帧 {{anim.step+1}}/{{curSeq.list.length}}（表#{{curSeq.list[anim.step]}}）</span>
           </div>
           <div class="flex items-center gap-2 mt-2 text-xs text-slate-400">
-            <span>帧</span><input type="range" min="0" :max="anim.frames-1" v-model.number="anim.frame" @input="anim.playing=false;drawAnim()" class="w-40">
+            <span>帧</span><input type="range" min="0" :max="curSeq.list.length-1" v-model.number="anim.step" @input="anim.playing=false;drawAnim()" class="w-40">
             <span class="ml-2">速度</span><input type="range" min="1" max="15" v-model.number="anim.fps" class="w-24"><span>{{anim.fps}}fps</span>
           </div>
         </div>
@@ -497,6 +506,16 @@ const FIELD_CN = {id:'序号',name:'名称',
   target:'目标',effarea:'效果范围',mp_cost:'MP消耗',unknown_10:'未知字节10',
   storage_unit:'存储武将',business_unit:'营业武将'};
 const TERRAIN = ['平地','山地','树林','村庄','城池','鹿砦','兵营','宝物库','关隘','大殿','城墙','城门','码头','水面','沙漠','沼泽','雪地','桥梁','栈道','悬崖'];
+// 27 个地形 id 的半透明配色（叠在 scene 图上）；20-26 暂用近似色，>26 特殊值兜底品红
+const TERRAIN_COLORS = [
+  'rgba(120,180,90,.42)','rgba(150,120,80,.5)','rgba(40,110,55,.5)','rgba(205,170,95,.45)',
+  'rgba(185,180,170,.5)','rgba(150,90,70,.5)','rgba(175,80,70,.5)','rgba(205,165,60,.5)',
+  'rgba(140,120,100,.5)','rgba(195,185,150,.5)','rgba(110,110,122,.55)','rgba(135,110,85,.55)',
+  'rgba(85,140,185,.5)','rgba(65,120,205,.48)','rgba(215,195,120,.42)','rgba(85,110,70,.5)',
+  'rgba(228,232,242,.5)','rgba(150,120,90,.55)','rgba(165,135,95,.55)','rgba(120,100,85,.55)',
+  'rgba(170,150,120,.45)','rgba(150,150,160,.45)','rgba(130,160,150,.45)','rgba(160,140,170,.45)',
+  'rgba(140,170,130,.45)','rgba(170,160,130,.45)','rgba(150,140,150,.45)'
+];
 const faceIdx = i => i>0 ? i+7 : 0;
 const pmapIdx = i => i*2;
 const pad = i => String(i).padStart(3,'0');
@@ -513,7 +532,7 @@ createApp({
       D:{}, T:{}, loaded:false, tab:'home', q:'', sortK:'', sortAsc:true, expanded:null, gal:'face', preview:null, textCat:'stage_names',
       scrolled:false, showTop:false, previewIdx:-1, previewList:null,
       audioGroups:[], audioGroup:'bgm', videos:[],
-      scripts:{battles:[],story:[]}, scriptKind:'battles', scriptId:0, levelId:0, states:[], showOps:true, duels:{}, duelIndexOpen:false,
+      scripts:{battles:[],story:[]}, scriptKind:'battles', scriptId:0, levelId:0, states:[], showOps:true, duels:{}, duelIndexOpen:false, terrainMap:{},
       mechanics:[
         {t:'物理攻击伤害', tag:'rev', addr:'0x43bd2c', lines:[
           '攻≥防：伤害 = 攻击方等级 + 25 + (攻击力 − 防御力) ÷ 2',
@@ -631,7 +650,16 @@ createApp({
           '逆向法：capstone反汇编.text → 提字符串VA → xref(push imm32=0x68)定位引用'],
          note:'这些是反汇编的字符串/数据结构锚点，复刻者想自行验证或深挖时的入口。完整笔记见 tools/reverse/逆向笔记.md，工具见 tools/reverse/(disasm.py/xref.py/extract_strings.py)。'},
       ],
-      anim:{type:'mov', id:0, frame:0, frames:1, fw:48, playing:true, fps:6},
+      anim:{type:'mov', id:0, frame:0, frames:1, fw:48, playing:true, fps:6, dir:'下', step:0},
+      spriteOwners:{},   // sprite编号 -> 归属(武将/兵种)，逆向 Ekd5.exe 所得，见 战斗立绘映射_逆向.md
+      spriteMap:{},      // 武将/兵种 -> 战斗 sprite (battle_sprite_map.json)
+      // 各朝向对应的帧序号（按逐帧目视解码；ROM 未记录映射）
+      // mov(11帧): 下0,1 上2,3 左4,5(右=左镜像) 6,7,8姿态 9,10倒下
+      // atk(12帧): 下0-3 上4-7 左8-11(右=左镜像)
+      animDirSets:{
+        mov:{ '下':[0,1], '上':[2,3], '左':[4,5], '右':[4,5] },
+        atk:{ '下':[0,1,2,3], '上':[4,5,6,7], '左':[8,9,10,11], '右':[8,9,10,11] },
+      },
       animTypes:[
         {k:'mov',label:'移动',dir:'unit_mov',mode:'strip',max:150},
         {k:'atk',label:'攻击',dir:'unit_atk',mode:'strip',max:150},
@@ -650,6 +678,7 @@ createApp({
           {k:'hp',t:'HP'},{k:'mp',t:'MP'},{k:'critical',t:'暴击'},
           {k:'face',t:'头像',img:r=>faceSrc(r.face),cls:'w-12 h-[60px]'},
           {k:'pmapobj',t:'R形象',img:r=>pmapSrc(r.pmapobj),cls:'w-12 h-16 object-top object-cover'},
+          {k:'_bsp',t:'战斗',img:r=>unitBSpriteSrc(r.id),cls:'w-12 h-12 object-top object-cover pxl'},
         ]},
         items:{label:'物品',note:'25字节/条',search:r=>r.name,cols:[
           {k:'id',t:'序号'},{k:'name',t:'名称'},{k:'type',t:'类别',fmt:v=>ITEM_T[v]??v},
@@ -662,6 +691,7 @@ createApp({
           {k:'hitarea',t:'攻击范围',img:r=>hitareaSrc(r.hitarea),cls:'w-16 h-16'},
           {k:'attack',t:'攻击',bar:8},{k:'defense',t:'防御',bar:8},{k:'magic_attack',t:'精神',bar:8},
           {k:'critical',t:'爆发',bar:8},{k:'morale',t:'士气',bar:8},{k:'hp_base',t:'HP基'},{k:'mp_base',t:'MP基'},
+          {k:'_bsp',t:'战斗立绘',img:r=>forceBSpriteSrc(r.id),cls:'w-12 h-12 object-top object-cover pxl'},
         ]},
         magics:{label:'法术',note:'70字节/条 · 图标取自 Mgcicon.dll · 射程/效果范围为格子示意图 · 演出动画见点开行的链接',search:r=>r.name,cols:[
           {k:'id',t:'序号'},
@@ -716,6 +746,20 @@ createApp({
     },
     curAnimType() { return this.animTypes.find(t=>t.k===this.anim.type) || this.animTypes[0]; },
     animDir() { return this.curAnimType.dir; },
+    // 当前 sprite 编号的归属(武将/兵种)；mov/atk/spc 三套共用同一编号体系
+    curOwner() {
+      if (!['mov','atk','spc'].includes(this.anim.type)) return '';
+      const o = this.spriteOwners[this.anim.id];
+      return o && o.label ? o.label : '';
+    },
+    dirOptions() { return this.animDirSets[this.anim.type] ? ['下','上','左','右','全部'] : ['全部']; },
+    curSeq() {
+      const total = this.anim.frames || 1;
+      const sets = this.animDirSets[this.anim.type];
+      const d = this.anim.dir;
+      if (sets && sets[d]) return { list: sets[d].filter(i=>i<total), flip: d==='右' };
+      return { list: Array.from({length: total}, (_,i)=>i), flip: false };  // 全部/非朝向类型
+    },
     curLevel() { return (this.scripts.battles||[]).find(b=>b.id===this.levelId) || {units:[],texts:[]}; },
     curShop() {
       const s = (this.D.shops||[]).find(x=>x.id===this.levelId);
@@ -726,10 +770,19 @@ createApp({
       return { boss:unitName(s.business_unit), keeper:unitName(s.storage_unit), equip:eq, cons:co };
     },
     grid() {
+      const tm = this.terrainMap[this.levelId];
+      if (tm) return { nx: tm.w, ny: tm.h };
       const us = this.curLevel.units||[];
       const nx = us.length ? Math.max(...us.map(u=>u.x))+2 : 16;
       const ny = us.length ? Math.max(...us.map(u=>u.y))+2 : 16;
       return {nx, ny};
+    },
+    curTerrain() { return this.terrainMap[this.levelId] || null; },
+    terrainLegend() {
+      const tm = this.curTerrain; if (!tm) return [];
+      const seen = new Set();
+      for (const row of tm.tiles) for (const id of row) seen.add(id);
+      return [...seen].sort((a,b)=>a-b).map(id=>({ id, name:this.terrainName(id), color:this.terrainColor(id) }));
     },
     levelEvents() {
       return (this.curLevel.texts||[]).filter(x=>this.classify(x)==='event').map(x=>x.t);
@@ -756,6 +809,7 @@ createApp({
         else if (g.dir==='pmapobj' && pmap[num]) { label=pmap[num].join('/'); named=true; }
         else if (g.dir==='item') { const it=items.find(x=>x.icon===num); if(it){label=it.name;named=true;} }
         else if (g.dir==='magic_icon') { const m=magics.find(x=>x.icon+100===num); if(m){label=m.name;named=true;} }
+        else if (g.dir==='unit_mov'||g.dir==='unit_atk'||g.dir==='unit_spc') { const o=this.spriteOwners[num]; if(o&&o.label){ label='#'+num+' '+o.label.replace(/^(武将|兵种): /,''); named=true; } }
         else label='#'+label;
         return {file:fn, label, named};
       });
@@ -804,9 +858,26 @@ createApp({
     galSrc(file){ return `assets/images/${this.curGal.dir}/${file}`; },
     audioSrc(file){ return `assets/${this.curAudio.dir}/${encodeURIComponent(file)}`; },
     sideColor(s){ return ['#3b82f6','#ef4444','#f59e0b','#10b981','#a855f7'][s] || '#94a3b8'; },
+    terrainName(id){ return TERRAIN[id] || ('地形#'+id); },
+    terrainColor(id){ return TERRAIN_COLORS[id] || 'rgba(230,80,200,.4)'; },
+    terrainTip(id){
+      const name = this.terrainName(id);
+      const t = (this.D.terrains||[]).find(x=>x.id===id);
+      if (!t) return name;
+      const i = 3; // 轻步兵 作代表兵种
+      const def = (t.defense_mods||[])[i];
+      const mv = (t.movecost_mods||[])[i];
+      const mvs = (mv===255 || mv===undefined) ? '不可通行' : mv;
+      return `${name}（轻步兵 防御${def} 移动${mvs}）`;
+    },
+    setDir(d){ this.anim.dir = d; this.anim.step = 0; this.$nextTick(()=>this.drawAnim()); },
     loadAnim(){
       const t = this.curAnimType;
       this.anim.id = Math.max(0, Math.min(t.max, this.anim.id||0));
+      this.anim.step = 0;
+      // 切到无朝向类型时回退到「全部」，否则保证 dir 合法
+      if (!this.animDirSets[this.anim.type]) this.anim.dir = '全部';
+      else if (!['下','上','左','右','全部'].includes(this.anim.dir)) this.anim.dir = '下';
       if (t.mode==='files') {           // 多文件序列（Mcall 演出，每帧一个文件，按组）
         const grp = String(this.anim.id).padStart(2,'0');
         const g = this.manifestGals.find(x=>x.key===t.dir);
@@ -827,15 +898,20 @@ createApp({
     drawAnim(){
       const c=this.$refs.animCanvas; if(!c) return;
       const ctx=c.getContext('2d'); ctx.imageSmoothingEnabled=false;
+      const seq=this.curSeq;
+      const idx=seq.list[Math.min(this.anim.step, seq.list.length-1)] || 0;
       if (this._aframes) {              // 多文件：整帧画
-        const im=this._aframes[this.anim.frame]; if(!im||!im.complete||!im.width) return;
+        const im=this._aframes[idx]; if(!im||!im.complete||!im.width) return;
         c.width=im.width; c.height=im.height;
         ctx.clearRect(0,0,c.width,c.height); ctx.drawImage(im,0,0);
-      } else if (this._astrip && this._astrip.complete && this._astrip.width) {  // 竖排：切方形帧放大4x
+      } else if (this._astrip && this._astrip.complete && this._astrip.width) {  // 竖排：切方形帧放大4x，右向镜像
         const fw=this.anim.fw, scale=4;
         c.width=fw*scale; c.height=fw*scale;
         ctx.clearRect(0,0,c.width,c.height);
-        ctx.drawImage(this._astrip, 0, this.anim.frame*fw, fw, fw, 0,0, fw*scale, fw*scale);
+        ctx.save();
+        if (seq.flip){ ctx.translate(c.width,0); ctx.scale(-1,1); }
+        ctx.drawImage(this._astrip, 0, idx*fw, fw, fw, 0,0, fw*scale, fw*scale);
+        ctx.restore();
       }
     },
     classify(x){
@@ -853,11 +929,15 @@ createApp({
       return 'line';
     },
     detailImgs(r){
+      const bsp='width:96px;height:96px;object-fit:cover;object-position:top;image-rendering:pixelated';
       if(this.tab==='units') return [
         {label:'头像',src:faceSrc(r.face),style:'width:96px;height:120px'},
-        {label:'R形象',src:pmapSrc(r.pmapobj),style:'width:72px;height:96px;object-fit:cover;object-position:top'}];
+        {label:'R形象',src:pmapSrc(r.pmapobj),style:'width:72px;height:96px;object-fit:cover;object-position:top'},
+        {label:'战斗立绘 #'+(unitBSpriteNum(r.id)??'?'),src:unitBSpriteSrc(r.id),style:bsp}];
       if(this.tab==='items') return [{label:'图标',src:`assets/images/item/${pad(r.icon)}.png`,style:'width:64px;height:64px'}];
-      if(this.tab==='forces') return [{label:'攻击范围 hitarea（蓝=自身，红=可瞄准/攻击的格子）',src:hitareaSrc(r.hitarea),style:'width:128px;height:128px'}];
+      if(this.tab==='forces') return [
+        {label:'攻击范围 hitarea（蓝=自身，红=可瞄准/攻击的格子）',src:hitareaSrc(r.hitarea),style:'width:128px;height:128px'},
+        {label:'战斗立绘 #'+(forceBSpriteNum(r.id)??'?')+'（杂兵·首阵营色）',src:forceBSpriteSrc(r.id),style:bsp}];
       if(this.tab==='magics') return [
         {label:'图标',src:magicIconSrc(r.icon),style:'width:48px;height:48px'},
         {label:'射程',src:hitareaSrc(r.hitarea),style:'width:96px;height:96px'},
@@ -902,6 +982,7 @@ createApp({
   mounted() {
     // 恢复上次浏览的页签
     try{ const t=localStorage.getItem('ccz_tab'); if(t) this.tab=t; }catch(e){}
+    if (this.tab==='anim') this.$nextTick(()=>this.loadAnim());
     // 滚动监听：导航阴影 + 回到顶部按钮
     const onScroll=()=>{ this.scrolled=window.scrollY>8; this.showTop=window.scrollY>600; };
     window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
@@ -922,7 +1003,7 @@ createApp({
       if (this.tab!=='anim' || !this.anim.playing) return;
       if (++this._acc >= 30/this.anim.fps) { this._acc=0;
         const ready = this._aframes ? this._aframes.length>0 : (this._astrip && this._astrip.complete && this._astrip.width);
-        if (ready) { this.anim.frame=(this.anim.frame+1)%this.anim.frames; this.drawAnim(); }
+        if (ready) { const len=this.curSeq.list.length||1; this.anim.step=(this.anim.step+1)%len; this.drawAnim(); }
       }
     }, 1000/30);
     const _v = '?v=' + Date.now();   // 绕过浏览器缓存，普通刷新即取最新数据
@@ -930,13 +1011,21 @@ createApp({
     fetch('data/manifest.json'+_v).then(r=>r.json()).then(m=>{ this.manifestGals=m.galleries; this.audioGroups=m.audio||[]; this.videos=m.video||[]; if(!this.gal||!m.galleries.find(g=>g.key===this.gal)) this.gal=m.galleries[0]?.key; });
     fetch('data/text.json'+_v).then(r=>r.json()).then(t=>{ this.T=t; });
     fetch('data/scripts.json'+_v).then(r=>r.json()).then(s=>{ this.scripts=s; this.scriptId=s.battles[0]?.id||0; this.levelId=s.battles[0]?.id||0; });
+    fetch('data/terrain_map.json'+_v).then(r=>r.json()).then(t=>{ this.terrainMap=t; }).catch(()=>{});
     fetch('data/duels.json'+_v).then(r=>r.json()).then(d=>{ this.duels=d; });
     fetch('data/states.json'+_v).then(r=>r.json()).then(s=>{ this.states=s; }).catch(()=>{});
+    fetch('data/sprite_owners.json'+_v).then(r=>r.json()).then(s=>{ this.spriteOwners=s; }).catch(()=>{});
+    fetch('data/battle_sprite_map.json'+_v).then(r=>r.json()).then(s=>{ this.spriteMap=s; window._spriteMap=s; this.$forceUpdate(); }).catch(()=>{});
   },
 }).mount('#app');
 
 function faceSrc(i){ return `assets/images/face/${pad(faceIdx(i))}.png`; }
 function pmapSrc(i){ return `assets/images/pmapobj/${pad(pmapIdx(i))}.png`; }
+// 战斗立绘(unit_mov)：武将取其专属图，兵种按 forceTable 取图(K<34三色取首色)
+function unitBSpriteNum(uid){ const m=window._spriteMap; if(!m||!m.units)return null; const u=m.units.find(x=>x.id===uid); return (u&&u.sprites&&u.sprites.length)?u.sprites[0]:null; }
+function unitBSpriteSrc(uid){ const n=unitBSpriteNum(uid); return n==null?'':`assets/images/unit_mov/${pad(n)}.png`; }
+function forceBSpriteNum(fid){ const m=window._spriteMap; if(!m||!m.forceTable)return null; const K=m.forceTable[fid]; return (K==null)?null:(K<34?K*3:K+68); }
+function forceBSpriteSrc(fid){ const n=forceBSpriteNum(fid); return n==null?'':`assets/images/unit_mov/${pad(n)}.png`; }
 function magicIconSrc(i){ return `assets/images/magic_icon/${pad(i+100)}.png`; }
 function hitareaSrc(i){ return `assets/images/hitarea/${pad(i)}.png`; }
 function effareaSrc(i){ return `assets/images/effarea/${pad(i)}.png`; }
