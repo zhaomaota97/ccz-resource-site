@@ -1,0 +1,712 @@
+[
+{
+"id": 0,
+"handler": null,
+"strings": [],
+"calls": []
+},
+{
+"id": 1,
+"handler": null,
+"strings": [],
+"calls": []
+},
+{
+"id": 2,
+"handler": "0x411fdc",
+"strings": [],
+"calls": []
+},
+{
+"id": 3,
+"handler": "0x4112df",
+"strings": [],
+"calls": []
+},
+{
+"id": 4,
+"handler": "0x411748",
+"strings": [
+"可以吗？"
+],
+"calls": []
+},
+{
+"id": 5,
+"handler": "0x4117a1",
+"strings": [],
+"calls": []
+},
+{
+"id": 6,
+"handler": "0x415b45",
+"strings": [],
+"calls": []
+},
+{
+"id": 7,
+"handler": "0x415c46",
+"strings": [],
+"calls": []
+},
+{
+"id": 8,
+"handler": "0x41431e",
+"strings": [],
+"calls": []
+},
+{
+"id": 9,
+"handler": "0x415b0f",
+"strings": [],
+"calls": []
+},
+{
+"id": 10,
+"handler": "0x415ad7",
+"strings": [],
+"calls": []
+},
+{
+"id": 11,
+"handler": "0x4142b2",
+"strings": [],
+"calls": []
+},
+{
+"id": 12,
+"handler": "0x4143a4",
+"strings": [],
+"calls": []
+},
+{
+"id": 13,
+"handler": "0x4143ae",
+"strings": [],
+"calls": []
+},
+{
+"id": 14,
+"handler": "0x415890",
+"strings": [],
+"calls": []
+},
+{
+"id": 15,
+"handler": "0x4158af",
+"strings": [],
+"calls": []
+},
+{
+"id": 16,
+"handler": "0x41590d",
+"strings": [
+"那么小老儿告辞了。"
+],
+"calls": [
+"单位行动序列",
+"发命令",
+"自动命令序列",
+"设置当前单位"
+]
+},
+{
+"id": 17,
+"handler": "0x415c67",
+"strings": [],
+"calls": []
+},
+{
+"id": 18,
+"handler": "0x411db9",
+"strings": [],
+"calls": []
+},
+{
+"id": 19,
+"handler": "0x411fa5",
+"strings": [],
+"calls": []
+},
+{
+"id": 20,
+"handler": "0x413661",
+"strings": [],
+"calls": [
+"发命令",
+"读单位标志"
+]
+},
+{
+"id": 21,
+"handler": "0x413911",
+"strings": [],
+"calls": [
+"读单位标志"
+]
+},
+{
+"id": 22,
+"handler": "0x413a5a",
+"strings": [],
+"calls": []
+},
+{
+"id": 23,
+"handler": "0x413ab4",
+"strings": [],
+"calls": []
+},
+{
+"id": 24,
+"handler": "0x413b07",
+"strings": [],
+"calls": []
+},
+{
+"id": 25,
+"handler": "0x413bd1",
+"strings": [],
+"calls": []
+},
+{
+"id": 26,
+"handler": "0x413c0e",
+"strings": [
+"胜利条件",
+"限制回合数"
+],
+"calls": []
+},
+{
+"id": 27,
+"handler": "0x413c56",
+"strings": [],
+"calls": []
+},
+{
+"id": 28,
+"handler": "0x413ebd",
+"strings": [],
+"calls": []
+},
+{
+"id": 29,
+"handler": "0x413ee2",
+"strings": [],
+"calls": []
+},
+{
+"id": 30,
+"handler": "0x413ef1",
+"strings": [],
+"calls": []
+},
+{
+"id": 31,
+"handler": "0x414257",
+"strings": [],
+"calls": []
+},
+{
+"id": 32,
+"handler": "0x416fd8",
+"strings": [],
+"calls": []
+},
+{
+"id": 33,
+"handler": "0x413efb",
+"strings": [],
+"calls": []
+},
+{
+"id": 34,
+"handler": "0x4121ed",
+"strings": [],
+"calls": []
+},
+{
+"id": 35,
+"handler": "0x4157b4",
+"strings": [],
+"calls": []
+},
+{
+"id": 36,
+"handler": "0x41581c",
+"strings": [],
+"calls": []
+},
+{
+"id": 37,
+"handler": "0x411b50",
+"strings": [],
+"calls": []
+},
+{
+"id": 38,
+"handler": "0x411c36",
+"strings": [],
+"calls": []
+},
+{
+"id": 39,
+"handler": "0x413d13",
+"strings": [],
+"calls": []
+},
+{
+"id": 40,
+"handler": "0x414361",
+"strings": [],
+"calls": []
+},
+{
+"id": 41,
+"handler": "0x417143",
+"strings": [],
+"calls": []
+},
+{
+"id": 42,
+"handler": "0x4171ff",
+"strings": [],
+"calls": []
+},
+{
+"id": 43,
+"handler": "0x4172bb",
+"strings": [],
+"calls": []
+},
+{
+"id": 44,
+"handler": "0x417315",
+"strings": [],
+"calls": []
+},
+{
+"id": 45,
+"handler": "0x4119e7",
+"strings": [],
+"calls": []
+},
+{
+"id": 46,
+"handler": "0x411a54",
+"strings": [],
+"calls": []
+},
+{
+"id": 47,
+"handler": "0x413652",
+"strings": [],
+"calls": []
+},
+{
+"id": 48,
+"handler": "0x413010",
+"strings": [],
+"calls": []
+},
+{
+"id": 49,
+"handler": "0x41311c",
+"strings": [],
+"calls": []
+},
+{
+"id": 50,
+"handler": "0x4132d4",
+"strings": [],
+"calls": [
+"命令"
+]
+},
+{
+"id": 51,
+"handler": "0x4134c9",
+"strings": [],
+"calls": []
+},
+{
+"id": 52,
+"handler": "0x413567",
+"strings": [],
+"calls": []
+},
+{
+"id": 53,
+"handler": "0x4135de",
+"strings": [],
+"calls": []
+},
+{
+"id": 54,
+"handler": "0x4112e9",
+"strings": [],
+"calls": []
+},
+{
+"id": 55,
+"handler": "0x4118d4",
+"strings": [],
+"calls": []
+},
+{
+"id": 56,
+"handler": "0x412006",
+"strings": [],
+"calls": [
+"随机"
+]
+},
+{
+"id": 57,
+"handler": "0x414b62",
+"strings": [
+"学会了策略「"
+],
+"calls": [
+"命令"
+]
+},
+{
+"id": 58,
+"handler": "0x4149f7",
+"strings": [],
+"calls": []
+},
+{
+"id": 59,
+"handler": "0x4148fe",
+"strings": [],
+"calls": []
+},
+{
+"id": 60,
+"handler": "0x415cbf",
+"strings": [],
+"calls": []
+},
+{
+"id": 61,
+"handler": "0x4143c2",
+"strings": [
+"得到了",
+"仓库已满。"
+],
+"calls": [
+"命令"
+]
+},
+{
+"id": 62,
+"handler": "0x416319",
+"strings": [
+"得到了"
+],
+"calls": []
+},
+{
+"id": 63,
+"handler": "0x411652",
+"strings": [],
+"calls": []
+},
+{
+"id": 64,
+"handler": "0x4116ee",
+"strings": [],
+"calls": []
+},
+{
+"id": 65,
+"handler": "0x41149d",
+"strings": [],
+"calls": []
+},
+{
+"id": 66,
+"handler": "0x411d63",
+"strings": [],
+"calls": []
+},
+{
+"id": 67,
+"handler": "0x411d8e",
+"strings": [],
+"calls": []
+},
+{
+"id": 68,
+"handler": "0x412230",
+"strings": [],
+"calls": []
+},
+{
+"id": 69,
+"handler": "0x4122f1",
+"strings": [],
+"calls": []
+},
+{
+"id": 70,
+"handler": "0x4125c5",
+"strings": [],
+"calls": [
+"随机"
+]
+},
+{
+"id": 71,
+"handler": "0x4129a4",
+"strings": [],
+"calls": [
+"随机"
+]
+},
+{
+"id": 72,
+"handler": "0x412dd6",
+"strings": [],
+"calls": []
+},
+{
+"id": 73,
+"handler": "0x415795",
+"strings": [],
+"calls": []
+},
+{
+"id": 74,
+"handler": "0x415d92",
+"strings": [],
+"calls": []
+},
+{
+"id": 75,
+"handler": "0x415e31",
+"strings": [],
+"calls": []
+},
+{
+"id": 76,
+"handler": "0x414f42",
+"strings": [],
+"calls": []
+},
+{
+"id": 77,
+"handler": "0x4150e7",
+"strings": [],
+"calls": [
+"发命令"
+]
+},
+{
+"id": 78,
+"handler": "0x4146d4",
+"strings": [],
+"calls": []
+},
+{
+"id": 79,
+"handler": "0x415f65",
+"strings": [],
+"calls": [
+"读单位标志"
+]
+},
+{
+"id": 80,
+"handler": "0x416129",
+"strings": [],
+"calls": [
+"命令"
+]
+},
+{
+"id": 81,
+"handler": "0x41626a",
+"strings": [],
+"calls": []
+},
+{
+"id": 82,
+"handler": "0x414d15",
+"strings": [],
+"calls": [
+"读单位标志"
+]
+},
+{
+"id": 83,
+"handler": "0x41557b",
+"strings": [],
+"calls": []
+},
+{
+"id": 84,
+"handler": "0x415771",
+"strings": [],
+"calls": []
+},
+{
+"id": 85,
+"handler": "0x41591c",
+"strings": [],
+"calls": []
+},
+{
+"id": 86,
+"handler": "0x414f03",
+"strings": [],
+"calls": []
+},
+{
+"id": 87,
+"handler": "0x414ec4",
+"strings": [],
+"calls": []
+},
+{
+"id": 88,
+"handler": "0x4166eb",
+"strings": [],
+"calls": []
+},
+{
+"id": 89,
+"handler": "0x41688b",
+"strings": [
+"全程作战结束",
+"作战结束",
+"恭贺您实现统一大业",
+"酬金",
+"得到了"
+],
+"calls": [
+"命令"
+]
+},
+{
+"id": 90,
+"handler": "0x416c97",
+"strings": [
+"开始作战"
+],
+"calls": []
+},
+{
+"id": 91,
+"handler": "0x416cbb",
+"strings": [],
+"calls": []
+},
+{
+"id": 92,
+"handler": "0x416e17",
+"strings": [],
+"calls": []
+},
+{
+"id": 93,
+"handler": "0x417068",
+"strings": [],
+"calls": []
+},
+{
+"id": 94,
+"handler": "0x4174a2",
+"strings": [],
+"calls": []
+},
+{
+"id": 95,
+"handler": "0x4175e8",
+"strings": [],
+"calls": []
+},
+{
+"id": 96,
+"handler": "0x4175fc",
+"strings": [],
+"calls": []
+},
+{
+"id": 97,
+"handler": "0x4176a8",
+"strings": [],
+"calls": []
+},
+{
+"id": 98,
+"handler": "0x4176bc",
+"strings": [],
+"calls": []
+},
+{
+"id": 99,
+"handler": "0x417701",
+"strings": [],
+"calls": []
+},
+{
+"id": 100,
+"handler": "0x4177b6",
+"strings": [],
+"calls": []
+},
+{
+"id": 101,
+"handler": "0x417826",
+"strings": [],
+"calls": []
+},
+{
+"id": 102,
+"handler": "0x4178c6",
+"strings": [],
+"calls": []
+},
+{
+"id": 103,
+"handler": "0x413b3d",
+"strings": [
+"序章",
+"第一章",
+"第二章",
+"第三章",
+"终章"
+],
+"calls": [
+"随机"
+]
+},
+{
+"id": 104,
+"handler": "0x417535",
+"strings": [],
+"calls": []
+},
+{
+"id": 105,
+"handler": "0x413a05",
+"strings": [],
+"calls": []
+},
+{
+"id": 106,
+"handler": "0x416dfa",
+"strings": [],
+"calls": []
+},
+{
+"id": 107,
+"handler": "0x41405b",
+"strings": [],
+"calls": []
+}
+]

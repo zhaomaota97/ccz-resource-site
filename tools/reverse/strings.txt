@@ -1,0 +1,1289 @@
+0x00486430	CN	花色１
+0x00486438	CN	花色２
+0x00486440	CN	花色３
+0x00486448	CN	花色４
+0x00486700	  	jikl
+0x00486708	  	@qrtpo
+0x00486940	  	SUBCLASS_WND
+0x00486950	  	GDRV_CTRL
+0x00486960	  	TOOLBAR
+0x00486968	  	HEADER_CTRL
+0x00486978	  	TAB_CTRL
+0x00486988	  	LIST_VIEW
+0x00486a98	  	RCANCEL_DLG_OWNER
+0x00486ab0	CN	武将名
+0x00486ab8	CN	部队属性
+0x00486ac8	CN	等级
+0x00486ae0	CN	攻击力
+0x00486ae8	CN	攻击
+0x00486af0	CN	精神力
+0x00486af8	CN	精神
+0x00486b00	CN	防御力
+0x00486b08	CN	防御
+0x00486b10	CN	爆发力
+0x00486b18	CN	爆发
+0x00486b20	CN	士气
+0x00486b30	CN	名称
+0x00486b38	CN	属性
+0x00486b40	CN	功效
+0x00486b48	CN	效果
+0x00486b50	CN	价格
+0x00486b58	CN	卖价
+0x00486b60	CN	库存
+0x00486b68	CN	总数
+0x00486b70	CN	特殊效果
+0x00486b80	CN	持有者
+0x00486b88	CN	装备
+0x00486b90	CN	策略名
+0x00486b98	CN	效果
+0x00486ba8	CN	地形
+0x00486bad	CN	君主
+0x00486bb2	CN	步兵
+0x00486bb7	CN	弓兵
+0x00486bbc	CN	骑兵
+0x00486bc1	CN	弓骑
+0x00486bc6	CN	炮车
+0x00486bcb	CN	武术
+0x00486bd0	CN	贼兵
+0x00486bd5	CN	策士
+0x00486bda	CN	风水
+0x00486bdf	CN	道士
+0x00486be4	CN	骑策
+0x00486be9	CN	舞娘
+0x00486bf0	CN	最多武将数
+0x00486c00	  	999/999
+0x00486c08	CN	道具名文字数
+0x00486c18	CN	兵种上升
+0x00486c28	CN	策略名○
+0x00486c38	CN	能力上升
+0x00486c48	CN	宝物库
+0x00486c50	CN	武器店
+0x00486c58	CN	道具店
+0x00486c68	CN	武器店
+0x00486c70	CN	道具店
+0x00486c80	CN	武具一览
+0x00486c90	CN	道具一览
+0x00486ca8	CN	地形效果
+0x00486cb8	CN	消耗机动力
+0x00486cd0	CN	武器∶
+0x00486ce0	CN	护具∶
+0x00486cf0	CN	辅助∶
+0x00486d00	CN	正常
+0x00486d08	CN	混乱
+0x00486d10	CN	麻痹
+0x00486d18	CN	中毒
+0x00486d20	CN	禁咒
+0x00486d28	CN	增加
+0x00486d30	CN	减少
+0x00486d38	CN	行动完毕
+0x00486d4a	CN	的价格是
+0x00486d57	CN	要买进吗？
+0x00486d6e	CN	需要
+0x00486d77	CN	要买进吗？
+0x00486d8e	CN	可卖
+0x00486d97	CN	要卖掉吗？
+0x00486daa	CN	一个
+0x00486db3	CN	要买多少？
+0x00486dc2	CN	一个
+0x00486dcb	CN	要卖多少？
+0x00486dd8	  	Lv.%2d
+0x00486de2	CN	可卖
+0x00486deb	CN	要卖掉吗？
+0x00486dfa	CN	的价格为
+0x00486e07	CN	要卖掉吗？
+0x00486e18	CN	仓库里还有很多
+0x00486e2b	CN	没有必要再买。
+0x00486e40	CN	商人好像对
+0x00486e4a	  	Lv.%2d
+0x00486e55	CN	非常中意，所以
+0x00486e64	CN	又给了我们一个
+0x00486e78	CN	买进
+0x00486e80	CN	卖出
+0x00486e88	CN	买进数
+0x00486e8e	  	(%d - %d)
+0x00486ea0	CN	卖出数
+0x00486ea6	  	(%d - %d)
+0x00486eb8	CN	仓库
+0x00486ec8	CN	目前为止发现的宝物
+0x00486eda	  	 %2d / %2d
+0x00486ee8	CN	未发现
+0x00486ef0	CN	内存不足。
+0x00487830	  	runtime error 
+0x00487844	  	TLOSS error
+0x00487854	  	SING error
+0x00487864	  	DOMAIN error
+0x00487874	  	R6028
+0x0048787b	  	- unable to initialize heap
+0x0048789c	  	R6027
+0x004878a3	  	- not enough space for lowio initialization
+0x004878d4	  	R6026
+0x004878db	  	- not enough space for stdio initialization
+0x0048790c	  	R6025
+0x00487913	  	- pure virtual function call
+0x00487934	  	R6024
+0x0048793b	  	- not enough space for _onexit/atexit table
+0x0048796c	  	R6019
+0x00487973	  	- unable to open console device
+0x00487998	  	R6018
+0x0048799f	  	- unexpected heap error
+0x004879bc	  	R6017
+0x004879c3	  	- unexpected multithread lock error
+0x004879ec	  	R6016
+0x004879f3	  	- not enough space for thread data
+0x00487a1a	  	abnormal program termination
+0x00487a3c	  	R6009
+0x00487a43	  	- not enough space for environment
+0x00487a68	  	R6008
+0x00487a6f	  	- not enough space for arguments
+0x00487a94	  	R6002
+0x00487a9b	  	- floating point not loaded
+0x00487abc	  	Microsoft Visual C++ Runtime Library
+0x00487ae8	  	Runtime Error!
+0x00487af8	  	Program: 
+0x00487b08	  	<program name unknown>
+0x00487b28	  	GetLastActivePopup
+0x00487b3c	  	GetActiveWindow
+0x00487b4c	  	MessageBoxA
+0x00487b58	  	user32.dll
+0x004896ae	  	mciSendCommandA
+0x004896c0	  	sndPlaySoundA
+0x004896ce	  	WINMM.dll
+0x004896da	  	ImageList_Destroy
+0x004896ee	  	ImageList_Draw
+0x00489700	  	ImageList_Add
+0x00489710	  	ImageList_Create
+0x00489724	  	ImageList_DrawEx
+0x00489738	  	ImageList_GetIcon
+0x0048974c	  	ImageList_GetIconSize
+0x00489764	  	CreateToolbarEx
+0x00489774	  	COMCTL32.dll
+0x00489784	  	ExitThread
+0x00489792	  	GetExitCodeThread
+0x004897a6	  	Sleep
+0x004897ae	  	SetThreadPriority
+0x004897c2	  	CreateThread
+0x004897d2	  	InterlockedExchange
+0x004897e8	  	LockResource
+0x004897f8	  	LoadResource
+0x00489808	  	FindResourceA
+0x00489818	  	FreeLibrary
+0x00489826	  	LoadLibraryA
+0x00489836	  	lstrlenA
+0x00489842	  	GetCurrentDirectoryA
+0x0048985a	  	CreateFileA
+0x00489868	  	ReadFile
+0x00489874	  	SetFilePointer
+0x00489886	  	WriteFile
+0x00489892	  	CloseHandle
+0x004898a0	  	DeleteFileA
+0x004898ae	  	FindClose
+0x004898ba	  	FindFirstFileA
+0x004898cc	  	GetFileSize
+0x004898da	  	GetDriveTypeA
+0x004898ea	  	GetVolumeInformationA
+0x00489902	  	GetTickCount
+0x00489912	  	MulDiv
+0x0048991c	  	SuspendThread
+0x0048992c	  	ResumeThread
+0x0048993c	  	TerminateThread
+0x0048994c	  	KERNEL32.dll
+0x0048995c	  	SendMessageA
+0x0048996c	  	FillRect
+0x00489978	  	GetClientRect
+0x00489988	  	EnableWindow
+0x00489998	  	SetDlgItemInt
+0x004899a8	  	ShowWindow
+0x004899b6	  	GetDlgItem
+0x004899c4	  	SetDlgItemTextA
+0x004899d6	  	EndDialog
+0x004899e2	  	DdeClientTransaction
+0x004899fa	  	SetActiveWindow
+0x00489a0c	  	IsWindowVisible
+0x00489a1e	  	MessageBoxA
+0x00489a2c	  	wsprintfA
+0x00489a38	  	MoveWindow
+0x00489a46	  	SetClassLongA
+0x00489a56	  	RedrawWindow
+0x00489a66	  	CreateDialogParamA
+0x00489a7c	  	PeekMessageA
+0x00489a8c	  	UpdateWindow
+0x00489a9c	  	InvalidateRect
+0x00489aae	  	DialogBoxParamA
+0x00489ac0	  	ReleaseDC
+0x00489acc	  	GetDC
+0x00489ad4	  	SetCursor
+0x00489ae0	  	CallNextHookEx
+0x00489af2	  	UnhookWindowsHookEx
+0x00489b08	  	SetWindowsHookExA
+0x00489b1c	  	GetWindowThreadProcessId
+0x00489b38	  	SetWindowPos
+0x00489b48	  	ClientToScreen
+0x00489b5a	  	LoadCursorA
+0x00489b68	  	DestroyCursor
+0x00489b78	  	SetCursorPos
+0x00489b88	  	ShowCursor
+0x00489b96	  	GetCursorPos
+0x00489ba6	  	ScreenToClient
+0x00489bb8	  	GetActiveWindow
+0x00489bca	  	GetMenuState
+0x00489bda	  	GetMenu
+0x00489be4	  	DestroyWindow
+0x00489bf4	  	KillTimer
+0x00489c00	  	BringWindowToTop
+0x00489c14	  	SetTimer
+0x00489c20	  	AdjustWindowRect
+0x00489c34	  	GetWindowLongA
+0x00489c46	  	GetParent
+0x00489c52	  	GetWindowRect
+0x00489c62	  	GetDlgCtrlID
+0x00489c72	  	SendDlgItemMessageA
+0x00489c88	  	PtInRect
+0x00489c94	  	SetCapture
+0x00489ca2	  	GetCapture
+0x00489cb0	  	ReleaseCapture
+0x00489cc2	  	SetParent
+0x00489cce	  	DefWindowProcA
+0x00489ce0	  	CreateWindowExA
+0x00489cf2	  	RegisterClassA
+0x00489d04	  	LoadIconA
+0x00489d10	  	DrawTextA
+0x00489d1c	  	GetSysColor
+0x00489d2a	  	SetWindowTextA
+0x00489d3c	  	wvsprintfA
+0x00489d4a	  	SystemParametersInfoA
+0x00489d62	  	IsIconic
+0x00489d6e	  	SetWindowLongA
+0x00489d80	  	CallWindowProcA
+0x00489d92	  	IsWindow
+0x00489d9e	  	EndPaint
+0x00489daa	  	BeginPaint
+0x00489db8	  	DestroyIcon
+0x00489dc6	  	DrawStateA
+0x00489dd4	  	IsWindowEnabled
+0x00489de6	  	LockWindowUpdate
+0x00489dfa	  	ShowScrollBar
+0x00489e0a	  	WindowFromPoint
+0x00489e1c	  	ChildWindowFromPoint
+0x00489e34	  	SetFocus
+0x00489e40	  	GetDlgItemInt
+0x00489e50	  	GetWindowTextA
+0x00489e62	  	GetFocus
+0x00489e6e	  	PostMessageA
+0x00489e7e	  	DispatchMessageA
+0x00489e92	  	TranslateMessage
+0x00489ea6	  	GetMessageA
+0x00489eb4	  	HideCaret
+0x00489ec0	  	EnumThreadWindows
+0x00489ed4	  	EnableMenuItem
+0x00489ee6	  	GetSystemMenu
+0x00489ef6	  	GetClassNameA
+0x00489f06	  	GetWindow
+0x00489f12	  	GetSystemMetrics
+0x00489f26	  	SetScrollPos
+0x00489f36	  	SetScrollInfo
+0x00489f46	  	GetScrollPos
+0x00489f56	  	ScrollWindowEx
+0x00489f68	  	GetScrollRange
+0x00489f7a	  	GetDialogBaseUnits
+0x00489f90	  	DrawTextExA
+0x00489f9e	  	DrawIcon
+0x00489faa	  	GetIconInfo
+0x00489fb8	  	GetLastActivePopup
+0x00489fce	  	FindWindowA
+0x00489fdc	  	DestroyMenu
+0x00489fea	  	DrawMenuBar
+0x00489ff8	  	SetMenu
+0x0048a002	  	LoadMenuA
+0x0048a00e	  	GetSubMenu
+0x0048a01c	  	GetMenuItemCount
+0x0048a030	  	CheckMenuItem
+0x0048a040	  	IsZoomed
+0x0048a04a	  	USER32.dll
+0x0048a058	  	DeleteDC
+0x0048a064	  	GetDeviceCaps
+0x0048a074	  	CreateDCA
+0x0048a080	  	CreateDIBitmap
+0x0048a092	  	DeleteObject
+0x0048a0a2	  	CreateBitmap
+0x0048a0b2	  	CreateHalftonePalette
+0x0048a0ca	  	CreatePalette
+0x0048a0da	  	RealizePalette
+0x0048a0ec	  	SelectPalette
+0x0048a0fc	  	StretchDIBits
+0x0048a10c	  	SetStretchBltMode
+0x0048a120	  	StretchBlt
+0x0048a12e	  	SelectObject
+0x0048a13e	  	CreateCompatibleDC
+0x0048a154	  	CreateSolidBrush
+0x0048a168	  	CreateCompatibleBitmap
+0x0048a182	  	BitBlt
+0x0048a18c	  	TextOutA
+0x0048a198	  	SetTextColor
+0x0048a1a8	  	SetBkColor
+0x0048a1b6	  	CreateDIBSection
+0x0048a1ca	  	GetTextExtentPoint32A
+0x0048a1e2	  	CreateFontA
+0x0048a1f0	  	GetTextMetricsA
+0x0048a202	  	SetRectRgn
+0x0048a210	  	SetBkMode
+0x0048a21c	  	SelectClipRgn
+0x0048a22c	  	CreateRectRgn
+0x0048a23c	  	LineTo
+0x0048a246	  	MoveToEx
+0x0048a252	  	CreatePen
+0x0048a25e	  	GetTextColor
+0x0048a26e	  	CreateRectRgnIndirect
+0x0048a286	  	GetObjectA
+0x0048a294	  	ExcludeClipRect
+0x0048a2a4	  	GDI32.dll
+0x0048a2b0	  	CDAudioOpen
+0x0048a2be	  	CDAudioGetNumDrives
+0x0048a2d4	  	CDAudioInitialize
+0x0048a2e8	  	CDAudioTerminate
+0x0048a2fc	  	CDAudioPlayTrack
+0x0048a310	  	CDAudioGetDriveLetter
+0x0048a328	  	CDAudioStop
+0x0048a336	  	CDAudioPause
+0x0048a346	  	CDAudioResume
+0x0048a356	  	CDAudioIsPlaying
+0x0048a36a	  	CDAudioGetPlayingPos
+0x0048a382	  	CDAudioGetNumTracks
+0x0048a396	  	koeicda.dll
+0x0048a3a4	  	GetVersionExA
+0x0048a3b4	  	GlobalFree
+0x0048a3c2	  	GlobalUnlock
+0x0048a3d2	  	GlobalLock
+0x0048a3e0	  	GlobalAlloc
+0x0048a3ee	  	ExitProcess
+0x0048a3fc	  	RtlUnwind
+0x0048a408	  	RaiseException
+0x0048a41a	  	TerminateProcess
+0x0048a42e	  	GetCurrentProcess
+0x0048a442	  	GetModuleHandleA
+0x0048a456	  	GetStartupInfoA
+0x0048a468	  	GetCommandLineA
+0x0048a47a	  	GetVersion
+0x0048a488	  	HeapAlloc
+0x0048a494	  	HeapFree
+0x0048a4a0	  	SetUnhandledExceptionFilter
+0x0048a4be	  	HeapReAlloc
+0x0048a4cc	  	HeapSize
+0x0048a4d8	  	UnhandledExceptionFilter
+0x0048a4f4	  	GetModuleFileNameA
+0x0048a50a	  	FreeEnvironmentStringsA
+0x0048a524	  	MultiByteToWideChar
+0x0048a53a	  	FreeEnvironmentStringsW
+0x0048a554	  	GetEnvironmentStrings
+0x0048a56c	  	GetEnvironmentStringsW
+0x0048a586	  	WideCharToMultiByte
+0x0048a59c	  	GetCPInfo
+0x0048a5a8	  	GetACP
+0x0048a5b2	  	GetOEMCP
+0x0048a5be	  	SetHandleCount
+0x0048a5d0	  	GetStdHandle
+0x0048a5e0	  	GetFileType
+0x0048a5ee	  	HeapDestroy
+0x0048a5fc	  	HeapCreate
+0x0048a60a	  	VirtualFree
+0x0048a618	  	IsBadReadPtr
+0x0048a628	  	IsBadWritePtr
+0x0048a638	  	IsBadCodePtr
+0x0048a648	  	VirtualAlloc
+0x0048a658	  	LCMapStringA
+0x0048a668	  	LCMapStringW
+0x0048a678	  	GetStringTypeA
+0x0048a68a	  	GetStringTypeW
+0x0048a69c	  	GetProcAddress
+0x0048a6ae	  	PostQuitMessage
+0x0048a6c0	  	GetPaletteEntries
+0x0048a6d4	  	SetMapMode
+0x0048a6e2	  	GetDIBits
+0x0048a6ee	  	PatBlt
+0x0048a6f8	  	AnimatePalette
+0x0048a70a	  	SetDIBColorTable
+0x0048a71e	  	GetSystemPaletteEntries
+0x0048b152	CN	升为
+0x0048b158	CN	级。
+0x0048b160	CN	学会了策略「
+0x0048b16e	CN	」！
+0x0048b174	CN	武器等级上升！
+0x0048b184	CN	护具等级上升！
+0x0048b194	  	Lv %u
+0x0048b19c	CN	装备中
+0x0048b1a4	  	+%u ->
+0x0048b1b0	  	MgcIcon.dll
+0x0048b1bc	  	MgcIcon.dll
+0x0048b1c8	  	ItemIcon.dll
+0x0048b1d8	  	ItemIcon.dll
+0x0048b1e8	  	CmdIcon.dll
+0x0048b1f4	  	DISPLAY
+0x0048b1fc	  	DISPLAY
+0x0048b204	CN	序章
+0x0048b20c	CN	第一章
+0x0048b214	CN	第二章
+0x0048b21c	CN	第三章
+0x0048b224	CN	终章
+0x0048b288	CN	仓库已满。
+0x0048b293	CN	请卖掉一个道具。
+0x0048b2a9	  	<ffffffffffff<
+0x0048b2ca	  	$fff
+0x0048b2d2	  	  `b~
+0x0048b2da	  	$fff
+0x0048b2e2	  	fff$
+0x0048b2ed	  	,,,LLL~
+0x0048b2f9	  	|````xdF
+0x0048b30a	  	$ff`xdfffff$
+0x0048b32a	  	$ffff<fffff$
+0x0048b33a	  	$fffff&
+0x0048b390	  	R_xx.EEX
+0x0048b3a0	  	S_xx.EEX
+0x0048b3ac	CN	可以吗？
+0x0048b3b8	CN	得到了
+0x0048b3c4	CN	读取剧本资料
+0x0048b3d0	  	"%s"
+0x0048b3d4	CN	失败。
+0x0048b3dc	CN	读取剧本资料
+0x0048b3e8	  	"%s"
+0x0048b3ec	CN	失败。
+0x0048b3f4	  	SOUSOU
+0x0048b408	CN	请把「三国志·曹操传」的游戏光盘放入光驱。
+0x0048b433	CN	如果已经放入，请退出ＣＤ播放程序。
+0x0048b460	CN	「三国志·曹操传」执行错误
+0x0048b47e	CN	，卖掉物资！
+0x0048b48c	CN	是！
+0x0048b496	CN	，买进物资！
+0x0048b4a4	CN	是！
+0x0048b4ae	CN	，打开仓库！
+0x0048b4bc	CN	是！
+0x0048b518	  	No.99
+0x0048b520	  	Lv.99
+0x0048b528	CN	未使用保存进度
+0x0048b538	  	%s - %s - (
+0x0048b548	CN	回合
+0x0048b550	  	%s - %s - 
+0x0048b55a	CN	战斗结束
+0x0048b564	  	%s  %s
+0x0048b56c	  	SV00D.E5S
+0x0048b578	  	No.%2d
+0x0048b580	  	Lv.%2d
+0x0048b590	CN	进度
+0x0048b594	  	No.%2d: %s
+0x0048b5a1	CN	可以读取吗？
+0x0048b5b0	CN	读取
+0x0048b5b8	CN	不能使用这个进度。
+0x0048b5cc	CN	进度
+0x0048b5d0	  	No.%2d: %s
+0x0048b5dd	CN	可以保存吗？
+0x0048b5ec	CN	保存
+0x0048b5f4	CN	保存完毕。
+0x0048b600	  	KANKYOU
+0x0048b608	CN	不能做成对话框。
+0x0048b619	CN	请检查传统内存和硬盘的
+0x0048b630	CN	剩余空间。
+0x0048b63c	CN	不能再升级了。
+0x0048b64c	CN	这是不能提升兵种的部队。
+0x0048b668	CN	不能再提升兵种了。
+0x0048b67c	CN	下一个兵种需要等级
+0x0048b690	CN	以上。
+0x0048b69a	CN	的兵种提升为
+0x0048b6ac	CN	学会了「
+0x0048b6b6	CN	」策略！
+0x0048b6c0	  	S_%u
+0x0048b6cc	CN	宋体
+0x0048b6e8	  	LOGO.AVI
+0x0048b6f4	  	OPEN.AVI
+0x0048b700	  	END.AVI
+0x0048b708	  	PRESS.AVI
+0x0048b714	  	avivideo
+0x0048b720	CN	「三国志·曹操传」
+0x0048b734	CN	开启动画文件失败。
+0x0048b748	CN	不能播放动画文件
+0x0048b760	  	File%sOpenErr
+0x0048b770	  	File%sOpenErr
+0x0048b780	CN	在恶劣天气时无法使用。
+0x0048b798	CN	ＨＰ不足。
+0x0048b7a4	CN	使用
+0x0048b7aa	CN	需要
+0x0048b7b4	CN	只能在恶劣天气时使用。
+0x0048b7cc	CN	使用
+0x0048b7d2	CN	需要
+0x0048b7dc	CN	只能在晴天时使用。
+0x0048b7f0	CN	使用
+0x0048b7f6	CN	需要
+0x0048b800	CN	只能在阴天时使用。
+0x0048b814	CN	使用
+0x0048b81a	CN	需要
+0x0048b824	CN	不能在这里使用。
+0x0048b838	CN	不能在这里使用。
+0x0048b84c	CN	不能在这里使用。
+0x0048b860	CN	不能在这里使用。
+0x0048b874	CN	不能对我方部队使用。
+0x0048b88c	  	MCALL00.E5
+0x0048b898	  	MCALL%02u.E5
+0x0048b8d0	  	()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopq
+0x0048baf0	  	LOGO.E5
+0x0048baf8	  	LOGO_P.E5
+0x0048bb08	  	MMAP.E5
+0x0048bb10	  	SPALET.E5
+0x0048bb20	  	PMPALET.E5
+0x0048bb30	  	MARK.E5
+0x0048bb38	  	FACE.E5
+0x0048bb40	  	HITAREA.E5
+0x0048bb50	  	EFFAREA.E5
+0x0048bb60	  	DATA.E5
+0x0048bb68	  	IMSG.E5
+0x0048bb70	  	PMAPOBJ.E5
+0x0048bb80	  	PMAP.E5
+0x0048bb88	  	U_SELECT.E5
+0x0048bb98	  	HEXZMAP.E5
+0x0048bba8	  	SMLMAP.E5
+0x0048bbb8	  	GATE.E5
+0x0048bbc0	  	UNIT_ATK.E5
+0x0048bbd0	  	UNIT_SPC.E5
+0x0048bbe0	  	UNIT_MOV.E5
+0x0048bbf0	  	ITEM.E5
+0x0048bbf8	  	MEFF.E5
+0x0048bc00	  	WEATHER.E5
+0x0048bc10	  	SVCMN.E5S
+0x0048bf8c	CN	炮车
+0x0048bf98	CN	宝剑
+0x0048bfa0	CN	铠甲
+0x0048bfa8	CN	衣服
+0x0048bfb0	CN	辅助
+0x0048bfb8	CN	道具
+0x0048bfc0	CN	每回合恢复
+0x0048bfd0	CN	每回合恢复
+0x0048bfe0	CN	每回合恢复状态
+0x0048bff0	CN	每回合获得
+0x0048c000	CN	每回合获得武器
+0x0048c014	CN	每回合获得护具
+0x0048c028	CN	辅助攻击力
+0x0048c034	CN	辅助精神力
+0x0048c040	CN	辅助防御力
+0x0048c04c	CN	辅助爆发力
+0x0048c058	CN	辅助士气
+0x0048c064	CN	辅助
+0x0048c06c	CN	辅助
+0x0048c074	CN	辅助获得
+0x0048c080	CN	辅助移动力
+0x0048c08c	CN	突击移动
+0x0048c098	CN	恶路移动
+0x0048c0a4	CN	混乱攻击
+0x0048c0b0	CN	中毒攻击
+0x0048c0bc	CN	麻痹攻击
+0x0048c0c8	CN	封杀策略
+0x0048c0d4	CN	辅助攻击命中
+0x0048c0e4	CN	遇反击后反击
+0x0048c0f4	CN	致命一击攻击
+0x0048c104	CN	远距攻击
+0x0048c110	CN	穿透攻击
+0x0048c11c	CN	无反击攻击
+0x0048c128	CN	骑马攻击
+0x0048c134	CN	引导攻击
+0x0048c140	CN	辅助火类策略
+0x0048c150	CN	辅助风类策略
+0x0048c160	CN	节约
+0x0048c168	CN	可以禁咒
+0x0048c174	CN	策略模仿
+0x0048c180	CN	辅助策略命中
+0x0048c190	CN	辅助攻击防御
+0x0048c1a0	CN	辅助策略防御
+0x0048c1b0	CN	辅助全防御
+0x0048c1bc	CN	防御远距攻击
+0x0048c1cc	CN	防御致命一击
+0x0048c1dc	CN	防御两次攻击
+0x0048c1ec	CN	减轻策略损伤
+0x0048c1fe	CN	辅助防御
+0x0048c208	CN	减轻远距损伤
+0x0048c218	CN	自动使用豆
+0x0048c224	CN	恢复
+0x0048c22c	CN	恢复
+0x0048c234	CN	治疗混乱
+0x0048c240	CN	治疗中毒
+0x0048c24c	CN	治疗麻痹
+0x0048c258	CN	治疗禁咒
+0x0048c264	CN	恢复状态
+0x0048c270	CN	武力上升
+0x0048c27c	CN	智力上升
+0x0048c288	CN	统率力上升
+0x0048c294	CN	敏捷上升
+0x0048c2a0	CN	运气上升
+0x0048c2ac	CN	等级上升
+0x0048c2b8	CN	兵种上升
+0x0048c2c4	CN	攻击
+0x0048c2d0	CN	攻击
+0x0048c2dc	CN	攻击
+0x0048c2e8	CN	攻击
+0x0048c2f4	CN	攻击
+0x0048c2fc	CN	吸收
+0x0048c304	CN	吸收
+0x0048c30c	CN	能力下降
+0x0048c318	CN	防御下降
+0x0048c324	CN	敏捷下降
+0x0048c330	CN	士气下降
+0x0048c33c	CN	能力上升
+0x0048c348	CN	防御上升
+0x0048c354	CN	敏捷上升
+0x0048c360	CN	士气上升
+0x0048c36c	CN	混乱
+0x0048c374	CN	中毒
+0x0048c37c	CN	麻痹
+0x0048c384	CN	禁咒
+0x0048c38c	CN	恢复
+0x0048c394	CN	恢复
+0x0048c39c	CN	恢复状态
+0x0048c3a8	CN	再次行动
+0x0048c3b4	CN	气候变化
+0x0048c3c4	CN	四神
+0x0048c3cc	CN	全部上升
+0x0048c3d8	CN	移动上升
+0x0048c3e4	CN	平原
+0x0048c3ec	CN	草原
+0x0048c3f4	CN	树林
+0x0048c3fc	CN	荒地
+0x0048c404	CN	山地
+0x0048c40c	CN	岩山
+0x0048c414	CN	山崖
+0x0048c41c	CN	雪原
+0x0048c424	CN	桥梁
+0x0048c42c	CN	浅滩
+0x0048c434	CN	沼泽
+0x0048c43c	CN	池塘
+0x0048c444	CN	小河
+0x0048c44c	CN	大河
+0x0048c454	CN	栅栏
+0x0048c45c	CN	城墙
+0x0048c464	CN	城内
+0x0048c46c	CN	城门
+0x0048c474	CN	城池
+0x0048c47c	CN	关隘
+0x0048c484	CN	鹿砦
+0x0048c48c	CN	树木
+0x0048c494	CN	兵营
+0x0048c49c	CN	民居
+0x0048c4a4	CN	宝物库
+0x0048c4ac	CN	水池
+0x0048c4bc	CN	祭坛
+0x0048c4c4	CN	地下
+0x0048c4dc	CN	君主
+0x0048c4e4	CN	步兵
+0x0048c4ec	CN	弓兵
+0x0048c4f4	CN	骑兵
+0x0048c4fc	CN	弓骑兵
+0x0048c504	CN	炮车
+0x0048c50c	CN	武术家
+0x0048c514	CN	贼兵
+0x0048c51c	CN	策士
+0x0048c524	CN	风水士
+0x0048c52c	CN	道士
+0x0048c534	CN	骑马策士
+0x0048c540	CN	舞娘
+0x0048c548	CN	西凉骑兵
+0x0048c554	CN	黄巾军
+0x0048c55c	CN	海盗
+0x0048c564	CN	驯熊师
+0x0048c56c	CN	驯虎师
+0x0048c574	CN	都督
+0x0048c57c	CN	咒术士
+0x0048c584	CN	仙人
+0x0048c58c	CN	辎重队
+0x0048c594	CN	粮草队
+0x0048c59c	CN	木人
+0x0048c5a4	CN	土偶
+0x0048c5ac	CN	皇帝
+0x0048c5b4	CN	百姓
+0x0048c5bc	CN	群雄
+0x0048c5c4	CN	英雄
+0x0048c5cc	CN	霸王
+0x0048c5d4	CN	轻步兵
+0x0048c5dc	CN	重步兵
+0x0048c5e4	CN	近卫兵
+0x0048c5ec	CN	弓兵
+0x0048c5f4	CN	弩兵
+0x0048c5fc	CN	连弩兵
+0x0048c604	CN	轻骑兵
+0x0048c60c	CN	重骑兵
+0x0048c614	CN	亲卫队
+0x0048c61c	CN	弓骑兵
+0x0048c624	CN	弩骑兵
+0x0048c62c	CN	连弩骑兵
+0x0048c638	CN	轻炮车
+0x0048c640	CN	重炮车
+0x0048c648	CN	霹雳车
+0x0048c650	CN	武术家
+0x0048c658	CN	拳士
+0x0048c660	CN	拳圣
+0x0048c668	CN	贼兵
+0x0048c670	CN	义贼
+0x0048c678	CN	豪杰
+0x0048c680	CN	策士
+0x0048c688	CN	参谋
+0x0048c690	CN	军师
+0x0048c698	CN	风水士
+0x0048c6a0	CN	方术士
+0x0048c6a8	CN	仙术士
+0x0048c6b0	CN	道士
+0x0048c6b8	CN	幻术士
+0x0048c6c0	CN	妖术士
+0x0048c6c8	CN	骑马策士
+0x0048c6d4	CN	骑马参谋
+0x0048c6e0	CN	骑马军师
+0x0048c6ec	CN	舞娘
+0x0048c6f4	CN	舞姬
+0x0048c6fc	CN	巫女
+0x0048c704	CN	西凉骑兵
+0x0048c710	CN	黄巾军
+0x0048c718	CN	海盗
+0x0048c720	CN	驯熊师
+0x0048c728	CN	驯虎师
+0x0048c730	CN	都督
+0x0048c738	CN	咒术士
+0x0048c740	CN	仙人
+0x0048c748	CN	辎重队
+0x0048c750	CN	粮草队
+0x0048c758	CN	木人
+0x0048c760	CN	土偶
+0x0048c768	CN	皇帝
+0x0048c770	CN	百姓
+0x0048c778	CN	扩充内存不足
+0x0048c784	  	(%s)
+0x0048c78b	CN	这个游戏需要１６ＭＢ以上的扩充内存。
+0x0048c7b0	  	SmallMap
+0x0048c7bc	  	SoldierFace
+0x0048c7c8	  	Window
+0x0048c7d0	  	Attack
+0x0048c7dc	  	Mark
+0x0048c7e4	  	Data
+0x0048c7ec	  	BigMap
+0x0048c7f4	  	Character
+0x0048c800	  	MapData
+0x0048c808	CN	再玩一次吗？
+0x0048c838	CN	总制作
+0x0048c840	  	EIJI FUKUZAWA
+0x0048c850	  	????
+0x0048c860	CN	最终战绩
+0x0048c86c	CN	出阵次数
+0x0048c874	  	 --  
+0x0048c879	CN	撤退次数
+0x0048c888	CN	出阵次数
+0x0048c890	  	 %2u  
+0x0048c896	CN	撤退次数
+0x0048c89e	  	 %2u
+0x0048c8a4	CN	最终等级
+0x0048c8b0	  	Lv --
+0x0048c8b8	  	Lv %2u
+0x0048c8c0	CN	最终部队属性
+0x0048c8d8	CN	三国志曹操传
+0x0048c8ea	CN	制作群
+0x0048c8f4	CN	中文简体版
+0x0048c900	  	      
+0x0048c906	CN	天津光荣
+0x0048c90e	  	    
+0x0048c914	  	    
+0x0048c918	CN	软件有限公司
+0x0048c924	  	    
+0x0048c970	CN	那么小老儿告辞了。
+0x0048c983	CN	呵、呵、呵、呵。
+0x0048c994	CN	你想听听以下的说明吗？
+0x0048c9ae	CN	非常想听
+0x0048c9b9	CN	不太想听
+0x0048c9c4	CN	终于要开战了，
+0x0048c9d3	CN	曹大人。
+0x0048c9dc	CN	哦？你是刚才那位看相的老人家！
+0x0048c9fb	CN	为何会到战场来的？
+0x0048ca10	CN	因为我听人家说，
+0x0048ca21	CN	这是曹大人第一次上阵。
+0x0048ca38	CN	所以就赶来了。
+0x0048ca48	CN	我来主要是想告诉你一些……
+0x0048ca63	CN	战场上应该注意的基本要点。
+0x0048ca7e	CN	曹大人，不知您意下如何？
+0x0048ca98	CN	说您是第一次上阵，
+0x0048caab	CN	这个说法实在有所冒犯……
+0x0048cac4	CN	您就当是小老儿失礼了。
+0x0048cadb	CN	看您似乎不像是初次上阵的样子。
+0x0048cafc	CN	不过小老儿还是得征求您的同意。
+0x0048cb1b	CN	请让我告诉您一些………
+0x0048cb32	CN	战场上应该注意的基本要点吧？
+0x0048cb52	CN	真是求之不得
+0x0048cb61	CN	没有这个必要
+0x0048cb70	CN	那真是求之不得，
+0x0048cb81	CN	请老人家不吝赐教。
+0x0048cb94	CN	老人家的好意我心领了。
+0x0048cbab	CN	曹某毕竟也是通晓兵法之人，
+0x0048cbc6	CN	我看就不用劳烦赐教了。
+0x0048cbe0	CN	原来如此，真不愧是曹大人。
+0x0048cbfb	CN	您就当这是老头子的多虑，
+0x0048cc14	CN	请别放在心上。
+0x0048cc24	CN	嗯，这也是老人家一片好意。
+0x0048cc3f	CN	曹某在此谢过。
+0x0048cc50	CN	快别这么说，我能教的就这点雕虫小技。
+0x0048cc75	CN	往后还请曹大人在战斗中自己体会。
+0x0048cc98	CN	那么我就开始为您说明吧。
+0x0048ccb4	CN	首先是基本解说。
+0x0048ccc8	CN	你了解这个白框吗？
+0x0048ccdb	CN	在战斗中利用这个白框，
+0x0048ccf2	CN	可以进行各种操作。
+0x0048cd08	CN	操作方式很简单。
+0x0048cd19	CN	当您移动鼠标时，
+0x0048cd2a	CN	它也会跟着一起移动。
+0x0048cd40	CN	就像这样移动这个框……
+0x0048cd58	CN	当它指向曹大人的部队时，
+0x0048cd71	CN	就会显示曹大人的概况。
+0x0048cd88	CN	这个情报视窗在战斗时，
+0x0048cd9f	CN	扮演着非常重要的角色。
+0x0048cdb8	CN	进行攻击或施展策略时，
+0x0048cdcf	CN	它会显示预估的损伤和命中率。
+0x0048cdec	CN	附带说明的，此时按下鼠标右键，
+0x0048ce0b	CN	便会显示更详细的情报。
+0x0048ce24	CN	以上就是基本的解说。
+0x0048ce3c	CN	接下来是友军和敌军的说明。
+0x0048ce58	CN	这回把框移动到一旁的部队看看吧。
+0x0048ce7c	CN	现在显示相邻部队的情报了。
+0x0048ce97	CN	这位是刘备先生。
+0x0048cea8	CN	这里有一个重要的地方，
+0x0048cebf	CN	就是左下角显示的友军讯息。
+0x0048cedc	CN	有些部队虽然跟曹大人同属一方，
+0x0048cefb	CN	但是却无法操作，
+0x0048cf0c	CN	这就表示他们是友军。
+0x0048cf24	CN	我想今后一定会有很多人，
+0x0048cf3d	CN	扮演友军的角色加入战斗的。
+0x0048cf58	CN	因此您必须要跟他们协同作战。
+0x0048cf78	CN	附带一提的是，与您为敌的部队，
+0x0048cf97	CN	在此会以敌军的讯息显示，
+0x0048cfb0	CN	这点还请留意。
+0x0048cfc0	CN	现在把框移动到刘备的部队，
+0x0048cfdb	CN	接下来按鼠标左键……
+0x0048cff0	CN	就会显示这些讯息。
+0x0048d003	CN	呈现绿色的部分，
+0x0048d014	CN	代表刘备先生的移动范围……
+0x0048d030	CN	红色的框显示的则是攻击范围。
+0x0048d050	CN	当然敌军也会同样如此显示，
+0x0048d06b	CN	当您想了解其移动与攻击范围时，
+0x0048d08a	CN	就可以如此活用。
+0x0048d09c	CN	至于这个状态，
+0x0048d0ab	CN	可以按鼠标左键或右键，
+0x0048d0c2	CN	予以解除。
+0x0048d0d0	CN	另外部队的隶属单位，
+0x0048d0e5	CN	可以凭借该部队的基本色，
+0x0048d0fe	CN	予以分辨。
+0x0048d10c	CN	我军一般是红色，友军是橙色，
+0x0048d129	CN	敌军则是蓝色。
+0x0048d138	CN	不过也有例外，这点还请留意。
+0x0048d158	CN	关于敌军和友军的解说就到此为止。
+0x0048d17c	CN	接着将说明有关部队的操作。
+0x0048d197	CN	能够指挥的部队只有我军，
+0x0048d1b0	CN	也就是曹大人自己的部队。
+0x0048d1cc	CN	此时同样移动白框到部队上，
+0x0048d1e7	CN	按下鼠标左键……
+0x0048d1f8	CN	就会出现这样的讯息。
+0x0048d210	CN	和刚才不一样的是，
+0x0048d223	CN	这次移动范围是以蓝色显示的。
+0x0048d240	CN	不知道您注意到了吗？
+0x0048d258	CN	只有您自己能够操作的部队，
+0x0048d273	CN	移动范围以蓝色显示。
+0x0048d288	CN	这点请您记住。
+0x0048d298	CN	至于移动方法，
+0x0048d2a7	CN	在此状态下移动白框……
+0x0048d2c0	CN	并且在移动的目的地按鼠标左键……
+0x0048d2e4	CN	就会像这样移动过去。
+0x0048d2f9	CN	此时按下鼠标右键……
+0x0048d310	CN	就可以解除移动。
+0x0048d321	CN	当您弄错移动地点时，
+0x0048d336	CN	这个指令非常方便。
+0x0048d34c	CN	接下来我要说明的是，
+0x0048d361	CN	移动以外的行动……
+0x0048d374	CN	首先再按一下鼠标左键，
+0x0048d38b	CN	回到刚才的状态。
+0x0048d39c	CN	在此状态下按鼠标左键，
+0x0048d3b3	CN	就会出现选择下个行动的视窗。
+0x0048d3d0	CN	由于这是指令视窗，
+0x0048d3e3	CN	所以请随便按任意键。
+0x0048d3f8	CN	如此便可选择部队的行动。
+0x0048d414	CN	方才忘了说明，
+0x0048d423	CN	这个选择视窗移动后，
+0x0048d438	CN	也会自动显现。
+0x0048d448	CN	解除这个状态时请按右键，
+0x0048d461	CN	无法选择时，则会显示浅色。
+0x0048d47c	CN	这点请您记住。
+0x0048d48c	CN	以上是关于部队操作的说明。
+0x0048d4a8	CN	最后为您说明一下地形。
+0x0048d4c0	CN	战场上有各式各样的地形。
+0x0048d4dc	CN	有不能移动的地形、
+0x0048d4ef	CN	还有鹿砦、村庄等等……
+0x0048d506	CN	可以让部队恢复体力的地形。
+0x0048d524	CN	其中也有兵营和宝物库等，
+0x0048d53d	CN	能够得到道具的地形。
+0x0048d554	CN	而且策略之中，
+0x0048d563	CN	也有在特定地形才能施展的计谋。
+0x0048d584	CN	就让我们看看实际的情况吧。
+0x0048d5a0	CN	把栏框移动到想观看的地形上，
+0x0048d5bd	CN	再按下鼠标左键……
+0x0048d5d0	CN	就会显示该地形的情报，
+0x0048d5e7	CN	无法移动与可以恢复的地形，
+0x0048d602	CN	也会这样展现。
+0x0048d614	CN	此时请注意四个图示。
+0x0048d629	CN	这代表该地形能够施展策略的类别。
+0x0048d64c	CN	从左到右依序是火类、水类、
+0x0048d667	CN	地类、风类的策略。
+0x0048d67c	CN	浅色显示的图示，
+0x0048d68d	CN	表示该地形无法施展的策略。
+0x0048d6a8	CN	也就是说在这种地形上，
+0x0048d6bf	CN	可以施展火类和风类的策略。
+0x0048d6dc	CN	附带一提的是，
+0x0048d6eb	CN	恢复类和妨碍类的策略不受地形限制。
+0x0048d70e	CN	这点请您记住。
+0x0048d720	CN	当按下右键或左键，
+0x0048d733	CN	就可以关闭该项情报。
+0x0048d748	CN	此外关于部队的属性，
+0x0048d75d	CN	各有其擅长与否的地形。
+0x0048d774	CN	我们再看一下刘备先生的情报吧。
+0x0048d794	CN	右下角显示着平原
+0x0048d7a4	  	100%
+0x0048d7a8	CN	讯息，
+0x0048d7af	CN	您了解这是什么意思吗？
+0x0048d7c8	CN	这表示刘备的部队目前处在平原，
+0x0048d7e7	CN	可以发挥
+0x0048d7ef	  	100%
+0x0048d7f3	CN	的能力。
+0x0048d7fc	CN	我想若能参看地形一览表，
+0x0048d815	CN	应该更易于把握地形与部队属性的关系。
+0x0048d83c	CN	以上说明，到此全部结束。
+0x0048d858	CN	为了感谢您全程聆听解说，
+0x0048d871	CN	在此要告诉您一个妙诀。
+0x0048d888	CN	今后在战场上，
+0x0048d897	CN	想必您将会被迫面临各种抉择。
+0x0048d8b4	CN	如果您觉得当时的处境，
+0x0048d8cb	CN	相当难以抉择的时候……
+0x0048d8e4	CN	此时可以选择上面的选项，
+0x0048d8fd	CN	大多能够容易解决严重的事态。
+0x0048d91c	CN	当然这点也有例外，
+0x0048d92f	CN	如果关系到曹大人的未来，
+0x0048d948	CN	还是得由曹大人亲下决断。
+0x0048d964	CN	对了，曹大人。
+0x0048d973	CN	我最近学会了神奇的法术了。
+0x0048d990	CN	这个法术好像可以让您的
+0x0048d9a8	CN	上升１级呢。
+0x0048d9b8	CN	让我帮您提高
+0x0048d9c6	CN	吧！
+0x0048d9cb	CN	曹大人，您意下如何？
+0x0048d9e2	CN	真是求之不得
+0x0048d9f1	CN	没有这个必要
+0x0048da00	CN	那真是求之不得！
+0x0048da11	CN	有劳您了。
+0x0048da1c	CN	好吧，我要施法啰！
+0x0048da2f	CN	嘿！
+0x0048da34	CN	您的好意我心领了。
+0x0048da47	CN	我觉得现在这样就行了。
+0x0048da60	CN	是吗……？
+0x0048da6b	CN	那么请你务必收下这件东西。
+0x0048da88	CN	得到了黄金
+0x0048da92	  	2000
+0x0048da9c	CN	对了，曹大人。
+0x0048daab	CN	我先前学到的神奇的法术，
+0x0048dac4	CN	又变强了一点。
+0x0048dad4	CN	这个法术好像可以让您的
+0x0048daec	CN	上升２级呢。
+0x0048dafc	CN	让我帮您提高
+0x0048db0a	CN	吧！
+0x0048db0f	CN	曹大人，您意下如何？
+0x0048db26	CN	真是求之不得
+0x0048db35	CN	没有这个必要
+0x0048db44	CN	那真是求之不得！
+0x0048db55	CN	有劳您了。
+0x0048db60	CN	好吧，我要施法啰！
+0x0048db73	CN	嘿！
+0x0048db78	CN	您的好意我心领了。
+0x0048db8b	CN	我觉得现在这样就行了。
+0x0048dba4	CN	是吗……？
+0x0048dbaf	CN	那么请你务必收下这件东西。
+0x0048dbcc	CN	得到了黄金
+0x0048dbd6	  	4000
+0x0048dbe0	CN	对了，曹大人。
+0x0048dbef	CN	我先前学到的神奇的法术，
+0x0048dc08	CN	现在变得更强了。
+0x0048dc1c	CN	现在我可以调整您想提升的
+0x0048dc36	CN	级数了。
+0x0048dc40	CN	不知您意下如何？曹大人。
+0x0048dc59	CN	您希望我给您提升几个等级？
+0x0048dc76	CN	希望提升６级
+0x0048dc85	CN	希望提升３级
+0x0048dc94	CN	没有这个必要
+0x0048dca4	CN	那真是求之不得！
+0x0048dcb5	CN	有劳您了。
+0x0048dcc0	CN	好吧，我要施法啰！
+0x0048dcd3	CN	嘿！
+0x0048dcd8	CN	您的好意我心领了。
+0x0048dceb	CN	我觉得现在这样就行了。
+0x0048dd04	CN	是吗……？
+0x0048dd0f	CN	那么请你务必收下这件东西。
+0x0048dd2c	CN	得到了黄金
+0x0048dd36	  	10000
+0x0048dd40	CN	我非常期待曹大人今后……
+0x0048dd59	CN	将如何走出自己的人生大道。
+0x0048dd74	CN	话说回来，
+0x0048dd7f	CN	没想到您居然集满了宝物图鉴。
+0x0048dd9c	CN	真是令人惊讶。
+0x0048ddac	CN	如今展示宝物图鉴真正力量的时刻，
+0x0048ddcd	CN	终于到来了。
+0x0048dddc	CN	也只有当宝物图鉴集满后，
+0x0048ddf5	CN	宝物图鉴真正的力量才会发挥。
+0x0048de14	CN	它的主人可以得到全部宝物。
+0x0048de30	CN	不知您意下如何？曹大人。
+0x0048de49	CN	您希望接受这些宝物吗？
+0x0048de62	CN	非常乐于接受
+0x0048de71	CN	不要那些宝物
+0x0048de80	CN	喔、曹某乐于接受。
+0x0048de94	CN	太好了。
+0x0048de9d	CN	那么如今正是解放的时刻！
+0x0048deb6	CN	苏醒来吧，宝物图鉴！
+0x0048decc	CN	得到了所有宝物！
+0x0048dee0	CN	您的好意我心领了。
+0x0048def3	CN	我觉得现在这样就行了。
+0x0048df0c	CN	是吗……？
+0x0048df17	CN	那么请你务必收下这件东西。
+0x0048df34	CN	得到了黄金
+0x0048df3e	  	30000
+0x0048dfa8	CN	因为有其他部队，所以不能移动。
+0x0048dfc8	CN	不是移动范围。
+0x0048dfd8	CN	这是敌军部队。
+0x0048dfe8	CN	这是友军部队。
+0x0048dff8	CN	正处于混乱状态。
+0x0048e00c	CN	已经行动完毕。
+0x0048e01c	CN	正处于禁咒状态。
+0x0048e030	  	Debug : UnitColor Set Error(%s)
+0x0048e058	  	 Lv%2u
+0x0048e06c	CN	友军
+0x0048e074	CN	敌军
+0x0048e080	  	%4u%%
+0x0048e088	CN	损伤
+0x0048e094	CN	命中
+0x0048e09c	  	%3u%%
+0x0048e0a4	CN	损伤
+0x0048e0b0	CN	命中
+0x0048e0b8	  	%3u%%
+0x0048e0c4	CN	效果
+0x0048e0cc	  	%3u%%
+0x0048e0dc	CN	无效
+0x0048e0e4	CN	有效
+0x0048e120	CN	结束所有部队的命令吗？
+0x0048e138	CN	胜利条件
+0x0048e144	CN	现在无法显示
+0x0048e154	CN	我军阶段
+0x0048e160	CN	敌军阶段
+0x0048e16c	CN	最终回合
+0x0048e17d	CN	回合
+0x0048e184	CN	战利品
+0x0048e18c	CN	全程作战结束
+0x0048e19c	CN	作战结束
+0x0048e1a8	CN	恭贺您实现统一大业
+0x0048e1bc	CN	酬金
+0x0048e1c0	  	   %5u
+0x0048e1c8	CN	开始作战
+0x0048e1d4	CN	胜利条件
+0x0048e1e0	CN	限制回合数
+0x0048e1f0	  	HM00.E5
+0x0048e1f8	CN	没有可以行动的部队。
+0x0048e210	CN	保存进度吗？
+0x0048e220	CN	因为战斗时间过长，撤退。
+0x0048e278	  	Lv%2u
+0x0048e2a8	  	Lv%2u
+0x0048e2b4	  	%4u /%4u
+0x0048e2c0	  	%4u /%4u
+0x0048e2cc	  	%4u /%4u
+0x0048e2d8	  	%4u /%4u
+0x0048e2e4	  	    MAX   
+0x0048e2f0	  	%4u /%4u
+0x0048e2fc	CN	范围内没有我军部队。
+0x0048e314	CN	范围内没有敌军部队。
+0x0048e32c	CN	这是敌军部队。
+0x0048e33c	CN	不能攻击我军部队。
+0x0048e350	CN	不在范围之内。
+0x0048e364	CN	可以恢复
+0x0048e370	CN	无法移动
+0x0048e39c	CN	得到了
+0x0048e3b8	  	SelectBushouClass::Can't Alloc Memory!!
+0x0048e3e0	  	SelectBushouClass::Can't Alloc Memory!!
+0x0048e408	  	SelectBushouClass::Can't Alloc Memory!!
+0x0048e430	  	SelectBushouClass::Can't Alloc Memory!!
+0x0048e458	  	Lv. %2d
+0x0048e460	CN	出阵武将
+0x0048e468	  	  - %2d/%2d
+0x0048e474	  	%s%s
+0x0048e47c	  	<%s%s%s>%s
+0x0048e488	CN	选择武将错误
+0x0048e498	CN	选择武将的准备工作尚未完成。
+0x0048e520	CN	战场缩小图
+0x0048e52c	  	SoldierFace
+0x0048e538	  	SoldierChar
+0x0048e544	  	SmallMap
+0x0048e550	  	Weather
+0x0048e558	  	Effect
+0x0048e560	  	Influence
+0x0048e56c	  	ButaiSlct
+0x0048e578	  	GoButaiSlct
+0x0048e584	  	NamePut
+0x0048e58c	  	Practice
+0x0048e598	  	MgcEffect
+0x0048e5a4	  	MgcInfluence
+0x0048e5b4	  	PracMesBox
+0x0048e5c0	  	TokugiEff
+0x0048e5cc	  	TokugiInf
+0x0048e5d8	  	SoldierFace
+0x0048e5e4	  	Effect
+0x0048e5ec	  	HexMapName
+0x0048e5f8	  	HexTurnName
+0x0048e604	  	HexTurnName
+0x0048e610	  	HexTurnName
+0x0048e61c	  	999/999 
+0x0048e628	  	%3d/%3d 
+0x0048e634	  	%3d/%3d 
+0x0048e644	  	%3d/%3d 
+0x0048e650	  	%3d 
+0x0048e658	CN	宋体
+0x0048e660	  	%s (%s)
+0x0048e668	  	%s %s
+0x0048e670	  	%s +%u
+0x0048e678	  	%s +%u
+0x0048e680	  	%s +%u
+0x0048e694	  	+%d%%
+0x0048e69c	  	-%d%%
+0x0048e6b4	  	STATIC
+0x0048e6bc	  	STATIC
+0x0048e708	CN	憅屔偑偄偭傁偄偱偡丅
+0x0048e720	CN	憅屔偑偄偭傁偄偱偡丅
+0x0048e748	  	MapAtr.dll
+0x0048e758	CN	宋体
+0x0048e788	CN	宋体
+0x0048e794	  	BUTTON
+0x0048e79c	  	No.%2d: %s
+0x0048e7a8	  	No.%2d: %s
+0x0048e7b4	CN	宋体
+0x0048e7bc	  	BUTTON
+0x0048e7c4	  	STATIC
+0x0048e7d4	CN	请把「三国志·曹操传」的游戏光盘放入光驱。
+0x0048e7ff	CN	如果已经放入，请退出ＣＤ播放程序。
+0x0048e824	  	SE00.WAV
+0x0048e830	  	SE_M_00.WAV
+0x0048e83c	  	SE_E_00.WAV
+0x0048e848	CN	三国志曹操传
+0x0048e860	CN	结束「三国志曹操传」
+0x0048e878	CN	结束「三国志曹操传」吗？
+0x0048e894	CN	三国志曹操传
+0x0048e8a1	CN	执行错误
+0x0048e8ac	CN	三国志曹操传
+0x0048e8b9	CN	执行错误
+0x0048e8c4	CN	结束游戏
+0x0048e8d0	CN	保存
+0x0048e8d8	CN	读取
+0x0048e8e0	CN	环境设定
+0x0048e8ec	CN	武将一览
+0x0048e8f8	CN	持有道具一览
+0x0048e908	CN	地形情报一览
+0x0048e918	CN	宝物图鉴
+0x0048e924	CN	胜利条件
+0x0048e930	CN	检索未执行部队
+0x0048e940	CN	战场缩小图
+0x0048e94c	CN	结束回合
+0x0048e958	CN	正在执行中
+0x0048e964	CN	请使用
+0x0048e96d	CN	色以上的调色板。
+0x0048e980	  	APPMENU
+0x0048e988	CN	需要
+0x0048e994	CN	以上的显示模式。
+0x0048eba8	  	APPMENU
+0x0048ebb0	CN	回合数
+0x0048ebb6	  	  %3d/%2d
+0x0048ebc0	  	%u ( +%d )
+0x0048ebd4	CN	出阵数
+0x0048ebda	  	 %2d  
+0x0048ebe0	CN	撤退数
+0x0048ebe6	  	 %2d
+0x0048ebee	CN	我军
+0x0048ebfa	CN	友军
+0x0048ec06	CN	敌军
+0x0048ec4c	CN	能力
+0x0048ec54	CN	装备
+0x0048ec5c	CN	策略
+0x0048ec64	CN	武将列传
+0x0048ec70	CN	部队特性
+0x0048ec80	  	%3u/%3u
+0x0048ec88	  	%3u/%3u
+0x0048ec90	  	%3u/%3u
+0x0048ec98	  	%3u/%3u
+0x0048eccc	CN	宋体
+0x0048ed19	  	ll$H
+0x0048ed29	  	$$$&<d$$&<d$$$
+0x0048ed3b	  	*IH(
+0x0048ed49	  	"TT$
+0x0048ed53	  	$**D
+0x0048ed59	  	8DDDDX  RRJJD:
+0x0048ed69	  	`` @
+0x0048ed7d	  	      
+0x0048edc4	  	`` @
+0x0048edf3	  	   @
+0x0048edfb	CN	破破破破破
+0x0048ee21	  	  BB
+0x0048ee32	CN	破哃
+0x0048ee3b	  	,,LLL
+0x0048ee40	CN	寣岨
+0x0048ee49	CN	厅览励虇
+0x0048ee53	CN	破寈
+0x0048ee5b	CN	缕评啬破破
+0x0048ee72	  	88888
+0x0048ee7b	CN	破艱
+0x0048ee81	CN	破破
+0x0048ee8b	CN	破破
+0x0048eebe	  	 @@ 
+0x0048eeea	  	$BBB
+0x0048eefa	  	"AIUUUUUUJ@!
+0x0048ef0b	  	$$$$$<BBBBB
+0x0048ef19	  	xDBBBDxDBBBDx
+0x0048ef2a	  	$BB@@@@BBB$
+0x0048ef39	  	xDBBBBBBBBBDx
+0x0048ef49	  	~@@@@@|@@@@@~
+0x0048ef59	  	~@@@@@|@@@@@@
+0x0048ef6a	  	$B@@@NBBBB&
+0x0048ef79	  	BBBBBB~BBBBBB
+0x0048efa9	  	BDDHHP`PHHDDB
+0x0048efb9	  	@@@@@@@@@@@@~
+0x0048efc9	  	AccUUIIAAAAAA
+0x0048efd9	  	BbbRRRRJJJFFB
+0x0048efea	  	$BBBBBBBBB$
+0x0048eff9	  	xDBBBDx@@@@@@
+0x0048f00a	  	$BBBBBBBRJ$
+0x0048f019	  	xDBBBDxPPHHDB
+0x0048f02a	  	$B@@ 
+0x0048f049	  	BBBBBBBBBBB$
+0x0048f059	  	AAAA""""
+0x0048f069	  	AAAAIIIUUUU"""
+0x0048f079	  	BBB$$
+0x0048f080	  	$$$BBB
+0x0048f089	  	AAA""
+0x0048f0a1	  	  @@~
+0x0048f0b9	  	AA""
+0x0048f111	  	&BB&
+0x0048f119	  	@@@@XdBBBBBdX
+0x0048f12e	  	$B@@@B$
+0x0048f13e	  	&BBBBB&
+0x0048f14e	  	$BB~@@"
+0x0048f16e	  	&BBBB&
+0x0048f179	  	@@@@XdBBBBBBB
+0x0048f1a9	  	@@@@BDHP`PHDB
+0x0048f1cd	  	ViIIIIIII
+0x0048f1dd	  	XdBBBBBBB
+0x0048f1ee	  	$BBBBB$
+0x0048f1fd	  	XdBBBBdX@@@
+0x0048f20e	  	&BBBB&
+0x0048f21d	  	,2"      
+0x0048f22e	  	$B@<
+0x0048f24d	  	BBBBBBB&
+0x0048f25d	  	BBBB$$$
+0x0048f26d	  	AIIUUUU""
+0x0048f282	  	$BBB
+0x0048f28d	  	BBBD$$
+0x0048f3f8	CN	仧帱
+0x0048f40c	CN	粒冢
+0x0048f43c	CN	粒冢
+0x0048f46c	CN	息洧
+0x0048f472	CN	澧琚
+0x0048f4b8	CN	佊剞帙

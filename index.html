@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曹操传资源浏览站</title>
+<script src="assets/vendor/tailwind.js"></script>
+<script src="assets/vendor/vue.global.prod.js"></script>
+<style>
+  :root{ --accent:#fb7185; --accent-deep:#e11d48; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Segoe UI",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    background:radial-gradient(1200px 600px at 50% -200px,#1e293b 0%,#0f172a 55%,#0b1120 100%);
+    background-attachment:fixed;
+  }
+  img{ image-rendering:pixelated; }
+  [v-cloak]{ display:none; }
+  ::selection{ background:rgba(244,63,94,.35); color:#fff; }
+  /* 细滚动条 */
+  *::-webkit-scrollbar{ width:10px; height:10px; }
+  *::-webkit-scrollbar-track{ background:transparent; }
+  *::-webkit-scrollbar-thumb{ background:#334155; border-radius:6px; border:2px solid transparent; background-clip:padding-box; }
+  *::-webkit-scrollbar-thumb:hover{ background:#475569; background-clip:padding-box; }
+  /* 毛玻璃 */
+  .glass{ background:rgba(15,23,42,.72); backdrop-filter:blur(12px) saturate(150%); -webkit-backdrop-filter:blur(12px) saturate(150%); }
+  /* 渐变标题 */
+  .page-title{ background:linear-gradient(92deg,#fda4af,#fb7185 45%,#f43f5e); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:.5px; }
+  /* 通用过渡 */
+  button,a,.lift{ transition:all .18s cubic-bezier(.4,0,.2,1); }
+  .lift:hover{ transform:translateY(-2px); }
+  /* 页签淡入淡出 */
+  .fade-enter-active{ transition:opacity .26s ease, transform .26s ease; }
+  .fade-leave-active{ transition:opacity .1s ease; }
+  .fade-enter-from{ opacity:0; transform:translateY(8px); }
+  .fade-leave-to{ opacity:0; }
+  /* 行展开 */
+  .exp-enter-active,.exp-leave-active{ transition:opacity .2s ease; }
+  .exp-enter-from,.exp-leave-to{ opacity:0; }
+  /* 进入动画 */
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
+  .anim-in{ animation:fadeUp .35s cubic-bezier(.4,0,.2,1) both; }
+  /* 骨架屏 */
+  @keyframes shimmer{ 0%{background-position:-400px 0;} 100%{background-position:400px 0;} }
+  .skeleton{ background:linear-gradient(90deg,#1e293b 25%,#334155 50%,#1e293b 75%); background-size:800px 100%; animation:shimmer 1.4s infinite linear; border-radius:8px; }
+  /* 导航按钮微光 */
+  .nav-btn.active{ box-shadow:0 4px 14px rgba(244,63,94,.4); }
+  /* 卡片 */
+  .card{ background:rgba(30,41,59,.55); border:1px solid rgba(148,163,184,.1); border-radius:14px; }
+</style>
+</head>
+<body class="text-slate-200">
+<div id="app" v-cloak>
+  <nav class="fixed top-0 inset-x-0 z-30 glass border-b border-slate-700/50"
+       :class="scrolled ? 'shadow-xl shadow-black/40' : ''">
+    <div class="h-14 flex items-center gap-1.5 px-5 overflow-x-auto whitespace-nowrap max-w-[1400px] mx-auto">
+      <button @click="go('home')" class="flex items-center gap-2 mr-3 shrink-0">
+        <span class="text-lg leading-none">⚔</span>
+        <span class="page-title font-bold text-[15px]">曹操传资源站</span>
+      </button>
+      <button v-for="t in tabs" :key="t.k" @click="go(t.k)"
+        class="nav-btn px-3.5 py-1.5 rounded-lg text-sm shrink-0 font-medium"
+        :class="tab===t.k ? 'active bg-rose-500 text-white' : 'text-slate-300 hover:bg-slate-700/70 hover:text-white'">{{t.label}}</button>
+    </div>
+  </nav>
+
+  <main class="pt-16 px-5 pb-12 max-w-[1320px] mx-auto">
+    <!-- 加载骨架屏（仅数据表页签需要 data.json） -->
+    <div v-if="!loaded && ['units','items','forces','magics','terrains'].includes(tab)" class="space-y-3 anim-in">
+      <div class="skeleton h-7 w-48"></div>
+      <div class="skeleton h-4 w-80"></div>
+      <div class="skeleton h-10 w-full mt-4" v-for="n in 8" :key="n"></div>
+      <p class="text-slate-500 text-xs pt-2">加载中… 若长时间空白，请确认通过本地服务访问（http://localhost:8000）。</p>
+    </div>
+
+    <!-- 概览首页 -->
+    <section v-if="tab==='home'" key="home" class="anim-in">
+      <div class="card p-7 mb-6 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 text-[160px] opacity-[0.06] select-none pointer-events-none">⚔</div>
+        <h1 class="page-title text-3xl font-bold mb-2">曹操传资源浏览站</h1>
+        <p class="text-slate-300 text-sm leading-relaxed max-w-[680px]">《三國志曹操传》(KOEI) 的自包含资源浏览站——从原始 <code class="text-rose-300">.e5</code>/<code class="text-rose-300">.eex</code> 文件与 <code class="text-rose-300">Ekd5.exe</code> 中提取、逆向出的全部游戏数据、美术、音视频、剧本与战斗机制，供复刻开发者参考。</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-7">
+        <div v-for="s in homeStats" :key="s.label" class="card p-4 text-center lift cursor-pointer" @click="go(s.tab)">
+          <div class="text-2xl font-bold page-title">{{s.num}}</div>
+          <div class="text-slate-400 text-xs mt-1">{{s.label}}</div>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <button v-for="t in tabs" :key="t.k" @click="go(t.k)"
+          class="card p-4 text-left lift flex items-start gap-3 group">
+          <span class="text-2xl shrink-0 mt-0.5 group-hover:scale-110 transition-transform">{{homeIcon[t.k]||'📄'}}</span>
+          <div>
+            <div class="font-semibold text-slate-100 group-hover:text-rose-300 transition-colors">{{t.label}}</div>
+            <div class="text-slate-500 text-xs mt-0.5 leading-snug">{{homeDesc[t.k]||''}}</div>
+          </div>
+        </button>
+      </div>
+      <p class="text-slate-600 text-xs mt-7 text-center">快捷键：<kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-400">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-400">→</kbd> 切换页 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-400">/</kbd> 搜索 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-400">Esc</kbd> 关闭 · 本地服务运行，自包含无需原始游戏文件</p>
+    </section>
+
+    <!-- 数据表 -->
+    <section v-else-if="loaded && !['assets','text','audio','video','scripts','levels','anim','mechanics'].includes(tab)" :key="tab" class="anim-in">
+      <h2 class="page-title text-xl font-bold mb-1">{{cur.label}} ({{rows.length}})</h2>
+      <p class="text-slate-500 text-xs mb-3">{{cur.note}} · 点击行展开查看全部字段</p>
+      <div class="relative mb-3 w-64 focus-within:w-72 transition-all">
+        <span v-if="cur.search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm pointer-events-none">🔍</span>
+        <input v-if="cur.search" v-model="q" :placeholder="'搜索 '+cur.label+'…（按 / 聚焦）'"
+          class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-800/70 border border-slate-600 text-sm outline-none focus:border-rose-400 focus:bg-slate-800 transition-colors">
+      </div>
+      <table class="w-full text-sm border-collapse">
+        <thead><tr>
+          <th v-for="c in cur.cols" :key="c.k" @click="sortBy(c.k)"
+            class="bg-slate-800 text-rose-300 px-3 py-2.5 text-left sticky top-14 cursor-pointer whitespace-nowrap hover:bg-slate-700 border-b-2 border-rose-500/30 transition-colors">
+            {{c.t}}<span class="text-[10px] text-rose-400">{{sortK===c.k ? (sortAsc?' ▲':' ▼') : ''}}</span>
+          </th>
+        </tr></thead>
+        <tbody>
+          <template v-for="r in rows" :key="r.id">
+            <tr @click="expanded = expanded===tab+r.id ? null : tab+r.id"
+              class="border-b border-slate-800 hover:bg-rose-500/5 even:bg-slate-800/20 cursor-pointer transition-colors"
+              :class="expanded===tab+r.id ? 'bg-rose-500/10' : ''">
+              <td v-for="c in cur.cols" :key="c.k" class="px-3 py-1.5 whitespace-nowrap">
+                <img v-if="c.img" :src="c.img(r)" :class="c.cls" class="bg-black border border-slate-700"
+                  @error="$event.target.style.visibility='hidden'">
+                <span v-else-if="c.badge" class="px-2 py-0.5 rounded text-xs" :class="c.color(r[c.k])">{{c.fmt(r[c.k],r)}}</span>
+                <template v-else-if="c.bar">{{r[c.k]}}<span class="inline-block h-3 ml-1 bg-rose-500 rounded-sm align-middle"
+                  :style="{width:Math.max(2,r[c.k]/c.bar*70)+'px'}"></span></template>
+                <span v-else :class="c.k==='name' && 'font-bold'">{{c.fmt ? c.fmt(r[c.k],r) : disp(r[c.k])}}</span>
+              </td>
+            </tr>
+            <tr v-if="expanded===tab+r.id" class="bg-slate-800/80">
+              <td :colspan="cur.cols.length" class="p-4">
+                <div v-if="descText(r)" class="mb-3 text-[13px] leading-relaxed text-slate-200 bg-slate-900/50 rounded p-3 max-w-[760px]">{{descText(r)}}</div>
+                <div class="flex gap-5 flex-wrap items-start">
+                  <div v-for="im in detailImgs(r)" :key="im.label" class="text-center shrink-0">
+                    <div class="text-slate-500 text-xs mb-1">{{im.label}}</div>
+                    <img :src="im.src" :style="im.style" class="bg-black border border-slate-700"
+                      @error="$event.target.style.visibility='hidden'">
+                  </div>
+                  <div class="grid gap-x-5 gap-y-1 flex-1 min-w-[280px]"
+                    style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+                    <div v-for="f in scalarFields(r)" :key="f.k" class="flex gap-2 text-[13px]">
+                      <span class="text-slate-500 min-w-[64px]">{{f.label}}</span><span>{{f.v}}</span>
+                    </div>
+                  </div>
+                </div>
+                <div v-for="b in arrayBlocks(r)" :key="b.label" class="mt-3">
+                  <div class="text-rose-400 text-xs mb-1">{{b.label}}<span v-if="b.note" class="text-slate-500">（{{b.note}}）</span></div>
+                  <div v-if="b.items.length" class="flex flex-wrap gap-1.5">
+                    <span v-for="(it,j) in b.items" :key="j" class="bg-slate-700 rounded px-2 py-0.5 text-xs">
+                      {{it.name}}<b v-if="it.val!==''" class="text-rose-300 ml-1">{{it.val}}</b>
+                    </span>
+                  </div>
+                  <div v-else class="text-slate-600 text-xs">（无）</div>
+                </div>
+                <div v-if="tab==='terrains'" class="mt-1">
+                  <div class="text-rose-400 text-xs mb-1">各兵种在此地形：<b style="color:#34d399">防御修正</b>(10基准,绿↑红↓) / 移动消耗(×=不可通行)</div>
+                  <div class="grid gap-1" style="grid-template-columns:repeat(auto-fill,minmax(104px,1fr))">
+                    <div v-for="(c,i) in terrainCells(r)" :key="i" class="bg-slate-800 rounded px-2 py-1 text-xs flex justify-between gap-1">
+                      <span class="text-slate-400 truncate">{{c.name}}</span>
+                      <span class="shrink-0"><b :style="{color:defColor(c.def)}">{{c.def}}</b><span class="text-slate-600">/</span><b :style="{color:c.mv===255?'#ef4444':'#cbd5e1'}">{{c.mv===255?'×':c.mv}}</b></span>
+                    </div>
+                  </div>
+                </div>
+                <div v-if="itemEquip(r)" class="mt-3">
+                  <div class="text-rose-400 text-xs mb-1">可装备兵种（{{itemEquip(r).length}}）</div>
+                  <div v-if="itemEquip(r).length" class="flex flex-wrap gap-1.5">
+                    <span v-for="(n,j) in itemEquip(r)" :key="j" class="bg-slate-700 rounded px-2 py-0.5 text-xs">{{n}}</span>
+                  </div>
+                  <div v-else class="text-slate-600 text-xs">（无兵种可装备）</div>
+                </div>
+                <div v-if="tab==='magics'" class="mt-3 text-xs flex items-center gap-2 flex-wrap">
+                  <span class="text-slate-500">法术动画（法术↔具体动画的精确映射在 exe 内，此处可浏览全部）：</span>
+                  <button @click="anim.type='meff';anim.id=0;tab='anim'" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600">▶ 法术特效 (Meff)</button>
+                  <button @click="anim.type='mcall';anim.id=0;tab='anim'" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600">▶ 必杀/召唤演出 (Mcall)</button>
+                </div>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 美术资源画廊 -->
+    <section v-else-if="tab==='assets'" key="assets" class="anim-in">
+      <h2 class="page-title text-xl font-bold mb-1">美术资源</h2>
+      <p class="text-slate-500 text-xs mb-3">展示每个 .e5 文件的全部条目；能对应到武将/物品的标出名称，其余标条目编号 · 点图放大，可 ← → 翻页</p>
+      <div class="flex gap-2 mb-4 flex-wrap">
+        <button v-for="g in manifestGals" :key="g.key" @click="gal=g.key"
+          class="px-3 py-1.5 rounded text-sm transition" :class="gal===g.key?'bg-rose-500 text-white':'bg-slate-700 hover:bg-slate-600'">{{g.label}} ({{g.count}})</button>
+      </div>
+      <div class="flex flex-wrap gap-2 items-end">
+        <div v-for="(n,gi) in galItems" :key="n.file" @click="openPreview({src:galSrc(n.file),label:n.label+'  ['+curGal.dir+'/'+n.file+']'}, galItems.map(m=>({src:galSrc(m.file),label:m.label+'  ['+curGal.dir+'/'+m.file+']'})), gi)"
+          class="bg-slate-700 border rounded p-1.5 text-center cursor-pointer hover:border-rose-400 lift"
+          :class="n.named ? 'border-slate-600' : 'border-slate-700/40'">
+          <img :src="galSrc(n.file)" :style="thumbStyle" class="bg-black border border-slate-700 mx-auto mb-1"
+            @error="$event.target.parentElement.style.display='none'">
+          <div class="text-[11px] max-w-[120px] truncate" :class="n.named?'text-slate-300':'text-slate-500'">{{n.label}}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 音乐 / 音效 -->
+    <section v-else-if="tab==='audio'" key="audio" class="anim-in">
+      <h2 class="page-title text-xl font-bold mb-3">音乐 / 音效</h2>
+      <div class="flex gap-2 mb-4 flex-wrap">
+        <button v-for="a in audioGroups" :key="a.key" @click="audioGroup=a.key"
+          class="px-3 py-1.5 rounded text-sm" :class="audioGroup===a.key?'bg-rose-500 text-white':'bg-slate-700 hover:bg-slate-600'">{{a.label}} ({{a.count}})</button>
+      </div>
+      <div class="grid gap-2" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">
+        <div v-for="f in (curAudio.files||[])" :key="f" class="bg-slate-800/60 rounded p-2">
+          <div class="text-[12px] text-slate-300 mb-1 truncate">{{f}}</div>
+          <audio controls preload="none" class="w-full h-8" :src="audioSrc(f)"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- 战斗机制 / 游戏逻辑（反汇编逆向 + 社区实测）-->
+    <section v-else-if="tab==='mechanics'" key="mechanics" class="anim-in">
+      <h2 class="page-title text-xl font-bold mb-1">战斗机制 / 游戏逻辑</h2>
+      <p class="text-slate-500 text-xs mb-3">
+        <span class="inline-block bg-emerald-500/25 text-emerald-300 rounded px-1.5">机器码确认</span> = 反汇编 Ekd5.exe 逆向得出（含函数地址）；
+        <span class="inline-block bg-amber-500/25 text-amber-300 rounded px-1.5">社区实测</span> = 玩家黑盒拟合，参考为主；
+        <span class="inline-block bg-sky-500/25 text-sky-300 rounded px-1.5">已定位入口</span> = 逻辑确在代码中、已追踪到调用链入口，但需动态调试深挖。详见 <code>tools/reverse/逆向笔记.md</code>
+      </p>
+      <div class="grid gap-3" style="grid-template-columns:repeat(auto-fill,minmax(420px,1fr))">
+        <div v-for="(m,i) in mechanics" :key="i" class="bg-slate-800/60 rounded p-3 border-l-4" :class="m.tag==='rev'?'border-emerald-500':(m.tag==='partial'?'border-sky-500':'border-amber-500')">
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <span class="font-bold text-slate-100">{{m.t}}</span>
+            <span class="text-[10px] rounded px-1.5" :class="m.tag==='rev'?'bg-emerald-500/25 text-emerald-300':(m.tag==='partial'?'bg-sky-500/25 text-sky-300':'bg-amber-500/25 text-amber-300')">{{m.tag==='rev'?'机器码确认':(m.tag==='partial'?'已定位入口·需动态调试':'社区实测')}}</span>
+            <span v-if="m.addr" class="text-[10px] text-slate-500 font-mono">@{{m.addr}}</span>
+          </div>
+          <div class="space-y-1 mb-2">
+            <div v-for="(l,j) in m.lines" :key="j" class="text-[13px] text-slate-200 font-mono leading-snug">{{l}}</div>
+          </div>
+          <div class="text-xs text-slate-400">{{m.note}}</div>
+        </div>
+      </div>
+
+      <!-- 108 状态机全表 -->
+      <h3 class="text-rose-400 font-bold mt-6 mb-1">战斗状态机全表（108 状态 @0x4109ef）</h3>
+      <p class="text-slate-500 text-xs mb-2">每个状态 = 跳表分派到的处理函数。有<span class="text-emerald-300">功能线索</span>的来自反汇编(处理函数及子函数的字符串/已知调用)；其余仅有函数地址，精确功能待逐函数确认。</p>
+      <div class="overflow-auto" style="max-height:520px">
+        <table class="text-xs border-collapse">
+          <thead><tr>
+            <th class="bg-slate-700 text-rose-400 px-2 py-1 text-left sticky top-0">状态</th>
+            <th class="bg-slate-700 text-rose-400 px-2 py-1 text-left sticky top-0">处理函数</th>
+            <th class="bg-slate-700 text-rose-400 px-2 py-1 text-left sticky top-0">功能线索（字符串 / 已知调用）</th>
+          </tr></thead>
+          <tbody>
+            <tr v-for="s in states" :key="s.id" class="border-b border-slate-800" :class="(s.strings.length||s.calls.length)?'bg-emerald-500/5':''">
+              <td class="px-2 py-1 text-slate-400">{{s.id}}</td>
+              <td class="px-2 py-1 font-mono text-slate-500">{{s.handler||'—'}}</td>
+              <td class="px-2 py-1">
+                <span v-if="s.strings.length" class="text-emerald-200">{{s.strings.join(' / ')}}</span>
+                <span v-if="s.calls.length" class="text-sky-300 ml-1">〔{{s.calls.join('、')}}〕</span>
+                <span v-if="!s.strings.length && !s.calls.length" class="text-slate-600">（仅地址，待确认）</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 单位动画播放器 -->
+    <section v-else-if="tab==='anim'" key="anim" class="anim-in">
+      <h2 class="page-title text-xl font-bold mb-1">单位动画</h2>
+      <p class="text-slate-500 text-xs mb-3">精灵图逐帧播放。移动 11帧 / 攻击 12帧 / 特技 5帧（方形帧），含多朝向与动作姿态</p>
+      <div class="flex gap-2 mb-3 flex-wrap items-center">
+        <button v-for="t in animTypes" :key="t.k" @click="anim.type=t.k;loadAnim()"
+          class="px-3 py-1.5 rounded text-sm" :class="anim.type===t.k?'bg-rose-500 text-white':'bg-slate-700 hover:bg-slate-600'">{{t.label}}</button>
+        <span class="text-slate-500 text-sm ml-2">{{anim.type==='mcall'?'演出组':(anim.type==='meff'?'特效':'编号')}}</span>
+        <button @click="anim.id=Math.max(0,anim.id-1);loadAnim()" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-sm">◀</button>
+        <input type="number" v-model.number="anim.id" min="0" :max="curAnimType.max" @change="loadAnim()"
+          class="w-16 px-2 py-1 rounded bg-slate-700 border border-slate-600 text-sm text-center outline-none">
+        <button @click="anim.id=Math.min(curAnimType.max,anim.id+1);loadAnim()" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-sm">▶</button>
+        <span class="text-slate-500 text-xs">(0–{{curAnimType.max}})</span>
+      </div>
+      <div class="flex gap-6 flex-wrap items-start">
+        <!-- 动画画布 -->
+        <div>
+          <canvas ref="animCanvas" class="bg-slate-950 rounded border border-slate-700" style="image-rendering:pixelated"></canvas>
+          <div class="flex items-center gap-2 mt-2 text-sm">
+            <button @click="anim.playing=!anim.playing" class="px-3 py-1 rounded bg-slate-700 hover:bg-slate-600 w-16">{{anim.playing?'⏸ 暂停':'▶ 播放'}}</button>
+            <span class="text-slate-400">帧 {{anim.frame+1}}/{{anim.frames}}</span>
+          </div>
+          <div class="flex items-center gap-2 mt-2 text-xs text-slate-400">
+            <span>帧</span><input type="range" min="0" :max="anim.frames-1" v-model.number="anim.frame" @input="anim.playing=false;drawAnim()" class="w-40">
+            <span class="ml-2">速度</span><input type="range" min="1" max="15" v-model.number="anim.fps" class="w-24"><span>{{anim.fps}}fps</span>
+          </div>
+        </div>
+        <!-- 整张精灵表参考（仅竖排模式）-->
+        <div v-if="curAnimType.mode==='strip'">
+          <div class="text-slate-400 text-xs mb-1">完整精灵表（{{anim.frames}}帧）</div>
+          <img :src="`assets/images/${animDir}/${String(anim.id).padStart(3,'0')}.png`"
+            style="image-rendering:pixelated;transform:scale(2);transform-origin:top left" class="bg-slate-950 border border-slate-700" @error="$event.target.style.display='none'">
+        </div>
+      </div>
+    </section>
+
+    <!-- 关卡地图与布阵 -->
+    <section v-else-if="tab==='levels'" key="levels" class="anim-in">
+      <h2 class="page-title text-xl font-bold mb-1">关卡地图与布阵</h2>
+      <p class="text-slate-500 text-xs mb-3">左=布阵示意网格(按 S_*.eex 单位坐标精确绘制)，右=游戏战斗地图 + 小地图。蓝/红为文件中的两个阵营段(推断敌我)</p>
+      <select v-model.number="levelId" class="mb-3 px-3 py-1.5 rounded bg-slate-700 border border-slate-600 text-sm outline-none focus:border-rose-400">
+        <option v-for="b in scripts.battles" :key="b.id" :value="b.id">{{b.id}} · {{b.name}}</option>
+      </select>
+      <div class="flex gap-5 flex-wrap items-start">
+        <!-- 布阵网格 -->
+        <div>
+          <div class="text-slate-400 text-xs mb-1">布阵示意 ({{grid.nx}}×{{grid.ny}} 格，{{(curLevel.units||[]).length}} 单位)</div>
+          <svg :width="grid.nx*22" :height="grid.ny*22" :viewBox="`0 0 ${grid.nx*22} ${grid.ny*22}`" class="bg-slate-950 rounded border border-slate-700">
+            <g v-for="gx in grid.nx" :key="'vx'+gx"><line :x1="gx*22" y1="0" :x2="gx*22" :y2="grid.ny*22" stroke="#1e293b"/></g>
+            <g v-for="gy in grid.ny" :key="'vy'+gy"><line x1="0" :y1="gy*22" :x2="grid.nx*22" :y2="gy*22" stroke="#1e293b"/></g>
+            <g v-for="(u,i) in (curLevel.units||[])" :key="i">
+              <circle :cx="u.x*22+11" :cy="u.y*22+11" r="9" :fill="sideColor(u.side)" stroke="#fff" stroke-width="1"/>
+              <text :x="u.x*22+11" :y="u.y*22+15" text-anchor="middle" font-size="9" fill="#fff">{{u.id<200?u.name.slice(0,1):''}}</text>
+            </g>
+          </svg>
+        </div>
+        <!-- 战斗地图 + 小地图 -->
+        <div>
+          <div class="text-slate-400 text-xs mb-1">战斗地图 (Hm{{String(levelId).padStart(2,'0')}})</div>
+          <img :src="`assets/images/scene/${String(levelId).padStart(3,'0')}.png`" style="width:360px;height:360px" class="bg-black border border-slate-700 rounded" @error="$event.target.style.display='none'">
+        </div>
+        <div>
+          <div class="text-slate-400 text-xs mb-1">小地图</div>
+          <img :src="`assets/images/smlmap/${String(levelId).padStart(3,'0')}.png`" style="width:180px;height:180px" class="bg-black border border-slate-700 rounded" @error="$event.target.style.display='none'">
+          <div class="mt-3 text-xs" v-if="conditions.win.length||conditions.lose.length">
+            <div class="text-emerald-400 font-bold">胜利条件</div>
+            <div v-for="(c,i) in conditions.win" :key="'w'+i" class="text-slate-300 pl-2">{{c}}</div>
+            <div class="text-rose-400 font-bold mt-1">失败条件</div>
+            <div v-for="(c,i) in conditions.lose" :key="'l'+i" class="text-slate-300 pl-2">{{c}}</div>
+          </div>
+        </div>
+      </div>
+      <!-- 剧情事件序列 -->
+      <div class="mt-4" v-if="(curLevel.events||[]).length">
+        <div class="text-rose-400 text-sm font-bold mb-1">剧情事件序列 ({{curLevel.events.length}})<span class="text-slate-500 font-normal text-xs"> · 按游戏内顺序触发；@坐标与悬停可见的原始脚本字节为初步逆向，语义待确认</span></div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <template v-for="(e,i) in curLevel.events" :key="i">
+            <span @click="tab='scripts';scriptKind='battles';scriptId=levelId"
+              :title="'原始脚本字节(hex): '+e.raw"
+              class="bg-rose-500/20 text-rose-300 rounded px-2 py-0.5 text-xs cursor-pointer hover:bg-rose-500/40">◆ {{e.name}}<span v-if="e.pos" class="opacity-60"> @({{e.pos[0]}},{{e.pos[1]}})</span></span>
+            <span v-if="i<curLevel.events.length-1" class="text-slate-600 text-xs">→</span>
+          </template>
+        </div>
+      </div>
+      <!-- 编制表 -->
+      <div class="mt-4">
+        <div class="text-rose-400 text-sm font-bold mb-1">单位编制</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span v-for="(u,i) in (curLevel.units||[])" :key="i" class="rounded px-2 py-0.5 text-xs" :style="{background:sideColor(u.side)+'33', color:sideColor(u.side)}">
+            {{u.name}} <span class="opacity-60">({{u.x}},{{u.y}})</span>
+          </span>
+        </div>
+      </div>
+      <!-- 本关道具屋（商店并入关卡）-->
+      <div class="mt-4" v-if="curShop">
+        <div class="text-rose-400 text-sm font-bold mb-1">本关道具屋（战前可购买）<span class="text-slate-500 font-normal text-xs"> · 武将：{{curShop.boss}} / {{curShop.keeper}}</span></div>
+        <div class="text-[13px]"><span class="text-slate-500">装备：</span><span class="text-slate-200">{{curShop.equip.join('、')||'—'}}</span></div>
+        <div class="text-[13px]"><span class="text-slate-500">消耗品：</span><span class="text-slate-200">{{curShop.cons.join('、')||'—'}}</span></div>
+      </div>
+    </section>
+
+    <!-- 视频 -->
+    <section v-else-if="tab==='video'" key="video" class="anim-in">
+      <h2 class="page-title text-xl font-bold mb-1">过场动画</h2>
+      <p class="text-slate-500 text-xs mb-3">原始 Cinepak AVI 已转码为 H.264 MP4（注：open/logo/end 在本版游戏中为同一段视频）</p>
+      <div class="grid gap-4" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">
+        <div v-for="v in videos" :key="v.file" class="bg-slate-800/60 rounded p-2">
+          <div class="text-[13px] text-slate-300 mb-1">{{v.label}} <span class="text-slate-600">({{v.file}})</span></div>
+          <video controls preload="metadata" :src="'assets/video/'+v.file" class="w-full rounded bg-black"></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- 剧本脚本 (S_/R_.eex) -->
+    <section v-else-if="tab==='scripts'" key="scripts" class="anim-in">
+      <h2 class="page-title text-xl font-bold mb-1">剧本脚本</h2>
+      <p class="text-slate-500 text-xs mb-3">从 <code>S_*.eex</code>(战斗)/<code>R_*.eex</code>(剧情) 逆向提取的完整剧本：事件/胜负条件/对话，按游戏内顺序。蓝色=说话者，◆=事件标签</p>
+      <div class="flex gap-2 mb-3 flex-wrap items-center">
+        <button @click="scriptKind='battles';scriptId=scripts.battles[0]?.id||0"
+          class="px-3 py-1.5 rounded text-sm" :class="scriptKind==='battles'?'bg-rose-500 text-white':'bg-slate-700 hover:bg-slate-600'">战斗 S_ ({{scripts.battles.length}})</button>
+        <button @click="scriptKind='story';scriptId=scripts.story[0]?.id||0"
+          class="px-3 py-1.5 rounded text-sm" :class="scriptKind==='story'?'bg-rose-500 text-white':'bg-slate-700 hover:bg-slate-600'">剧情 R_ ({{scripts.story.length}})</button>
+        <select v-model.number="scriptId" class="px-3 py-1.5 rounded bg-slate-700 border border-slate-600 text-sm outline-none focus:border-rose-400">
+          <option v-for="s in scripts[scriptKind]" :key="s.id" :value="s.id">{{scriptKind==='battles' ? (s.id+' · '+s.name) : ('R_'+String(s.id).padStart(2,'0'))}}</option>
+        </select>
+        <span class="text-slate-500 text-xs">{{(curScript.texts||[]).length}} 条</span>
+        <label class="text-xs text-slate-400 flex items-center gap-1 cursor-pointer select-none ml-2">
+          <input type="checkbox" v-model="showOps" class="accent-rose-500"> 显示演出编排 ⚙
+        </label>
+        <button v-if="scriptKind==='battles'" @click="duelIndexOpen=!duelIndexOpen"
+          class="px-3 py-1.5 rounded text-sm ml-auto" :class="duelIndexOpen?'bg-rose-500 text-white':'bg-slate-700 hover:bg-slate-600'">⚔ 全部单挑总览 ({{allDuels.length}})</button>
+      </div>
+      <div v-if="duelIndexOpen && scriptKind==='battles'" class="mb-4 max-w-[840px] bg-slate-800/60 rounded-lg p-3 border border-rose-900/40">
+        <div class="text-rose-400 text-sm font-bold mb-2">⚔ 全部单挑总览 · {{allDuels.length}} 场 / {{Object.keys(duels).length}} 关 <span class="text-slate-500 font-normal text-xs">点击跳转到对应关卡</span></div>
+        <div class="grid sm:grid-cols-2 gap-1">
+          <button v-for="(d,i) in allDuels" :key="i" @click="scriptId=d.lid;duelIndexOpen=false"
+            class="text-left text-[12px] bg-slate-900/60 hover:bg-slate-700 rounded px-2 py-1 flex gap-2">
+            <span class="text-slate-500 shrink-0">S_{{String(d.lid).padStart(2,'0')}}</span>
+            <span class="text-rose-300/80 shrink-0">{{d.lname}}</span>
+            <span class="text-slate-200">{{d.fighters.length ? d.fighters.join(' · ') : '—'}}</span>
+          </button>
+        </div>
+      </div>
+      <p v-if="showOps" class="text-slate-500 text-xs mb-2 max-w-[840px]">每句台词旁的 <span class="text-emerald-400">⚙ 标签</span>是该句前的预定义编排指令(同步/动作/坐标)，从 .eex 静态解析——证明单挑/事件演出是写死的脚本，不是动态生成。</p>
+      <div v-if="scriptKind==='battles' && curScript.units && curScript.units.length" class="mb-4 max-w-[840px]">
+        <div class="text-rose-400 text-sm font-bold mb-1">单位编制 ({{curScript.units.length}})<span class="text-slate-500 font-normal text-xs"> · 蓝色=具名武将，灰色=杂兵(id≥200)，括号为坐标(x,y)</span></div>
+        <div class="flex flex-wrap gap-1.5">
+          <span v-for="(u,i) in curScript.units" :key="i" class="bg-slate-800 rounded px-2 py-0.5 text-xs">
+            <span :class="u.id<200?'text-sky-300':'text-slate-500'">{{u.name}}</span><span class="text-slate-600 ml-1">({{u.x}},{{u.y}})</span>
+          </span>
+        </div>
+      </div>
+      <div v-if="curDuels.length" class="mb-5 max-w-[840px]">
+        <div class="text-rose-400 text-sm font-bold mb-1">⚔ 单挑编排 ({{curDuels.length}} 场)<span class="text-slate-500 font-normal text-xs"> · EEX 预定义脚本：对白 + 动作节拍逐句对应，证明单挑演出是写死的，不是动态生成</span></div>
+        <div v-for="(du,di) in curDuels" :key="di" class="bg-slate-800/60 rounded-lg p-3 mb-2 border border-rose-900/40">
+          <div class="text-rose-300/80 text-xs font-bold mb-2">第 {{di+1}} 场</div>
+          <div v-for="(s,si) in du.steps" :key="si" class="mb-1.5">
+            <div v-if="s.ops" class="flex flex-wrap gap-1 mb-0.5">
+              <span v-for="(op,j) in s.ops" :key="j" class="text-[10px] px-1 py-0.5 rounded font-mono"
+                :class="op.startsWith('动作')?'bg-emerald-900/60 text-emerald-300':op.startsWith('坐标')?'bg-sky-900/60 text-sky-300':op.startsWith('同步')?'bg-slate-700 text-slate-400':'bg-amber-900/50 text-amber-300'">⚙{{op}}</span>
+            </div>
+            <div class="text-slate-200 text-[13px] pl-2 whitespace-pre-wrap border-l-2 border-slate-700">{{s.t}}</div>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-[840px] leading-relaxed">
+        <template v-for="(x,i) in (curScript.texts||[])" :key="i">
+          <div v-if="showOps && x.ops" class="pl-3 mt-1 flex flex-wrap gap-1">
+            <span v-for="(op,j) in x.ops" :key="j" class="text-[10px] px-1 py-0.5 rounded font-mono"
+              :class="op.startsWith('动作')?'bg-emerald-900/60 text-emerald-300':op.startsWith('坐标')?'bg-sky-900/60 text-sky-300':op.startsWith('同步')?'bg-slate-700 text-slate-400':'bg-amber-900/50 text-amber-300'">⚙{{op}}</span>
+          </div>
+          <div v-if="x.cls==='datalabel'" class="mt-2 text-slate-500 text-xs">〔数据段〕{{x.t}}</div>
+          <div v-else-if="x.cls==='condition'" class="mt-3 mb-1 text-amber-300 font-bold text-sm">◇ {{x.t}}</div>
+          <div v-else-if="x.cls==='event'" class="mt-3 mb-1 text-rose-300 font-bold bg-slate-800 rounded px-2 py-1 text-sm">◆ {{x.t}}</div>
+          <div v-else-if="x.cls==='speaker'" class="text-sky-300 text-[13px] font-semibold mt-1.5">{{x.t}}</div>
+          <div v-else class="text-slate-200 text-[13px] pl-3 whitespace-pre-wrap">{{x.t}}</div>
+        </template>
+      </div>
+    </section>
+
+    <!-- 剧情/台词文本 -->
+    <section v-else-if="tab==='text'" key="text" class="anim-in">
+      <h2 class="page-title text-xl font-bold mb-1">剧情 / 台词文本</h2>
+      <p class="text-slate-500 text-xs mb-3">取自 Imsg.e5（物品/法术/兵种说明已整合进各数据表的展开详情中）</p>
+      <div class="flex gap-2 mb-4 flex-wrap">
+        <button v-for="c in textCats" :key="c.k" @click="textCat=c.k"
+          class="px-3 py-1.5 rounded text-sm transition" :class="textCat===c.k?'bg-rose-500 text-white':'bg-slate-700 hover:bg-slate-600'">{{c.label}} ({{(T[c.k]||[]).length}})</button>
+      </div>
+      <ol class="space-y-1 max-w-[860px]">
+        <li v-for="(s,i) in (T[textCat]||[])" :key="i" class="flex gap-3 text-[13px] border-b border-slate-800 py-1.5">
+          <span class="text-slate-600 shrink-0 w-10 text-right">{{i}}</span>
+          <span class="text-slate-200 whitespace-pre-wrap">{{s.replace(/\\n/g,'\n')}}</span>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- 回到顶部 -->
+  <transition name="fade">
+    <button v-if="showTop" @click="toTop" title="回到顶部"
+      class="fixed bottom-6 right-6 z-30 w-11 h-11 rounded-full glass border border-slate-600 text-rose-300 text-lg shadow-lg hover:border-rose-400 hover:text-rose-200 lift">↑</button>
+  </transition>
+
+  <!-- 图片预览（增强：关闭按钮 / 翻页 / 缩放 / 文件信息） -->
+  <transition name="fade">
+  <div v-if="preview" @click="preview=null" class="fixed inset-0 z-40 bg-black/90 flex flex-col items-center justify-center select-none">
+    <button @click.stop="preview=null" class="absolute top-4 right-5 text-slate-300 hover:text-white text-3xl leading-none">×</button>
+    <button v-if="previewList&&previewList.length>1" @click.stop="previewStep(-1)" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-4xl px-2">‹</button>
+    <button v-if="previewList&&previewList.length>1" @click.stop="previewStep(1)" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-4xl px-2">›</button>
+    <img :src="preview.src" @click.stop="" class="max-w-[90vw] max-h-[80vh] border-2 border-rose-500 rounded shadow-2xl bg-black"
+      :style="{transform:'scale('+(preview.zoom||1)+')',transition:'transform .15s',cursor:(preview.zoom||1)>1?'zoom-out':'zoom-in'}"
+      @wheel.prevent.stop="onPreviewWheel">
+    <div class="text-rose-300 mt-4 text-sm text-center px-4">{{preview.label}}<span v-if="previewList&&previewList.length>1" class="text-slate-500 ml-2">{{previewIdx+1}} / {{previewList.length}}</span></div>
+    <div class="text-slate-600 text-xs mt-1">滚轮缩放 · ← → 翻页 · Esc 关闭</div>
+  </div>
+  </transition>
+</div>
+
+<script>
+const { createApp } = Vue;
+const FORCES = ['群雄','英雄','霸王','轻步兵','重步兵','近卫兵','弓兵','弩兵','连弩兵','轻骑兵','重骑兵','亲卫队','弓骑兵','弩骑兵','连弩骑兵','轻炮车','重炮车','霹雳车','武术家','拳士','拳圣','贼兵','义贼','豪杰','策士','参谋','军师','风水士','方术士','仙术士','道士','幻术士','妖术士','骑马策士','骑马参谋','骑马军师','舞娘','舞姬','巫女','西凉骑兵','黄巾军','海盗','驯熊师','驯虎师','都督','咒术士','仙人','辎重队','粮草队','木人','土偶','皇帝','百姓'];
+const EQUIP = ['普通剑','特殊剑','普通枪','特殊枪','普通弓','特殊弓','普通棍','特殊棍','普通炮车','特殊炮车','普通扇','特殊扇','普通宝剑','特殊宝剑','普通铠甲','特殊铠甲','普通衣服','特殊衣服'];
+const ITEM_T = {0:'普通剑',1:'特殊剑',2:'普通枪',3:'特殊枪',4:'普通弓',5:'特殊弓',6:'普通棍',7:'特殊棍',8:'普通炮车',9:'特殊炮车',10:'普通扇',11:'特殊扇',12:'普通宝剑',13:'特殊宝剑',14:'普通铠甲',15:'特殊铠甲',16:'普通衣服',17:'特殊衣服',18:'恢复HP/回合',19:'恢复MP/回合',20:'恢复状态/回合',21:'获得Exp/回合',22:'武器Exp/回合',23:'护具Exp/回合',24:'辅助攻击',25:'辅助精神',26:'辅助防御',27:'辅助爆发',28:'辅助士气',29:'辅助HP',30:'辅助MP',31:'辅助Exp',32:'辅助移动',33:'突击移动',34:'恶路移动',35:'混乱攻击',36:'中毒攻击',37:'麻痹攻击',38:'封杀策略',39:'辅助命中',40:'反击后反击',41:'致命一击',42:'远距攻击',43:'穿透攻击',44:'无反击攻击',45:'骑马攻击',46:'引导攻击',47:'辅助火策略',48:'辅助风策略',49:'节约MP',50:'可以禁咒',51:'策略模仿',52:'辅助策略命中',53:'辅助攻击防御',54:'辅助策略防御',55:'辅助全防御',56:'防御远距',57:'防御致命一击',58:'防御两次攻击',59:'减轻策略损伤',60:'MP辅助防御',61:'减轻远距损伤',62:'自动使用豆',63:'恢复HP',64:'恢复MP',65:'治疗混乱',66:'治疗中毒',67:'治疗麻痹',68:'治疗禁咒',69:'状态恢复',70:'武力上升',71:'智力上升',72:'统御力上升',73:'敏捷上升',74:'运气上升',75:'等级上升',76:'兵种上升'};
+const MAGIC_T = {0:'火',1:'水',2:'风',3:'土',4:'恢复',5:'辅助',6:'特殊'};
+const MAGIC_COLOR = ['bg-red-500/30 text-red-200','bg-sky-500/30 text-sky-200','bg-green-500/30 text-green-200','bg-amber-600/40 text-amber-200','bg-yellow-500/30 text-yellow-200','bg-purple-500/30 text-purple-200','bg-slate-500/40 text-slate-200'];
+const MAGIC_TG = {0:'敌方',1:'我方',2:'自身'};
+const FIELD_CN = {id:'序号',name:'名称',
+  type:'类别',value:'数值',price:'价格',special_effect:'特效',special_value:'特效值',upgrade:'锻炼上限',illustration:'图鉴',icon:'图标',unknown_16:'未知字节16',
+  face:'头像',pmapobj:'立绘',critical:'暴击/爆发',camp:'阵营',str:'武力',vit:'体力',int:'智力',agi:'敏捷',luk:'运气',hp:'HP',mp:'MP',force:'兵种ID',force_name:'兵种',level:'等级',weapon:'武器',armor:'防具',accessory:'饰品',unknown_12:'未知字节12',unknown_28:'未知字节28',
+  move:'移动',hitarea:'攻击范围',attack:'攻击',defense:'防御',magic_attack:'精神',morale:'士气',hp_base:'HP基础',mp_base:'MP基础',
+  target:'目标',effarea:'效果范围',mp_cost:'MP消耗',unknown_10:'未知字节10',
+  storage_unit:'存储武将',business_unit:'营业武将'};
+const TERRAIN = ['平地','山地','树林','村庄','城池','鹿砦','兵营','宝物库','关隘','大殿','城墙','城门','码头','水面','沙漠','沼泽','雪地','桥梁','栈道','悬崖'];
+const faceIdx = i => i>0 ? i+7 : 0;
+const pmapIdx = i => i*2;
+const pad = i => String(i).padStart(3,'0');
+const ARR = {
+  learn_levels: {label:'可学兵种 / 学习等级', names:FORCES, show:'pos'},
+  equip_flags:  {label:'可装备类型',          names:EQUIP,  show:'flag'},
+  equipment:    {label:'出售装备',            resolve:'item'},
+  consumables:  {label:'出售消耗品',          resolve:'item'},
+};
+
+createApp({
+  data() {
+    return {
+      D:{}, T:{}, loaded:false, tab:'home', q:'', sortK:'', sortAsc:true, expanded:null, gal:'face', preview:null, textCat:'stage_names',
+      scrolled:false, showTop:false, previewIdx:-1, previewList:null,
+      audioGroups:[], audioGroup:'bgm', videos:[],
+      scripts:{battles:[],story:[]}, scriptKind:'battles', scriptId:0, levelId:0, states:[], showOps:true, duels:{}, duelIndexOpen:false,
+      mechanics:[
+        {t:'物理攻击伤害', tag:'rev', addr:'0x43bd2c', lines:[
+          '攻≥防：伤害 = 攻击方等级 + 25 + (攻击力 − 防御力) ÷ 2',
+          '攻<防：伤害 = 等级 + 25 − (防御力 − 攻击力) ÷ 2，结果≤0 时取最小伤害 1',
+          '若攻击类型 ∈ {3, 16, 17}：伤害 × 1.5 (imul 3; shr 1)',
+          '最终：伤害 × 百分比修正 ÷ 100（地形/状态减伤，读战斗实例 +0x3d 字段）'],
+         note:'反汇编确认。纠正社区"+28"的误传——实际是「等级+25」。1.5倍类型加成与百分比修正是逆向新发现，社区实测版没有。'},
+        {t:'随机数系统（自定义 LCG）', tag:'rev', addr:'0x47fae7', lines:[
+          'seed = seed × 0x41C64E6D + 0x3039      (0x3039 = 12345)',
+          '随机值 = (seed >> 16) & 0x7FFF',
+          '判定：rand() % 100 < 概率 → 命中/暴击/状态触发  (@0x47fb32)'],
+         note:'所有随机判定的底层。种子存于 @0x48ecd4。'},
+        {t:'核心工具函数', tag:'rev', addr:'0x47fab5 / 0x47fad0', lines:[
+          '属性合成（饱和加法）：min(a + b, 上限)        @0x47fab5',
+          '攻防减法（下限保护）：max(下限, a − b)        @0x47fad0'],
+         note:'属性数值用饱和加法合成，避免溢出。'},
+        {t:'内存数据结构', tag:'rev', addr:'0x4b2c50 / 0x4a1b68', lines:[
+          '兵种数据数组 @0x4b2c50，36 字节/条（特性：+0x18攻击 / +0x19 / +0x1a精神 / +0x1b）',
+          '战斗单位实例数组 @0x4a1b68，72 字节/条（运行时：HP / 状态 / 位置等）',
+          '战斗管理对象 @0x4b5df0；单位索引→实例指针 call @0x45f670'],
+         note:'反汇编确认。特性 S/A/B/C=4/3/2/1 对应本站兵种数据 attack/defense/magic_attack/critical。'},
+        {t:'状态异常判定', tag:'rev', addr:'0x43c7d6', lines:[
+          '算出触发概率（从战斗实例字段读，或特定状态时 100%）→ rand()%100 判定',
+          '命中则施加状态 call @0x45aa5c（状态 ID 0x82/0x84/0x9e…）'],
+         note:'逆向发现：游戏许多"率"是从单位状态字段直接读/查表，而非纯实时公式。'},
+        {t:'EEX 脚本解释器', tag:'rev', addr:'0x410273', lines:[
+          'EEX 文件 = 6字节头(EEX魔数 + 版本 01 02) + TLV 记录流',
+          '每条记录 = opcode(u16) + 长度(u16) + 数据[长度字节]',
+          'opcode=0 → 脚本结束；opcode=1 → 处理数据块(call 0x47c74e)',
+          '主循环 @0x410335：读 opcode → 分派 → 指针 += 记录长，跳下一条'],
+         note:'反汇编确认 EEX 容器格式与解释器主循环，解开了 .eex 整体结构。数据块(opcode=1)内部是事件编排脚本(见下条)。'},
+        {t:'事件/单挑编排（预定义脚本，可解析）', tag:'rev', addr:'EEX数据块', lines:[
+          'EEX 事件 = 「编排指令」固定序列：02 05=显示对白 / 0x4c=动作动画 / 0x26=同步 / 0x04=坐标',
+          '例「单挑处置」(关羽斩华雄)：对白("我乃关羽…"→"哇啊!"受击→"斩了敌将华雄!")与动作指令交织',
+          '编排是预定义数据(非动态生成)，对白序列已在「剧本脚本」页提取',
+          '控制指令(动作/同步/坐标)结构已识别，精确 opcode 语义可进一步对齐解析'],
+         note:'修正之前判断：单挑/事件编排确实是 EEX 里的预定义脚本(对白+动作指令的固定序列)，编排数据可静态解析，不是动态生成。只有"执行这些编排指令的解释器"在 exe。'},
+        {t:'属性数值（攻击力等）', tag:'comm', addr:'', lines:[
+          '攻击力 = 武力 ÷ 2 + 攻击特性 × 等级',
+          '精神力 = 智力 ÷ 2 + 精神特性 × 等级',
+          '防御力 = 统率 ÷ 2 + 防御特性 × 等级',
+          '爆发力 = 敏捷 ÷ 2 + 爆发特性 × 等级',
+          '特性 S/A/B/C = 4/3/2/1；敌方计算时等级 − 1'],
+         note:'社区实测公式。其中"特性是兵种数据字节"已被逆向确认。'},
+        {t:'命中率（用爆发力对比，X=我方 Y=敌方）', tag:'comm', addr:'', lines:[
+          'X > 2Y：命中率 = 100%',
+          'X > Y ：命中率 = (X − Y) × 10 ÷ Y + 90',
+          'X > Y/2：命中率 = (X − Y/2) × 30 ÷ (Y/2) + 60',
+          '否则  ：命中率 = (X − Y/3) × 30 ÷ (Y/3) + 30',
+          '盾 / 盾甲：最终结果 − 15%'],
+         note:'社区黑盒实测。逆向发现游戏部分"率"实为查表/读状态字段(@0x43c738)，此公式为近似。'},
+        {t:'法术（策略）伤害', tag:'comm', addr:'', lines:[
+          '攻击类策略 HP伤害 = [施法者等级 + (施法精神 − 受术精神) ÷ 3 + 基础值] × 7 ÷ 10 + 14',
+          '基础值随法术类型变化（灼热 = 5…）；属性克制 火/水/风/土 = magics.type'],
+         note:'社区实测。'},
+        {t:'HP / MP', tag:'comm', addr:'', lines:[
+          'HP = 兵种HP基础 + 武将加成 + HP增强 × (等级 + 2 × 印授次数)',
+          'MP = 兵种MP基础 + 武将加成 + MP增强 × (等级 + 2 × 印授次数)'],
+         note:'社区实测。兵种基础值 = forces.hp_base/mp_base；仅曹操军武将享受加成。'},
+        {t:'兵种转职等级', tag:'rev', addr:'0x41c6de', lines:[
+          '转职到下一兵种需要等级 = ((兵种阶 % 3) + 1) × 15',
+          '即三阶递增：15 / 30 / 45 级',
+          '当前等级 ≥ 需要等级，才能转职到下一兵种'],
+         note:'反汇编确认。兵种三个一组(如 轻步兵→重步兵→近卫兵)，逐阶转职依次需 15/30/45 级。'},
+        {t:'成长 / 装备锻炼', tag:'comm', addr:'锻炼显示@0x4084e1', lines:[
+          '装备等级随武将等级：每升 4 级，道具等级 +1（直到 2 级高级装备）',
+          '武器/护具锻炼到上限后显示"等级上升"，数值提升；锻炼上限 = items.upgrade'],
+         note:'社区实测 + 逆向定位到锻炼处理函数(表现层@0x4084e1)。经验获取的确切公式经反汇编发现是查表/读状态字段，非简洁算式。'},
+        {t:'游戏引擎架构（C++ OOP 场景系统）', tag:'rev', addr:'虚表@0x486610', lines:[
+          '核心抽象 = 「场景对象」(多态，靠虚表)',
+          '场景虚表：[+4]=EEX脚本解释器(0x410273) / [+8]=状态机 / 其余=虚方法',
+          '共 2 个场景类：主关卡场景(状态机0x4109ef,108状态) + 通用场景框架(0x4105a8,10状态)',
+          '每个场景 = EEX解释器(跑剧情) + 状态机(管流程) + 多态虚方法'],
+         note:'虚表逆向揭示曹操传的核心架构：一个"场景对象"用状态机驱动流程、EEX解释器跑剧情事件，二者配合。游戏全程(章节-战斗循环)在主关卡场景的108状态机里运行。这是整个游戏的骨架。'},
+        {t:'游戏主流程状态机（108 状态）', tag:'rev', addr:'0x4109ef', lines:[
+          '是「游戏主场景/关卡」对象的状态机——与 EEX 脚本解释器(0x410273)同在虚表 @0x486618，是同一对象的方法',
+          '覆盖游戏主线全程：章节剧情→布阵→战斗→获得/学习→结算→下一章',
+          '@0x4109ef：108 状态，jmp [状态×4 + 0x41112f] 跳表分派',
+          '关键状态：90开始作战/26胜负条件/16单位行动/57学策略/61·62得物品/89通关结算/103章节切换/4确认'],
+         note:'反汇编确认：这不只是"战斗"状态机，而是游戏主场景对象的状态机(同对象还含EEX剧情脚本解释器)，驱动整个游戏进程。骨架与关键状态已逆出，全部108状态见下方全表。'},
+        {t:'战斗系统架构（命令模式 + 调用链）', tag:'partial', addr:'0x438308', lines:[
+          '命令模式：攻击=发命令(ID 0x9d)→分发对象 0x4b5df0→攻击核心 0x438308',
+          '攻击执行链：0x438308 → 0x438965 → 0x438a20 → 0x438d96 → 伤害公式 0x43bc4b',
+          '全局状态：当前行动单位 0x4b2c14、战斗单位实例数组 0x4a1b68'],
+         note:'整体框架已逆出。注意区分：单挑/事件「编排」是 eex 预定义数据(可解析，见上条)；唯有 AI「决策评分」(运行时算哪个目标最优)是真正的运行时逻辑，藏在状态机深处+命令模式解耦后面，这部分才需动态调试。'},
+        {t:'编排指令集（EEX 数据块 opcode 统计）', tag:'partial', addr:'117个eex全量统计', lines:[
+          '在全部 117 个 eex 的对白区统计控制 opcode 频率，得出编排指令集：',
+          '0x26  同步/等待   2029次  值0/1     ✓确定',
+          '0x04  坐标(u32)   1525次            ✓确定',
+          '0x09  位置        762次   值恒4     ✓确定',
+          '0x4c  动作/动画   493次   值0–13    ✓确定',
+          '0x60–0x66  对象操作组  值恒38(=对象引用?)  ◇推断',
+          '0x2b  朝向?       358次   值0–3(四方向?)   ◇推断',
+          '0x1e  单位引用?   73次    值200+(正好杂兵id范围) ◇推断',
+          '0x01/0x05/0x64 等高频码语义未定'],
+         note:'✓ = 由频率+取值分布可靠确定(已用于剧本页编排标签)；◇ = 仅统计推断、未经反汇编/实机验证，复刻时需核对，不可当成确证。这是「编排是预定义指令序列」的量化证据。'},
+        {t:'动作号 ↔ 动画（对应关系的边界）', tag:'partial', addr:'unit_mov/atk/spc', lines:[
+          '资源层动画分三大类(已确定)：',
+          '  unit_mov 移动  48×528 ~11帧 / unit_atk 攻击 64×768 ~12帧 / unit_spc 必杀 48×240 ~5帧',
+          '编排里 0x4c「动作号」N(0–13)是更细的演出状态(出招/格挡/受击/倒下…)',
+          '对 44 场单挑统计 N 与台词语义的相关性(弱倾向)：',
+          '  动作=8 偏「出招」 / 动作=2 偏「受击·死亡」 / 动作=11 偏「死亡」',
+          'strings 中无动作枚举命名；exe 内 N→动画的映射分散在运行时'],
+         note:'诚实结论：三大动作类资源已确定，但「动作号 N→具体哪段动画」纯静态对不准——对白统计噪声大(其它类占40–60%)、无集中映射表。要 1:1 对应需动态调试(动画调用处下断点看传入的 N)或对照实机录像逐帧，超出静态提取范围。不编造映射以免误导复刻者。'},
+        {t:'暴击 / 连击', tag:'comm', addr:'', lines:[
+          '社区资料(四小姐汇总)：暴击率/连击率按攻击方向、攻击类型有不同权重系数',
+          '爆发力(critical 特性)越高暴击越易触发；某些兵种/装备有连击加成',
+          '公式较细，分方向(正面/侧面/背面)与类型，原文见来源链接'],
+         note:'社区黑盒实测的经验汇总，本站未逆向验证。爆发特性=forces.critical。精确系数见 战斗公式_社区参考.md 的轩辕春秋链接。暴击的随机判定走 rand%100 @0x47fb32(已逆向)。'},
+        {t:'逆向锚点 / 方法（供深入复刻者）', tag:'rev', addr:'见各项', lines:[
+          '文件名表 @0x48b390：DATA.E5/IMSG.E5/R_xx.EEX/S_xx.EEX/MCALL%02u.E5 等',
+          '状态属性标签 @0x486ae0：攻击力/精神力/防御力/爆发力/士气(连续)',
+          '兵种特性 getter @0x41df90+：读 +0x18攻/+0x1a精/+0x19/+0x1b 字节',
+          '数据加载(引用DATA.E5) @0x41b674 / 状态显示 @0x478b00',
+          '逆向法：capstone反汇编.text → 提字符串VA → xref(push imm32=0x68)定位引用'],
+         note:'这些是反汇编的字符串/数据结构锚点，复刻者想自行验证或深挖时的入口。完整笔记见 tools/reverse/逆向笔记.md，工具见 tools/reverse/(disasm.py/xref.py/extract_strings.py)。'},
+      ],
+      anim:{type:'mov', id:0, frame:0, frames:1, fw:48, playing:true, fps:6},
+      animTypes:[
+        {k:'mov',label:'移动',dir:'unit_mov',mode:'strip',max:150},
+        {k:'atk',label:'攻击',dir:'unit_atk',mode:'strip',max:150},
+        {k:'spc',label:'特技/必杀',dir:'unit_spc',mode:'strip',max:150},
+        {k:'meff',label:'法术特效',dir:'meff',mode:'strip',max:57},
+        {k:'mcall',label:'法术/必杀演出',dir:'mcall',mode:'files',max:8},
+      ],
+      tabs:[{k:'units',label:'武将'},{k:'items',label:'物品'},{k:'forces',label:'兵种'},{k:'magics',label:'法术'},{k:'terrains',label:'地形'},{k:'assets',label:'美术资源'},{k:'audio',label:'音乐音效'},{k:'video',label:'视频'},{k:'levels',label:'关卡地图'},{k:'anim',label:'单位动画'},{k:'text',label:'剧情/台词'},{k:'scripts',label:'剧本脚本'},{k:'mechanics',label:'战斗机制⚙'}],
+      textCats:[{k:'stage_names',label:'关卡名'},{k:'unit_bio',label:'武将列传'},{k:'retire_lines',label:'撤退台词'},{k:'critical_lines',label:'暴击台词'},{k:'staff',label:'制作名单'}],
+      homeIcon:{units:'🎖️',items:'🗡️',forces:'🐎',magics:'🔮',terrains:'🏔️',assets:'🎨',audio:'🎵',video:'🎬',levels:'🗺️',anim:'🌀',text:'📜',scripts:'📖',mechanics:'⚙️'},
+      homeDesc:{units:'200 名武将的五维属性、兵种、头像与列传',items:'104 件武器/防具/饰品/道具的数值与特效',forces:'53 种兵种的特性、攻击范围与基础数值',magics:'44 个法术的属性、消耗、射程与演出',terrains:'27 种地形对各兵种的防御/移动修正',assets:'22 个图库 2305 张美术资源(头像/立绘/图块…)',audio:'BGM 与音效，可在线播放',video:'过场动画(AVI 已转码 MP4)',levels:'58 关地图、单位编制与商店',anim:'兵种移动/攻击/必杀逐帧动画播放器',text:'关卡名/列传/撤退/暴击台词/制作名单',scripts:'逆向提取的完整剧本、对话与演出编排',mechanics:'反汇编得到的伤害公式/状态机/单挑编排'},
+      schema:{
+        units:{label:'武将',note:'32字节/条',search:r=>r.name+r.force_name,cols:[
+          {k:'id',t:'序号'},{k:'name',t:'姓名'},{k:'level',t:'Lv'},{k:'force_name',t:'兵种'},
+          {k:'str',t:'力',bar:60},{k:'vit',t:'体',bar:60},{k:'int',t:'智',bar:60},{k:'agi',t:'敏',bar:60},{k:'luk',t:'运',bar:60},
+          {k:'hp',t:'HP'},{k:'mp',t:'MP'},{k:'critical',t:'暴击'},
+          {k:'face',t:'头像',img:r=>faceSrc(r.face),cls:'w-12 h-[60px]'},
+          {k:'pmapobj',t:'R形象',img:r=>pmapSrc(r.pmapobj),cls:'w-12 h-16 object-top object-cover'},
+        ]},
+        items:{label:'物品',note:'25字节/条',search:r=>r.name,cols:[
+          {k:'id',t:'序号'},{k:'name',t:'名称'},{k:'type',t:'类别',fmt:v=>ITEM_T[v]??v},
+          {k:'price',t:'价格'},{k:'value',t:'数值'},{k:'special_effect',t:'特效',fmt:v=>v===255?'-':v},
+          {k:'special_value',t:'特效值'},{k:'upgrade',t:'升级'},
+          {k:'icon',t:'图标',img:r=>`assets/images/item/${pad(r.icon)}.png`,cls:'w-8 h-8'},
+        ]},
+        forces:{label:'兵种',note:'27字节/条 · 攻击范围(hitarea)=可瞄准/攻击的格子范围(蓝=自身,红=可攻击格)。注:命中后的溅射效果范围不在兵种数据中(疑在exe硬编码)',search:r=>r.name,cols:[
+          {k:'id',t:'序号'},{k:'name',t:'名称'},{k:'move',t:'移动',bar:8},
+          {k:'hitarea',t:'攻击范围',img:r=>hitareaSrc(r.hitarea),cls:'w-16 h-16'},
+          {k:'attack',t:'攻击',bar:8},{k:'defense',t:'防御',bar:8},{k:'magic_attack',t:'精神',bar:8},
+          {k:'critical',t:'爆发',bar:8},{k:'morale',t:'士气',bar:8},{k:'hp_base',t:'HP基'},{k:'mp_base',t:'MP基'},
+        ]},
+        magics:{label:'法术',note:'70字节/条 · 图标取自 Mgcicon.dll · 射程/效果范围为格子示意图 · 演出动画见点开行的链接',search:r=>r.name,cols:[
+          {k:'id',t:'序号'},
+          {k:'icon',t:'图标',img:r=>magicIconSrc(r.icon),cls:'w-8 h-8'},
+          {k:'name',t:'名称'},
+          {k:'type',t:'类型',badge:true,fmt:v=>MAGIC_T[v]??v,color:v=>MAGIC_COLOR[v]||MAGIC_COLOR[6]},
+          {k:'target',t:'目标',fmt:v=>MAGIC_TG[v]??v},{k:'mp_cost',t:'MP'},
+          {k:'hitarea',t:'射程',img:r=>hitareaSrc(r.hitarea),cls:'w-11 h-11'},
+          {k:'effarea',t:'效果范围',img:r=>effareaSrc(r.effarea),cls:'w-11 h-11'},
+        ]},
+        terrains:{label:'地形',note:'60字节/条 = 30兵种防御修正 + 30兵种移动消耗',cols:[
+          {k:'id',t:'序号'},{k:'_n',t:'名称',fmt:(_,r)=>TERRAIN[r.id]??('地形'+r.id)},
+        ]},
+        shops:{label:'商店(每关军需)',note:'曹操传每关战斗前的「道具屋」——可购买的装备与消耗品清单（58关，货物随剧情推进增多）。storage/business=道具屋的武将。点开看完整货单',search:r=>unitName(r.storage_unit)+unitName(r.business_unit)+listNames(r.equipment,itemName)+listNames(r.consumables,itemName),cols:[
+          {k:'id',t:'序号'},
+          {k:'business_unit',t:'道具屋武将',fmt:v=>unitName(v)},
+          {k:'equipment',t:'出售装备',fmt:v=>shopGoods(v)},
+          {k:'consumables',t:'出售消耗品',fmt:v=>shopGoods(v)},
+        ]},
+      },
+      manifestGals:[],
+    };
+  },
+  computed: {
+    cur() { return this.schema[this.tab] || {cols:[]}; },
+    rows() {
+      let a = (this.D[this.tab] || []).slice();
+      if (this.q && this.cur.search) { const q=this.q.toLowerCase(); a = a.filter(r=>this.cur.search(r).toLowerCase().includes(q)); }
+      if (this.sortK) a.sort((x,y)=>{ let p=x[this.sortK],q=y[this.sortK]; const r = typeof p==='string'?String(p).localeCompare(q):(p-q); return this.sortAsc?r:-r; });
+      return a;
+    },
+    curGal() { return this.manifestGals.find(g=>g.key===this.gal) || this.manifestGals[0] || {files:[],dir:''}; },
+    curAudio() { return this.audioGroups.find(a=>a.key===this.audioGroup) || this.audioGroups[0] || {files:[],dir:''}; },
+    nameSet() {
+      const s = new Set(FORCES.concat(['黄巾军','官军','曹操军','旁白','百姓','士兵','敌兵','贼兵','村民','商人']));
+      (this.D.units||[]).forEach(u=>s.add(u.name));
+      return s;
+    },
+    curScript() {
+      const s = (this.scripts[this.scriptKind]||[]).find(x=>x.id===this.scriptId);
+      if (!s) return {texts:[]};
+      return {...s, texts: s.texts.map(x=>({t:x.t, cls:this.classify(x), ops:x.ops}))};
+    },
+    curDuels() { return (this.scriptKind==='battles' && this.duels[String(this.scriptId)]?.duels) || []; },
+    allDuels() {
+      const out=[];
+      for (const lid of Object.keys(this.duels).sort((a,b)=>a-b)) {
+        const v=this.duels[lid];
+        (v.duels||[]).forEach(d=>out.push({lid:+lid, lname:v.name, fighters:d.fighters||[]}));
+      }
+      return out;
+    },
+    curAnimType() { return this.animTypes.find(t=>t.k===this.anim.type) || this.animTypes[0]; },
+    animDir() { return this.curAnimType.dir; },
+    curLevel() { return (this.scripts.battles||[]).find(b=>b.id===this.levelId) || {units:[],texts:[]}; },
+    curShop() {
+      const s = (this.D.shops||[]).find(x=>x.id===this.levelId);
+      if (!s) return null;
+      const eq = s.equipment.filter(x=>x!==255).map(itemName);
+      const co = s.consumables.filter(x=>x!==255).map(itemName);
+      if (!eq.length && !co.length) return null;
+      return { boss:unitName(s.business_unit), keeper:unitName(s.storage_unit), equip:eq, cons:co };
+    },
+    grid() {
+      const us = this.curLevel.units||[];
+      const nx = us.length ? Math.max(...us.map(u=>u.x))+2 : 16;
+      const ny = us.length ? Math.max(...us.map(u=>u.y))+2 : 16;
+      return {nx, ny};
+    },
+    levelEvents() {
+      return (this.curLevel.texts||[]).filter(x=>this.classify(x)==='event').map(x=>x.t);
+    },
+    conditions() {
+      const t = this.curLevel.texts||[]; const r={win:[],lose:[]}; let mode=null;
+      for (const x of t) {
+        if (x.t.includes('胜利条件')) { mode='win'; continue; }
+        if (x.t.includes('失败条件')) { mode='lose'; continue; }
+        if (!mode) continue;
+        if (this.classify(x)==='line') r[mode].push(x.t);
+        else if (['event','datalabel'].includes(this.classify(x))) mode=null;
+      }
+      return r;
+    },
+    galItems() {
+      const g = this.curGal, units = this.D.units||[], items = this.D.items||[], magics = this.D.magics||[];
+      const fmap = {}, pmap = {};
+      units.forEach(u=>{ (fmap[faceIdx(u.face)] ??= []).push(u.name); (pmap[pmapIdx(u.pmapobj)] ??= []).push(u.name); });
+      return (g.files||[]).map(fn=>{
+        const num = parseInt(fn);   // 000.png->0, 100.png->100, 00_005.png->0
+        let label = fn.replace('.png',''), named = false;
+        if (g.dir==='face' && fmap[num]) { label=fmap[num].join('/'); named=true; }
+        else if (g.dir==='pmapobj' && pmap[num]) { label=pmap[num].join('/'); named=true; }
+        else if (g.dir==='item') { const it=items.find(x=>x.icon===num); if(it){label=it.name;named=true;} }
+        else if (g.dir==='magic_icon') { const m=magics.find(x=>x.icon+100===num); if(m){label=m.name;named=true;} }
+        else label='#'+label;
+        return {file:fn, label, named};
+      });
+    },
+    thumbStyle() {
+      const g = this.curGal;
+      if (!g.w) return {width:'64px',height:'64px'};
+      if (g.h > g.w*2.5) return {width:'56px',height:'80px',objectFit:'cover',objectPosition:'top'}; // 长条精灵显示顶部
+      const s = Math.min(112/g.w, 112/g.h, 8);
+      return {width:Math.round(g.w*s)+'px', height:Math.round(g.h*s)+'px'};
+    },
+    homeStats(){
+      const imgs=(this.manifestGals||[]).reduce((a,g)=>a+(g.count||0),0);
+      const duelN=Object.values(this.duels||{}).reduce((a,v)=>a+(v.duels?.length||0),0);
+      return [
+        {num:(this.D.units||[]).length||'—', label:'武将', tab:'units'},
+        {num:(this.D.items||[]).length||'—', label:'物品', tab:'items'},
+        {num:imgs||'—', label:'美术资源', tab:'assets'},
+        {num:(this.scripts.battles||[]).length||'—', label:'关卡', tab:'levels'},
+        {num:duelN||'—', label:'单挑编排', tab:'scripts'},
+        {num:(this.mechanics||[]).length||'—', label:'逆向条目', tab:'mechanics'},
+      ];
+    },
+  },
+  methods: {
+    pad,
+    go(k){ this.tab=k; this.expanded=null; try{localStorage.setItem('ccz_tab',k);}catch(e){} window.scrollTo({top:0,behavior:'smooth'}); },
+    toTop(){ window.scrollTo({top:0,behavior:'smooth'}); },
+    openPreview(item, list, idx){ this.previewList=list||null; this.previewIdx=idx??-1; this.preview={...item, zoom:1}; },
+    previewStep(d){
+      if(!this.previewList||!this.previewList.length) return;
+      this.previewIdx=(this.previewIdx+d+this.previewList.length)%this.previewList.length;
+      this.preview={...this.previewList[this.previewIdx], zoom:1};
+    },
+    onPreviewWheel(e){ if(!this.preview) return; const z=(this.preview.zoom||1)*(e.deltaY<0?1.2:1/1.2); this.preview.zoom=Math.min(5,Math.max(1,z)); },
+    disp(v){ return v===255?'-':(v??''); },
+    descText(r){   // 该条对应的 Imsg 说明/列传
+      const T=this.T;
+      if(this.tab==='units')  return (T.unit_bio||[])[r.id];
+      if(this.tab==='items')  return (T.item_desc||[])[r.icon];
+      if(this.tab==='magics') return (T.magic_desc||[])[r.id];
+      if(this.tab==='forces') return (T.force_desc||[])[r.id];
+      return null;
+    },
+    sortBy(k){ if(k.startsWith('_'))return; this.sortK===k ? this.sortAsc=!this.sortAsc : (this.sortK=k,this.sortAsc=true); },
+    galSrc(file){ return `assets/images/${this.curGal.dir}/${file}`; },
+    audioSrc(file){ return `assets/${this.curAudio.dir}/${encodeURIComponent(file)}`; },
+    sideColor(s){ return ['#3b82f6','#ef4444','#f59e0b','#10b981','#a855f7'][s] || '#94a3b8'; },
+    loadAnim(){
+      const t = this.curAnimType;
+      this.anim.id = Math.max(0, Math.min(t.max, this.anim.id||0));
+      if (t.mode==='files') {           // 多文件序列（Mcall 演出，每帧一个文件，按组）
+        const grp = String(this.anim.id).padStart(2,'0');
+        const g = this.manifestGals.find(x=>x.key===t.dir);
+        const files = (g ? g.files : []).filter(f=>f.startsWith(grp+'_'));
+        this._aframes = files.map(f=>{ const im=new Image(); im.src=`assets/images/${t.dir}/${f}`; return im; });
+        this._astrip = null;
+        this.anim.frames = files.length||1; this.anim.frame=0;
+        if(this._aframes[0]) this._aframes[0].onload=()=>this.drawAnim();
+        this.$nextTick(()=>this.drawAnim());
+      } else {                          // 单图竖排方形帧（unit_*, meff）
+        this._aframes = null;
+        if(!this._astrip) this._astrip=new Image();
+        const img=this._astrip;
+        img.onload=()=>{ this.anim.fw=img.width; this.anim.frames=Math.max(1,Math.round(img.height/img.width)); this.anim.frame=0; this.drawAnim(); };
+        img.src=`assets/images/${t.dir}/${String(this.anim.id).padStart(3,'0')}.png`;
+      }
+    },
+    drawAnim(){
+      const c=this.$refs.animCanvas; if(!c) return;
+      const ctx=c.getContext('2d'); ctx.imageSmoothingEnabled=false;
+      if (this._aframes) {              // 多文件：整帧画
+        const im=this._aframes[this.anim.frame]; if(!im||!im.complete||!im.width) return;
+        c.width=im.width; c.height=im.height;
+        ctx.clearRect(0,0,c.width,c.height); ctx.drawImage(im,0,0);
+      } else if (this._astrip && this._astrip.complete && this._astrip.width) {  // 竖排：切方形帧放大4x
+        const fw=this.anim.fw, scale=4;
+        c.width=fw*scale; c.height=fw*scale;
+        ctx.clearRect(0,0,c.width,c.height);
+        ctx.drawImage(this._astrip, 0, this.anim.frame*fw, fw, fw, 0,0, fw*scale, fw*scale);
+      }
+    },
+    classify(x){
+      if (x.type) return x.type;   // 优先用 scripts.json 里固化的分类
+      const t = x.t;
+      // 数据段标签：文件结构注释（玩家在游戏里看不到）
+      if (t.length<=10 && /(设定|图片|设置|图像|数据)/.test(t)) return 'datalabel';
+      // 胜负条件
+      if (/(胜利条件|失败条件)/.test(t)) return 'condition';
+      // 剧情事件标签（满足条件触发的演出/对话）—— 须短且无标点
+      const noPunct = !/[。！？…，]/.test(t);   // 允许顿号(、)：事件名常含人名并列
+      if (x.label || (noPunct && t.length<=10 && /(放火|召回|起火|混乱|出场|登场|对话|检查|检测|增援|撤退|事件|场面|死亡|登陆|指导|到达|全灭|单挑|处置)/.test(t))) return 'event';
+      // 说话者
+      if (t.length<=6 && noPunct && this.nameSet.has(t)) return 'speaker';
+      return 'line';
+    },
+    detailImgs(r){
+      if(this.tab==='units') return [
+        {label:'头像',src:faceSrc(r.face),style:'width:96px;height:120px'},
+        {label:'R形象',src:pmapSrc(r.pmapobj),style:'width:72px;height:96px;object-fit:cover;object-position:top'}];
+      if(this.tab==='items') return [{label:'图标',src:`assets/images/item/${pad(r.icon)}.png`,style:'width:64px;height:64px'}];
+      if(this.tab==='forces') return [{label:'攻击范围 hitarea（蓝=自身，红=可瞄准/攻击的格子）',src:hitareaSrc(r.hitarea),style:'width:128px;height:128px'}];
+      if(this.tab==='magics') return [
+        {label:'图标',src:magicIconSrc(r.icon),style:'width:48px;height:48px'},
+        {label:'射程',src:hitareaSrc(r.hitarea),style:'width:96px;height:96px'},
+        {label:'效果范围',src:effareaSrc(r.effarea),style:'width:96px;height:96px'}];
+      return [];
+    },
+    scalarFields(r){
+      const eq = {weapon:1,armor:1,accessory:1};
+      return Object.entries(r).filter(([k,v])=>!Array.isArray(v)).map(([k,v])=>{
+        if(this.tab==='units' && eq[k]) v = v===255 ? '无' : `${v} (${itemName(v)})`;
+        if(this.tab==='shops' && (k==='storage_unit'||k==='business_unit')) v = `${v} (${unitName(v)})`;
+        if(this.tab==='items' && k==='type') v = ITEM_T[v]??v;
+        if(this.tab==='magics' && k==='type') v = MAGIC_T[v]??v;
+        if(k==='special_effect' && v===255) v = '无';
+        if(k==='illustration') v = v ? '有' : '无';
+        return {k, label: FIELD_CN[k]||k, v};
+      });
+    },
+    itemEquip(r){   // 装备类物品(type 0-17)可被哪些兵种装备
+      if(this.tab!=='items' || r.type>=18) return null;
+      return (this.D.forces||[]).filter(f=>f.equip_flags && f.equip_flags[r.type]===1).map(f=>f.name);
+    },
+    terrainCells(r){ return FORCES.slice(0,30).map((name,i)=>({name, def:(r.defense_mods||[])[i], mv:(r.movecost_mods||[])[i]})); },
+    defColor(v){ return v>10?'#34d399':(v<10?'#f87171':'#94a3b8'); },
+    arrayBlocks(r){
+      const out=[];
+      for(const [k,v] of Object.entries(r)){
+        if(!Array.isArray(v) || !ARR[k]) continue;
+        const m = ARR[k]; let items=[];
+        if(m.resolve==='item') items = v.map(id=>id!==255?{name:itemName(id),val:''}:null).filter(Boolean);
+        else if(m.show==='flag') items = v.map((x,i)=>x===1?{name:m.names[i]||('#'+i),val:''}:null).filter(Boolean);
+        else if(m.show==='pos') items = v.map((x,i)=>x>0?{name:m.names[i]||('#'+i),val:'Lv'+x}:null).filter(Boolean);
+        else items = v.map((x,i)=>({name:(m.names[i]||('#'+i)),val:x===255?'×':x}));
+        out.push({label:m.label, note:m.note, items});
+      }
+      return out;
+    },
+  },
+  watch: {
+    tab(v){ this.q=''; this.sortK=''; this.expanded=null; if(v==='anim') this.$nextTick(()=>this.loadAnim()); },
+  },
+  mounted() {
+    // 恢复上次浏览的页签
+    try{ const t=localStorage.getItem('ccz_tab'); if(t) this.tab=t; }catch(e){}
+    // 滚动监听：导航阴影 + 回到顶部按钮
+    const onScroll=()=>{ this.scrolled=window.scrollY>8; this.showTop=window.scrollY>600; };
+    window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+    // 键盘快捷键：← → 切换页签 / Esc 关预览或收起展开 / / 聚焦搜索
+    window.addEventListener('keydown', e=>{
+      if (this.preview!==null){ if(e.key==='Escape') this.preview=null; else if(e.key==='ArrowRight') this.previewStep(1); else if(e.key==='ArrowLeft') this.previewStep(-1); return; }
+      if (e.target.tagName==='INPUT'){ if(e.key==='Escape') e.target.blur(); return; }
+      if (e.key==='Escape'){ this.expanded=null; }
+      else if (e.key==='/'){ const i=document.querySelector('input'); if(i){ e.preventDefault(); i.focus(); } }
+      else if (e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        const ks=['home',...this.tabs.map(t=>t.k)]; let idx=ks.indexOf(this.tab);
+        idx=(idx+(e.key==='ArrowRight'?1:-1)+ks.length)%ks.length; this.go(ks[idx]);
+      }
+    });
+    // 单位动画逐帧循环（30fps 心跳，按 anim.fps 推进帧）
+    this._acc = 0;
+    this._atimer = setInterval(()=>{
+      if (this.tab!=='anim' || !this.anim.playing) return;
+      if (++this._acc >= 30/this.anim.fps) { this._acc=0;
+        const ready = this._aframes ? this._aframes.length>0 : (this._astrip && this._astrip.complete && this._astrip.width);
+        if (ready) { this.anim.frame=(this.anim.frame+1)%this.anim.frames; this.drawAnim(); }
+      }
+    }, 1000/30);
+    const _v = '?v=' + Date.now();   // 绕过浏览器缓存，普通刷新即取最新数据
+    fetch('data/data.json'+_v).then(r=>r.json()).then(d=>{ this.D=d; window._D=d; this.loaded=true; });
+    fetch('data/manifest.json'+_v).then(r=>r.json()).then(m=>{ this.manifestGals=m.galleries; this.audioGroups=m.audio||[]; this.videos=m.video||[]; if(!this.gal||!m.galleries.find(g=>g.key===this.gal)) this.gal=m.galleries[0]?.key; });
+    fetch('data/text.json'+_v).then(r=>r.json()).then(t=>{ this.T=t; });
+    fetch('data/scripts.json'+_v).then(r=>r.json()).then(s=>{ this.scripts=s; this.scriptId=s.battles[0]?.id||0; this.levelId=s.battles[0]?.id||0; });
+    fetch('data/duels.json'+_v).then(r=>r.json()).then(d=>{ this.duels=d; });
+    fetch('data/states.json'+_v).then(r=>r.json()).then(s=>{ this.states=s; }).catch(()=>{});
+  },
+}).mount('#app');
+
+function faceSrc(i){ return `assets/images/face/${pad(faceIdx(i))}.png`; }
+function pmapSrc(i){ return `assets/images/pmapobj/${pad(pmapIdx(i))}.png`; }
+function magicIconSrc(i){ return `assets/images/magic_icon/${pad(i+100)}.png`; }
+function hitareaSrc(i){ return `assets/images/hitarea/${pad(i)}.png`; }
+function effareaSrc(i){ return `assets/images/effarea/${pad(i)}.png`; }
+function unitName(id){ return (window._D?.units||[]).find(u=>u.id===id)?.name || '#'+id; }
+function itemName(id){ return (window._D?.items||[]).find(i=>i.id===id)?.name || '#'+id; }
+function listNames(arr,fn){ return (arr||[]).filter(v=>v!==255).map(fn).join('、') || '-'; }
+function shopGoods(arr){ const n=(arr||[]).filter(v=>v!==255).map(itemName); return n.length ? `${n.length}种：${n.slice(0,6).join('、')}${n.length>6?'…':''}` : '—'; }
+</script>
+</body>
+</html>
