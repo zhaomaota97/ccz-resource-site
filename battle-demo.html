@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>曹操传 · 战斗演示 — 颍川之战</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root{
+      --bg:#0c1018; --panel:#161d2a; --panel-2:#1e2738; --line:#2a3447;
+      --gold:#d6b46a; --gold-2:#f3d27a; --rose:#e25b5b; --teal:#5fc2c5;
+      --txt:#e7ecf3; --txt-dim:#8d99ad; --hp:#c63a3a; --hp-bg:#3a1414;
+      --mp:#3a6dd6; --mp-bg:#142544;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--txt);
+      font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+      font-size:13px;-webkit-font-smoothing:antialiased}
+    a{color:var(--gold-2)}
+    .wrap{max-width:1480px;margin:0 auto;padding:14px 20px 24px}
+
+    /* top bar */
+    .topbar{display:flex;align-items:center;gap:14px;margin-bottom:12px;
+      border-bottom:1px solid var(--line);padding-bottom:10px;flex-wrap:wrap}
+    .topbar h1{margin:0;font-size:18px;letter-spacing:.04em;font-weight:600;color:var(--gold-2)}
+    .topbar .sub{color:var(--txt-dim);font-size:12px}
+    .phase-pill{
+      display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:14px;
+      font-size:12px;font-weight:600;letter-spacing:.06em;border:1px solid var(--line);background:#11192a;
+    }
+    .phase-pill.player{color:#7fd8ff;border-color:#2c4a66;background:#0e1c2a}
+    .phase-pill.enemy{color:#ff9a9a;border-color:#5a2c2c;background:#241114}
+    .topbar .spacer{flex:1}
+    .tbtn{
+      background:#222b3e;color:var(--txt);border:1px solid var(--line);
+      padding:5px 12px;border-radius:4px;font:inherit;font-size:12px;cursor:pointer;
+    }
+    .tbtn:hover{background:#2f3a52;color:var(--gold-2);border-color:var(--gold)}
+    .tbtn.on{color:var(--gold-2);border-color:var(--gold)}
+    .tbtn.primary{background:#33405c;border-color:var(--gold);color:var(--gold-2)}
+
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+    @media (max-width: 1120px){ .layout{grid-template-columns:1fr} }
+
+    .stage-wrap{
+      background:linear-gradient(180deg,#11161f,#0a0d14);
+      border:1px solid var(--line);border-radius:8px;padding:10px;position:relative;
+      box-shadow:0 8px 24px #0006,inset 0 0 0 1px #0009;
+    }
+    .stage{position:relative;display:inline-block;width:100%;
+      border:2px solid #000;border-radius:4px;overflow:hidden;
+      box-shadow:inset 0 0 0 1px #3a4660, 0 4px 16px #0008;}
+    canvas#field{display:block;width:100%;max-width:840px;margin:0 auto;
+      aspect-ratio:1/1;height:auto;image-rendering:pixelated;cursor:default;}
+
+    /* floating command menu — 原版曹操传指令窗体(U_SELECT.E5 蓝底 + 像素描边) */
+    .cmd-menu{position:absolute;z-index:14;display:none;min-width:104px;
+      background:url("assets/images/uselect/004.png") repeat;background-color:#0a1c52;
+      image-rendering:pixelated;
+      padding:4px;
+      /* KOEI 双层描边: 外深内浅 */
+      border:2px solid #1a2740;
+      box-shadow:0 0 0 1px #cdd8ee, inset 0 0 0 1px #4a6aa8, 0 6px 18px #000a;}
+    .cmd-menu.show{display:block}
+    .cmd-menu button{display:flex;align-items:center;gap:7px;width:100%;text-align:left;
+      background:transparent;color:#eaf0ff;border:none;padding:4px 12px 4px 6px;
+      font:inherit;font-size:13px;font-weight:600;letter-spacing:.06em;line-height:18px;
+      cursor:pointer;white-space:nowrap;text-shadow:1px 1px 0 #000,0 0 2px #000;}
+    .cmd-menu button img{width:16px;height:16px;image-rendering:pixelated;flex-shrink:0}
+    .cmd-menu button .noicon{width:16px;height:16px;flex-shrink:0;display:inline-block}
+    .cmd-menu button:hover{background:#2f56b0;color:#fff8c8;box-shadow:inset 0 0 0 1px #9fc0ff;}
+    .cmd-menu button:disabled{color:#6f7fa8;cursor:not-allowed;text-shadow:1px 1px 0 #000;}
+    .cmd-menu button:disabled:hover{background:transparent;box-shadow:none;}
+    .cmd-menu button:disabled img{filter:grayscale(1) brightness(.7)}
+
+    .popups{position:absolute;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+    .pop{position:absolute;font-family:"Impact","Arial Black",sans-serif;font-size:24px;font-weight:900;
+      letter-spacing:.04em;color:#ffe98a;text-shadow:0 0 4px #000,1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000;
+      animation:popUp 1100ms ease-out forwards;}
+    .pop.crit{color:#ff8a4a;font-size:30px}
+    .pop.heal{color:#7dffa0}
+    .pop.miss{color:#cad3e2;font-size:18px;font-family:inherit;font-weight:700}
+    @keyframes popUp{0%{transform:translate(-50%,-8px) scale(.4);opacity:0}
+      14%{transform:translate(-50%,-26px) scale(1.2);opacity:1}30%{transform:translate(-50%,-34px) scale(1)}
+      100%{transform:translate(-50%,-78px) scale(1);opacity:0}}
+
+    /* crit speech bubble */
+    .bubble{position:absolute;z-index:13;max-width:180px;pointer-events:none;
+      background:linear-gradient(180deg,#fff,#f0e6cf);color:#2a2014;border:2px solid var(--gold);
+      border-radius:6px;padding:6px 10px;font-size:12px;line-height:1.4;font-weight:600;white-space:pre-line;
+      box-shadow:0 4px 12px #0008;animation:bub 1600ms ease-out forwards;}
+    @keyframes bub{0%{opacity:0;transform:translate(-50%,4px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1)}
+      80%{opacity:1}100%{opacity:0}}
+
+    /* phase banner */
+    .phase-banner{position:absolute;left:0;right:0;top:42%;z-index:18;text-align:center;pointer-events:none;
+      font-size:34px;font-weight:800;letter-spacing:.4em;opacity:0;}
+    .phase-banner.show{animation:phase 1300ms ease-out forwards}
+    .phase-banner .pl{color:#9fe3ff;text-shadow:0 2px 10px #000,0 0 24px #2b6da0}
+    .phase-banner .en{color:#ff9a9a;text-shadow:0 2px 10px #000,0 0 24px #a03b3b}
+    @keyframes phase{0%{opacity:0;transform:scale(1.25)}18%{opacity:1;transform:scale(1)}
+      80%{opacity:1}100%{opacity:0;transform:scale(.98)}}
+
+    .banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(ellipse at center,#000a 0%,#000d 70%);z-index:20;opacity:0;
+      animation:fadeIn 600ms 200ms forwards;}
+    .banner .box{background:linear-gradient(180deg,#222b3e,#0e1320);border:2px solid var(--gold);
+      padding:24px 36px;border-radius:6px;text-align:center;box-shadow:0 8px 30px #000c,inset 0 0 0 1px #3b4663;}
+    .banner h2{margin:0 0 6px;color:var(--gold-2);font-size:28px;letter-spacing:.3em}
+    .banner p{margin:0 0 14px;color:var(--txt-dim);font-size:13px}
+    .banner button{background:#3b4663;color:var(--gold-2);border:1px solid var(--gold);
+      padding:6px 18px;border-radius:3px;font:inherit;cursor:pointer}
+    .banner button:hover{background:#4d5a7e}
+    @keyframes fadeIn{to{opacity:1}}
+
+    .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--txt-dim);margin-top:8px;align-items:center}
+    .legend span{display:inline-flex;align-items:center;gap:4px}
+    .sw{width:10px;height:10px;border-radius:1px;display:inline-block;border:1px solid #000}
+    .sw.move{background:#3a82e6cc}.sw.atk{background:#e2434360}.sw.path{background:#7ac6ffcc}.sw.mag{background:#b96fe6cc}
+
+    /* side panel */
+    .side{display:flex;flex-direction:column;gap:12px}
+    .card{background:linear-gradient(180deg,#1a2233,#131927);border:1px solid var(--line);
+      border-radius:6px;padding:10px 12px;box-shadow:0 4px 12px #0005,inset 0 0 0 1px #0008;}
+    .card.cao{border-left:3px solid #c63a3a}.card.enemy{border-left:3px solid #4d8ee0}
+    .unit-head{display:flex;gap:10px;align-items:flex-start}
+    .portrait{width:56px;height:70px;background:#000;image-rendering:pixelated;border:1px solid #000;
+      box-shadow:0 0 0 1px #3b4663;flex-shrink:0;object-fit:cover}
+    .unit-meta{flex:1;min-width:0}
+    .unit-name{font-size:15px;font-weight:600;color:var(--gold-2);display:flex;justify-content:space-between;align-items:baseline}
+    .unit-name .lv{font-size:11px;color:var(--txt-dim);font-weight:400}
+    .unit-force{font-size:11px;color:var(--txt-dim);margin-bottom:5px}
+    .bar-row{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--txt-dim);margin-top:3px}
+    .bar-row .lbl{width:18px;font-weight:600}
+    .bar{flex:1;height:9px;background:var(--hp-bg);border-radius:1px;overflow:hidden;border:1px solid #000;box-shadow:inset 0 0 0 1px #2c3447}
+    .bar.mp{background:var(--mp-bg)}
+    .bar-fill{height:100%;background:var(--hp);transition:width 240ms ease}
+    .bar-fill.mp{background:var(--mp)}
+    .bar-row .num{width:64px;text-align:right;color:#cad3e2;font-variant-numeric:tabular-nums;font-size:11px}
+    .stats{margin-top:8px;font-size:11px;color:#cad3e2;line-height:1.6;letter-spacing:.04em}
+    .stats .k{color:var(--txt-dim);margin-right:4px}
+    .stats .row{display:flex;gap:10px;flex-wrap:wrap}
+    .derived{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);font-size:11px;color:#cad3e2}
+    .derived b{color:var(--gold-2);font-weight:600}
+    .card-title{font-size:11px;color:#8d99ad;margin-bottom:6px;letter-spacing:.06em;text-transform:uppercase}
+
+    .terrain-card .trow{display:flex;justify-content:space-between;font-size:12px;padding:2px 0}
+    .terrain-card .trow .v{color:var(--gold-2);font-weight:600}
+
+    .forecast{display:none}
+    .forecast.show{display:block}
+    .fc-line{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;color:#cad3e2}
+    .fc-line .v{font-weight:700;color:#fff}
+    .fc-line .v.crit{color:#ff8a4a}
+    .fc-sep{border-top:1px dashed var(--line);margin:6px 0;padding-top:6px;color:#ff9a9a;font-size:11px}
+
+    .hint{background:#11192a;border:1px dashed #2c3a55;color:#a8b4ca;padding:8px 10px;border-radius:4px;font-size:12px;line-height:1.55}
+    .hint b{color:var(--gold-2)}
+    .log{background:#0c1220;border:1px solid var(--line);border-radius:4px;padding:8px 10px;height:150px;overflow:auto;
+      font-size:11.5px;line-height:1.55;font-family:Consolas,Menlo,"Courier New",monospace}
+    .log .l{color:#cad3e2}.log .l.warn{color:#ffd06a}.log .l.crit{color:#ff8888}.log .l.dim{color:#6c7895}
+    .log .l.head{color:var(--gold-2)}.log .l.good{color:#7dffa0}
+
+    /* modal */
+    .modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:#000b}
+    .modal.show{display:flex}
+    .modal .panel{background:linear-gradient(180deg,#1c2434,#10151f);border:2px solid var(--gold);border-radius:8px;
+      padding:18px 20px;min-width:320px;max-width:440px;box-shadow:0 12px 40px #000c}
+    .modal h3{margin:0 0 12px;color:var(--gold-2);font-size:16px;letter-spacing:.08em;display:flex;justify-content:space-between}
+    .modal h3 .x{cursor:pointer;color:var(--txt-dim);font-weight:400}
+    .modal h3 .x:hover{color:var(--rose)}
+    .st-grid{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12px}
+    .st-grid .k{color:var(--txt-dim)}.st-grid .v{color:#e7ecf3}
+    .st-head{display:flex;gap:12px;margin-bottom:12px}
+    .st-head img{width:64px;height:80px;image-rendering:pixelated;border:1px solid #000;box-shadow:0 0 0 1px #3b4663}
+    .item-row{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:4px;
+      background:#11192a;margin-bottom:6px;cursor:pointer}
+    .item-row:hover{border-color:var(--gold);background:#1a2435}
+    .item-row img{width:24px;height:24px;image-rendering:pixelated}
+    .item-row .nm{font-weight:600;color:var(--gold-2)}
+    .item-row .ds{font-size:11px;color:var(--txt-dim)}
+    .mlist{margin-top:8px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>曹操传 · 战斗演示</h1>
+    <span class="phase-pill player" id="phasePill">我军回合 · 第 1 回合</span>
+    <span class="sub" id="stageName">颍川之战 · 真实地图</span>
+    <span class="spacer"></span>
+    <button class="tbtn primary" id="btnEndTurn">结束回合</button>
+    <button class="tbtn on" id="btnSE">🔊 音效</button>
+    <button class="tbtn" id="btnBGM">🎵 音乐</button>
+    <button class="tbtn" id="btnRestart">重新开始</button>
+  </div>
+
+  <div class="layout">
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <canvas id="field" width="960" height="960"></canvas>
+        <div class="cmd-menu" id="menu"></div>
+        <div class="popups" id="popups"></div>
+        <div class="phase-banner" id="phaseBanner"></div>
+        <div id="banner-host"></div>
+      </div>
+      <div class="legend">
+        <span><i class="sw move"></i>移动</span>
+        <span><i class="sw path"></i>路径</span>
+        <span><i class="sw atk"></i>攻击</span>
+        <span><i class="sw mag"></i>法术</span>
+        <span style="margin-left:auto;color:#6c7895">地图 / 美术 / 数据 / 公式均取自本站 · 20×20 真实战场</span>
+      </div>
+    </div>
+
+    <aside class="side">
+      <section class="card cao" id="card-cao">
+        <div class="unit-head">
+          <img class="portrait" src="assets/images/face/000.png" alt="曹操">
+          <div class="unit-meta">
+            <div class="unit-name">曹操 <span class="lv">Lv 1 · 群雄</span></div>
+            <div class="unit-force">unit_mov/108 · 短剑 · 皮铠</div>
+            <div class="bar-row"><span class="lbl" style="color:#e88">HP</span><div class="bar"><div class="bar-fill" id="hp-cao"></div></div><span class="num" id="hp-cao-n">—</span></div>
+            <div class="bar-row"><span class="lbl" style="color:#8ab">MP</span><div class="bar mp"><div class="bar-fill mp" id="mp-cao"></div></div><span class="num" id="mp-cao-n">—</span></div>
+          </div>
+        </div>
+        <div class="stats"><div class="row">
+          <span><span class="k">武</span>41</span><span><span class="k">统</span>49</span>
+          <span><span class="k">智</span>46</span><span><span class="k">敏</span>40</span><span><span class="k">运</span>42</span>
+        </div></div>
+        <div class="derived">
+          <span class="k">攻</span><b id="atk-cao">—</b> · <span class="k">防</span><b id="def-cao">—</b> ·
+          <span class="k">魔攻</span><b id="mag-cao">—</b> · <span class="k">爆发</span><b id="cri-cao">—</b> · <span class="k">移动</span><b>6</b>
+        </div>
+      </section>
+
+      <div class="card-title" style="color:#9ab;margin:-2px 2px 0">敌军 · 黄巾贼兵小队</div>
+      <div id="enemyList" style="display:flex;flex-direction:column;gap:10px"></div>
+
+      <section class="card terrain-card" id="terrainCard">
+        <div class="card-title">地形 <span id="terrainCoord" style="float:right;color:#6c7895"></span></div>
+        <div class="trow"><span>类型</span><span class="v" id="t-name">—</span></div>
+        <div class="trow"><span>移动消耗</span><span class="v" id="t-cost">—</span></div>
+        <div class="trow"><span>防御加成</span><span class="v" id="t-def">—</span></div>
+      </section>
+
+      <section class="card forecast" id="forecast">
+        <div class="card-title">战斗预测</div>
+        <div class="fc-line"><span id="fc-vs">曹操 → 敌</span><span></span></div>
+        <div class="fc-line"><span>伤害</span><span class="v" id="fc-dmg">—</span></div>
+        <div class="fc-line"><span>命中</span><span class="v" id="fc-hit">—</span></div>
+        <div class="fc-line"><span>会心</span><span class="v crit" id="fc-crit">—</span></div>
+        <div class="fc-sep" id="fc-counter">敌方可回击：—</div>
+      </section>
+
+      <section class="hint" id="hint">点击 <b>曹操</b> 进入移动模式</section>
+
+      <section class="card" style="padding:8px 10px">
+        <div class="card-title">战斗日志</div>
+        <div class="log" id="log"></div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<!-- status modal -->
+<div class="modal" id="statusModal">
+  <div class="panel">
+    <h3>武将状态 <span class="x" data-close>✕</span></h3>
+    <div class="st-head">
+      <img src="assets/images/face/000.png" alt="">
+      <div>
+        <div style="font-size:18px;color:var(--gold-2);font-weight:700">曹操</div>
+        <div style="color:var(--txt-dim);font-size:12px;margin:2px 0 6px">Lv 1 · 群雄（君主类兵种）</div>
+        <div style="font-size:12px">短剑 / 皮铠</div>
+      </div>
+    </div>
+    <div class="st-grid">
+      <span class="k">武力</span><span class="v">41</span>
+      <span class="k">统率</span><span class="v">49</span>
+      <span class="k">智力</span><span class="v">46</span>
+      <span class="k">敏捷</span><span class="v">40</span>
+      <span class="k">幸运</span><span class="v">42</span>
+      <span class="k">攻击力 / 防御力</span><span class="v" id="st-atkdef">—</span>
+      <span class="k">魔法攻击 / 爆发力</span><span class="v" id="st-magcri">—</span>
+      <span class="k">移动力 / 攻击范围</span><span class="v">6 / 邻接(近战)</span>
+      <span class="k">习得法术</span><span class="v">旋风（Lv1）· 小补给（Lv6）</span>
+    </div>
+  </div>
+</div>
+
+<!-- item modal -->
+<div class="modal" id="itemModal">
+  <div class="panel">
+    <h3>道具 <span class="x" data-close>✕</span></h3>
+    <div class="mlist" id="itemList"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   曹操传 · 战斗演示 v2 — 颍川之战 真实地图
+   我方仅曹操(sprite108/群雄) vs 黄巾贼兵(sprite102/黄巾军)
+   真实地图: scene/000.png + terrain_map[0] 地形网格
+   完整指令: 攻击 / 法术(旋风) / 道具(膏药) / 状态 / 待机
+   回合制 + 敌方AI + 回击 + 会心(模型变白) + 地形防御
+   公式: 物理 r=Lv+25+(X-Y)/2 (已逆向确认)
+   ============================================================ */
+
+// ---------- constants ----------
+const TILE = 48, COLS = 20, ROWS = 20;
+const FIELD_W = COLS*TILE, FIELD_H = ROWS*TILE;          // 960x960
+const MOV_FRAME_H = 48, ATK_FRAME_W = 64, ATK_FRAME_H = 64, SPC_FRAME = 48;
+const ATK_FPS = 14, WALK_FPS = 7, MOVE_TILE_MS = 170;
+const CAST_WINDUP_MS = 520, CAST_EFFECT_MS = 900;   // 法术咏唱/特效时长（自绘旋风）
+const CRIT_MULT = 2, CRIT_FLASH_MS = 130;
+
+// sprite-sheet frame layout (decoded; both store DOWN/UP/LEFT, right=mirror of left)
+const MOVF = {
+  down:{idle:0,walk:[0,1],native:null}, up:{idle:2,walk:[2,3],native:null},
+  side:{idle:4,walk:[4,5],native:'left'}, dead:9,
+};
+const ATKF = {
+  down:{frames:[0,1,2,3],hit:2,native:null}, up:{frames:[4,5,6,7],hit:2,native:null},
+  side:{frames:[8,9,10,11],hit:2,native:'left'},
+};
+const dirGroup = f => (f==='left'||f==='right') ? 'side' : f;
+function flipFor(facing, native){
+  if (native==='left')  return facing==='right';
+  if (native==='right') return facing==='left';
+  return false;
+}
+
+// ---------- real terrain grid (terrain_map.json["0"] 颍川之战) ----------
+const MAP0 = [
+ [0,0,60,60,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,1],
+ [1,1,1,1,10,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1],
+ [1,1,1,1,10,10,1,1,1,1,0,0,0,0,1,1,1,1,1,1],
+ [1,1,1,1,10,10,10,1,1,1,1,0,0,0,1,1,1,1,1,1],
+ [1,1,10,10,10,10,10,10,1,1,1,0,0,0,0,1,1,1,1,1],
+ [1,10,10,10,10,10,10,10,10,1,1,0,0,0,0,0,1,1,1,1],
+ [1,10,10,10,10,10,10,10,10,14,14,14,14,0,0,14,14,14,14,1],
+ [1,10,10,10,10,10,10,10,10,14,23,0,0,0,0,0,0,23,14,1],
+ [10,10,10,10,10,10,10,10,10,14,23,0,0,0,0,0,0,23,14,1],
+ [10,10,10,10,10,10,10,10,0,14,23,0,0,0,0,0,0,0,14,1],
+ [10,10,10,10,10,10,10,0,0,0,0,0,0,14,14,0,0,0,14,10],
+ [10,10,10,10,10,10,0,0,0,0,0,0,0,20,22,0,0,0,14,10],
+ [10,10,10,10,10,0,0,0,0,14,0,0,0,0,0,0,0,22,14,10],
+ [10,10,10,10,0,0,0,0,0,14,23,23,0,0,0,0,0,22,14,0],
+ [10,10,10,10,0,0,0,0,0,14,14,14,14,0,0,14,14,14,14,0],
+ [1,1,10,10,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0],
+ [0,1,1,10,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],
+ [0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],
+ [0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0],
+ [1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1],
+];
+// terrain meta (cost / defense% / passability) — costs & def philosophy from data.json terrains[]
+const TERRAIN_META = {
+  0:{name:'平地',cost:1,def:0,pass:true},   1:{name:'平地',cost:1,def:0,pass:true},
+  10:{name:'森林',cost:2,def:15,pass:true}, 14:{name:'森林',cost:2,def:15,pass:true},
+  20:{name:'本阵',cost:1,def:10,pass:true}, 22:{name:'河滩',cost:2,def:0,pass:true},
+  23:{name:'城楼',cost:1,def:25,pass:true}, 60:{name:'建筑',cost:99,def:0,pass:false},
+};
+const DEFAULT_META = {name:'平地',cost:1,def:0,pass:true};
+const tileId = (x,y) => MAP0[y][x];
+const metaAt = (x,y) => TERRAIN_META[tileId(x,y)] || DEFAULT_META;
+const inBounds = (x,y) => x>=0 && y>=0 && x<COLS && y<ROWS;
+const passable = (x,y) => inBounds(x,y) && metaAt(x,y).pass;
+
+// ---------- unit data ----------
+const CAO = {
+  id:'cao', name:'曹操', forceName:'群雄', side:'ally', spriteMov:'108', spriteAtk:'108', spriteSpc:'108',
+  level:1, stats:{str:41,vit:49,int:46,agi:40,luk:42},
+  force:{move:6,attack:3,defense:3,magic_attack:3,critical:3,hitarea:0},
+  hp:102, hpMax:102, mp:30, mpMax:30, tile:{x:8,y:11},
+  critLine:'接我这招吧！\n这就是皇天之剑！',
+  magic:{ name:'旋风', mp:6, range:2, icon:'102', meff:'004' },   // 群雄 Lv1 习得；旋风特效=meff/004（x64dbg 实测）
+  items:[ {name:'膏药', icon:'194', heal:50, count:2} ],
+};
+function makeEnemy(id, name, tile){
+  return {
+    id, name, forceName:'黄巾军', side:'foe', spriteMov:'102', spriteAtk:'102',
+    level:1, stats:{str:30,vit:25,int:10,agi:25,luk:10},
+    force:{move:4,attack:2,defense:2,magic_attack:1,critical:2,hitarea:0},
+    hpMax:48, hp:48, mp:0, mpMax:0, tile:{...tile},   // 黄巾军 hp_base 4 → 48
+  };
+}
+// 黄巾贼兵小队（颍川之战：数名贼兵围攻）
+const ENEMY_SPAWNS = [
+  ['enm0','黄巾贼兵·甲',{x:13,y:9}],
+  ['enm1','黄巾贼兵·乙',{x:15,y:11}],
+  ['enm2','黄巾贼兵·丙',{x:11,y:13}],
+];
+
+// ---------- formulas (verified) ----------
+function powerOf(u){
+  const lv = u.side==='foe' ? Math.max(0,u.level-1) : u.level;
+  return {
+    attack:  Math.floor(u.stats.str/2) + u.force.attack       *lv,
+    defense: Math.floor(u.stats.vit/2) + u.force.defense      *lv,
+    magic:   Math.floor(u.stats.int/2) + u.force.magic_attack *lv,
+    crit:    Math.floor(u.stats.agi/2) + u.force.critical     *lv,
+  };
+}
+function rawDamage(attacker, defender){
+  const X = powerOf(attacker).attack, Y = powerOf(defender).defense, Lv = attacker.level;
+  return X>=Y ? Lv+25+Math.floor((X-Y)/2) : Math.max(1, Lv+25-Math.floor((Y-X)/2));
+}
+// apply defender's terrain defense as % damage reduction
+function terrainDefAt(u){ return metaAt(u.tile.x,u.tile.y).def; }
+function physDamage(attacker, defender){
+  const base = rawDamage(attacker, defender);
+  const td = terrainDefAt(defender);
+  return { dmg: Math.max(1, Math.round(base*(100-td)/100)), base, td, X:powerOf(attacker).attack, Y:powerOf(defender).defense };
+}
+function magicDamage(caster, defender){
+  const X = powerOf(caster).magic, Y = Math.floor(defender.stats.int/2), Lv = caster.level;
+  const base = X>=Y ? Lv+25+Math.floor((X-Y)/2) : Math.max(1, Lv+25-Math.floor((Y-X)/2));
+  return { dmg: Math.max(1, base), X, Y };
+}
+function hitChance(attacker, defender){
+  const x = powerOf(attacker).crit, y = Math.max(1, powerOf(defender).crit);
+  let h;
+  if (x > 2*y)   h = 100;
+  else if (x>y)  h = Math.min(100, Math.round((x-y)*10/y)+90);
+  else if (x>y/2)h = Math.min(100, Math.round((x-y/2)*30/(y/2))+60);
+  else           h = Math.max(5, Math.round((x-y/3)*30/Math.max(1,y/3))+30);
+  // 森林等地形降低被命中率：以地形防御的一半作为回避
+  return Math.max(5, Math.min(100, h - Math.round(terrainDefAt(defender)/2)));
+}
+let critChance = function(attacker, defender){
+  const a = powerOf(attacker).crit, d = powerOf(defender).crit;
+  return Math.max(5, Math.min(60, Math.round(a*1.5 - d)));
+};
+
+// ---------- assets ----------
+function loadImg(src){
+  return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>rej(new Error('failed: '+src)); im.src=src; });
+}
+async function loadAssets(){
+  const need = {
+    scene: `assets/images/scene/000.png`,
+    movCao:`assets/images/unit_mov/${CAO.spriteMov}.png`,
+    atkCao:`assets/images/unit_atk/${CAO.spriteAtk}.png`,
+    movEnm:`assets/images/unit_mov/102.png`,   // 黄巾贼兵小队共用 sprite 102
+    atkEnm:`assets/images/unit_atk/102.png`,
+    meff:  `assets/images/meff/${CAO.magic.meff}.png`,  // 旋风=meff/004（x64dbg: bp 4014f8 读 [esp+8]=4）
+    smap:  `assets/images/smlmap/000.png`,
+  };
+  const keys = Object.keys(need);
+  const imgs = await Promise.all(keys.map(k=>loadImg(need[k])));
+  const out = {}; keys.forEach((k,i)=>out[k]=imgs[i]);
+  out.meffN = Math.max(1, Math.round(out.meff.height / out.meff.width));  // 竖排方帧数(17)
+  return out;
+}
+
+// ---------- DOM ----------
+const canvas = document.getElementById('field');
+const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
+const menu = document.getElementById('menu');
+const popups = document.getElementById('popups');
+const stage = document.getElementById('stage');
+const logEl = document.getElementById('log');
+const hintEl = document.getElementById('hint');
+const bannerHost = document.getElementById('banner-host');
+const phaseBanner = document.getElementById('phaseBanner');
+const phasePill = document.getElementById('phasePill');
+
+// ---------- units ----------
+const heroUnit = {...CAO, px:CAO.tile.x*TILE, py:CAO.tile.y*TILE, facing:'right', acted:false,
+                  anim:{kind:'idle',t:0,frame:0}, tile:{...CAO.tile}, items:CAO.items.map(it=>({...it}))};
+const enemyUnits = ENEMY_SPAWNS.map(([id,name,tile])=>{
+  const e=makeEnemy(id,name,tile);
+  e.px=e.tile.x*TILE; e.py=e.tile.y*TILE; e.facing='left'; e.acted=false; e.anim={kind:'idle',t:0,frame:0};
+  return e;
+});
+const unitList = [heroUnit, ...enemyUnits];
+const units = { cao: heroUnit };   // 单一我军；其余引用走 unitList / enemyUnits
+function livingEnemies(){ return enemyUnits.filter(u=>u.hp>0); }
+
+// ---------- state ----------
+const state = {
+  phase:'player', turn:1, mode:'player-idle',
+  selected:null, mover:null, onArrive:null, activeUnit:null,
+  moveRange:new Map(), parent:new Map(), hover:null, path:[], walkIdx:0, walkTimer:0,
+  atkAttacker:null, atkDefender:null, isCounter:false, attackTimer:0, attackHitApplied:false,
+  atkList:[0], atkHit:0,
+  castCaster:null, castTarget:null, castMagic:null, castPhaseT:0, castStage:null,
+  effect:null,   // {tile, t}
+  magicTargets:new Set(),
+  battleOver:false,
+};
+const key = t => `${t.x},${t.y}`;
+
+const occupiedBy = (x,y)=> unitList.find(u=> u.hp>0 && u.tile.x===x && u.tile.y===y) || null;
+const isAdjacent = (a,b)=> Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1;
+const DIRS = [[1,0],[-1,0],[0,1],[0,-1]];
+
+// ---------- movement (cost-aware Dijkstra) ----------
+function computeMoveRange(unit){
+  const budget = unit.force.move;
+  const dist = new Map(), parent = new Map();
+  dist.set(key(unit.tile), 0);
+  const pq = [[0, unit.tile.x, unit.tile.y]];
+  while (pq.length){
+    let bi=0; for (let i=1;i<pq.length;i++) if (pq[i][0]<pq[bi][0]) bi=i;
+    const [d,x,y] = pq.splice(bi,1)[0];
+    if (d > dist.get(`${x},${y}`)) continue;
+    for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=x+dx, ny=y+dy;
+      if (!passable(nx,ny)) continue;
+      const occ = occupiedBy(nx,ny);
+      if (occ && occ!==unit && occ.hp>0) continue;       // can't move through/onto a living unit
+      const nd = d + metaAt(nx,ny).cost;
+      if (nd > budget) continue;
+      const k = `${nx},${ny}`;
+      if (!dist.has(k) || nd < dist.get(k)){ dist.set(k,nd); parent.set(k,`${x},${y}`); pq.push([nd,nx,ny]); }
+    }
+  }
+  return { range:dist, parent };
+}
+function pathTo(parent, fromKey, toKey){
+  const path=[]; let cur=toKey;
+  while (cur && cur!==fromKey){ const [x,y]=cur.split(',').map(Number); path.push({x,y}); cur=parent.get(cur); }
+  path.reverse(); return path;
+}
+// a reachable key is a valid stopping destination if no living unit stands there
+const canStopOn = (k)=>{ const [x,y]=k.split(',').map(Number); const o=occupiedBy(x,y); return !o; };
+
+function attackTargetsAround(unit){
+  const out=[];
+  for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+    const occ=occupiedBy(unit.tile.x+dx, unit.tile.y+dy);
+    if (occ && occ.side!==unit.side) out.push(occ);
+  }
+  return out;
+}
+const magicTargetsInRange = (caster)=>{
+  const r=caster.magic.range, out=[];
+  for (const o of unitList){
+    if (o.side===caster.side || o.hp<=0) continue;
+    const d=Math.abs(o.tile.x-caster.tile.x)+Math.abs(o.tile.y-caster.tile.y);
+    if (d>=1 && d<=r) out.push(o);
+  }
+  return out;
+};
+
+// ---------- main loop ----------
+let lastTs=0;
+function frame(ts){ const dt=Math.min(50, ts-lastTs||16); lastTs=ts; update(dt); draw(); requestAnimationFrame(frame); }
+
+function update(dt){
+  if (state.mode==='moving'){
+    state.walkTimer += dt;
+    const u = state.mover, step = state.path[state.walkIdx];
+    const sx=u.tile.x*TILE, sy=u.tile.y*TILE, txp=step.x*TILE, typ=step.y*TILE;
+    const t = Math.min(1, state.walkTimer/MOVE_TILE_MS);
+    u.px = sx+(txp-sx)*t; u.py = sy+(typ-sy)*t;
+    const dx=step.x-u.tile.x, dy=step.y-u.tile.y;
+    if (dx>0) u.facing='right'; else if (dx<0) u.facing='left'; else if (dy>0) u.facing='down'; else if (dy<0) u.facing='up';
+    u.anim.kind='walk'; u.anim.t+=dt;
+    const walk = MOVF[dirGroup(u.facing)].walk;
+    u.anim.frame = walk[Math.floor(u.anim.t/(1000/WALK_FPS)) % walk.length];
+    if (t>=1){
+      u.tile.x=step.x; u.tile.y=step.y; u.px=txp; u.py=typ; state.walkTimer=0; state.walkIdx++;
+      if (state.walkIdx>=state.path.length){
+        u.anim={kind:'idle',t:0,frame:0};
+        const cb=state.onArrive; state.onArrive=null; if (cb) cb();
+      }
+    }
+  }
+  else if (state.mode==='attacking'){
+    state.attackTimer += dt;
+    const step = Math.floor(state.attackTimer/(1000/ATK_FPS));
+    const u = state.atkAttacker;
+    u.anim.kind='attack'; u.anim.frame = state.atkList[Math.min(step, state.atkList.length-1)];
+    if (!state.attackHitApplied && step>=state.atkHit){ applyAttackHit(); state.attackHitApplied=true; }
+    if (step>=state.atkList.length){ u.anim={kind:'idle',t:0,frame:0}; resolveAttackEnd(); }
+  }
+  else if (state.mode==='casting'){
+    state.castPhaseT += dt;
+    const c = state.castCaster;
+    if (state.castStage==='windup'){
+      if (state.castPhaseT >= CAST_WINDUP_MS){ state.castStage='effect'; state.castPhaseT=0; state.effect={tile:{...state.castTarget.tile}, t:0}; }
+    } else if (state.castStage==='effect'){
+      state.effect.t += dt;
+      if (!state.castHitApplied && state.effect.t >= CAST_EFFECT_MS*0.4){ applyMagicHit(); state.castHitApplied=true; }
+      if (state.effect.t >= CAST_EFFECT_MS){ state.effect=null; c.anim={kind:'idle',t:0,frame:0}; resolveMagicEnd(); }
+    }
+  }
+}
+
+// ---------- draw ----------
+function draw(){
+  ctx.clearRect(0,0,FIELD_W,FIELD_H);
+  if (ASSETS && ASSETS.scene) ctx.drawImage(ASSETS.scene,0,0,FIELD_W,FIELD_H);
+  drawHighlights();
+  drawGrid();
+  drawPathPreview();
+  drawUnits();
+  drawEffect();
+  drawCursor();
+  drawMinimap();
+}
+function drawGrid(){
+  ctx.strokeStyle='rgba(0,0,0,.16)'; ctx.lineWidth=1; ctx.beginPath();
+  for (let x=0;x<=COLS;x++){ ctx.moveTo(x*TILE+.5,0); ctx.lineTo(x*TILE+.5,FIELD_H); }
+  for (let y=0;y<=ROWS;y++){ ctx.moveTo(0,y*TILE+.5); ctx.lineTo(FIELD_W,y*TILE+.5); }
+  ctx.stroke();
+}
+function fillTile(x,y,fill,stroke){
+  ctx.fillStyle=fill; ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
+  if (stroke){ ctx.strokeStyle=stroke; ctx.strokeRect(x*TILE+.5,y*TILE+.5,TILE-1,TILE-1); }
+}
+function drawHighlights(){
+  if (state.mode==='move-select'){
+    // 攻击范围：由全部可达格再外扩 1 格（近战射程）= 红色威胁区，画在蓝色移动格之下
+    const reach = state.moveRange;
+    const fringe = new Set();
+    for (const k of reach.keys()){
+      const [x,y]=k.split(',').map(Number);
+      for (const [dx,dy] of DIRS){ const nx=x+dx, ny=y+dy; if(!inBounds(nx,ny)) continue;
+        const fk=`${nx},${ny}`; if(!reach.has(fk)) fringe.add(fk); }
+    }
+    for (const fk of fringe){ const [x,y]=fk.split(',').map(Number); fillTile(x,y,'rgba(226,67,67,.20)',null); }
+    for (const k of reach.keys()){
+      const [x,y]=k.split(',').map(Number);
+      if (x===state.selected.tile.x && y===state.selected.tile.y) continue;
+      if (!canStopOn(k)) continue;
+      fillTile(x,y,'rgba(58,130,230,.34)','rgba(120,180,255,.7)');
+    }
+  } else if (state.mode==='attack-select'){
+    for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=state.selected.tile.x+dx, ny=state.selected.tile.y+dy;
+      if (!inBounds(nx,ny)) continue;
+      fillTile(nx,ny,'rgba(226,67,67,.3)','rgba(255,110,110,.7)');
+    }
+    for (const t of attackTargetsAround(state.selected)){
+      ctx.strokeStyle='#ffeb3b'; ctx.lineWidth=2; ctx.strokeRect(t.tile.x*TILE+1,t.tile.y*TILE+1,TILE-2,TILE-2); ctx.lineWidth=1;
+    }
+  } else if (state.mode==='magic-select'){
+    const c=state.selected, r=c.magic.range;
+    for (let y=0;y<ROWS;y++) for (let x=0;x<COLS;x++){
+      const d=Math.abs(x-c.tile.x)+Math.abs(y-c.tile.y);
+      if (d>=1 && d<=r) fillTile(x,y,'rgba(160,90,220,.26)',null);
+    }
+    for (const t of state.magicTargets){
+      ctx.strokeStyle='#d59cff'; ctx.lineWidth=2; ctx.strokeRect(t.tile.x*TILE+1,t.tile.y*TILE+1,TILE-2,TILE-2); ctx.lineWidth=1;
+    }
+  }
+}
+function drawPathPreview(){
+  if (state.mode!=='move-select' || !state.hover || !state.moveRange.has(state.hover) || !canStopOn(state.hover)) return;
+  const start = key(state.selected.tile);
+  for (const {x,y} of pathTo(state.parent, start, state.hover))
+    fillTile(x,y,'rgba(122,198,255,.5)',null);
+}
+function drawCursor(){
+  if (state.selected && ['move-select','menu','attack-select','magic-select'].includes(state.mode)){
+    const u=state.selected, t=(performance.now()/300)%1, a=0.4+0.4*Math.abs(Math.sin(t*Math.PI));
+    ctx.strokeStyle=`rgba(255,231,138,${a.toFixed(3)})`; ctx.lineWidth=2;
+    ctx.strokeRect(u.px+1,u.py+1,TILE-2,TILE-2); ctx.lineWidth=1;
+  }
+}
+function drawUnits(){ for (const u of [...unitList].sort((a,b)=>a.py-b.py)) drawUnit(u); }
+function drawUnit(u){
+  const dead = u.hp<=0;
+  let img, sx=0, sy, sw, sh, dx, dy, dw, dh, flip=false;
+  const grp = dirGroup(u.facing);
+  if (u.anim.kind==='attack' && !dead){
+    img = u.side==='ally'?ASSETS.atkCao:ASSETS.atkEnm; sw=ATK_FRAME_W; sh=ATK_FRAME_H; sy=u.anim.frame*ATK_FRAME_H;
+    dw=ATK_FRAME_W; dh=ATK_FRAME_H; dx=u.px+(TILE-ATK_FRAME_W)/2; dy=u.py+(TILE-ATK_FRAME_H)+4;
+    flip=flipFor(u.facing, ATKF[grp].native);
+  } else {
+    img = u.side==='ally'?ASSETS.movCao:ASSETS.movEnm; sw=TILE; sh=MOV_FRAME_H;
+    let frame = dead?MOVF.dead : (u.anim.kind==='walk'?u.anim.frame:MOVF[grp].idle);
+    sy=frame*MOV_FRAME_H; dw=TILE; dh=MOV_FRAME_H; dx=u.px; dy=u.py;
+    flip=flipFor(u.facing, MOVF[grp].native);
+  }
+  // shadow
+  ctx.save(); ctx.fillStyle='rgba(0,0,0,.35)';
+  ctx.beginPath(); ctx.ellipse(u.px+TILE/2, u.py+TILE-4, TILE*0.34, TILE*0.12, 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
+
+  const now=performance.now();
+  const whiteOn = !dead && u._whiteUntil && now<u._whiteUntil;
+  const castOn  = !dead && u._castUntil && now<u._castUntil;
+  ctx.save();
+  if (whiteOn) ctx.filter='brightness(0) invert(1)';
+  else if (castOn) ctx.filter='brightness(1.25) saturate(1.5) drop-shadow(0 0 5px #9fe9c0)';
+  else if (!dead && u._flashUntil && now<u._flashUntil) ctx.filter='brightness(1.6) saturate(2) hue-rotate(-12deg)';
+  if (dead) ctx.globalAlpha=0.85;
+  if (flip){ ctx.translate(dx+dw,dy); ctx.scale(-1,1); ctx.drawImage(img,sx,sy,sw,sh,0,0,dw,dh); }
+  else      ctx.drawImage(img,sx,sy,sw,sh,dx,dy,dw,dh);
+  ctx.restore();
+
+  if (u.hp>0){
+    const bw=TILE-8, bh=3, bx=u.px+4, by=u.py-5;
+    ctx.fillStyle='#000'; ctx.fillRect(bx-1,by-1,bw+2,bh+2);
+    ctx.fillStyle='#2a0a0a'; ctx.fillRect(bx,by,bw,bh);
+    const pct=u.hp/u.hpMax;
+    ctx.fillStyle = pct>.5?'#5fd16a':pct>.25?'#e2c843':'#e25b5b';
+    ctx.fillRect(bx,by,Math.round(bw*pct),bh);
+  }
+}
+// 旋风特效 = ROM 原版 meff/004（x64dbg 实测确认）。17 帧 64×64 竖排，居中盖在目标格上。
+function drawEffect(){
+  if (!state.effect || !ASSETS.meff) return;
+  const e=state.effect, w=ASSETS.meff.width, n=ASSETS.meffN;
+  const f=Math.min(n-1, Math.floor(e.t/CAST_EFFECT_MS*n));
+  const cx=e.tile.x*TILE+TILE/2, cy=e.tile.y*TILE+TILE/2;
+  ctx.drawImage(ASSETS.meff, 0, f*w, w, w, cx-w/2, cy-w/2-6, w, w);
+}
+function drawMinimap(){
+  if (!ASSETS.smap) return;
+  const S=120, pad=8, x=FIELD_W-S-pad, y=pad;
+  ctx.save();
+  ctx.globalAlpha=0.92;
+  ctx.fillStyle='#000'; ctx.fillRect(x-2,y-2,S+4,S+4);
+  ctx.drawImage(ASSETS.smap,x,y,S,S);
+  ctx.globalAlpha=1;
+  const sc=S/COLS;
+  for (const u of unitList){
+    if (u.hp<=0) continue;
+    ctx.fillStyle = u.side==='ally'?'#ff5050':'#5aa0ff';
+    ctx.fillRect(x+u.tile.x*sc, y+u.tile.y*sc, Math.max(2,sc), Math.max(2,sc));
+  }
+  ctx.strokeStyle='#3b4663'; ctx.strokeRect(x-2.5,y-2.5,S+5,S+5);
+  ctx.restore();
+}
+
+// ---------- input ----------
+function canvasCoords(ev){
+  const r=canvas.getBoundingClientRect();
+  const x=(ev.clientX-r.left)*(canvas.width/r.width), y=(ev.clientY-r.top)*(canvas.height/r.height);
+  return {x:Math.floor(x), y:Math.floor(y), tx:Math.floor(x/TILE), ty:Math.floor(y/TILE)};
+}
+canvas.addEventListener('mousemove', (ev)=>{
+  const {tx,ty}=canvasCoords(ev);
+  if (!inBounds(tx,ty)) return;
+  state.hover=`${tx},${ty}`;
+  showTerrain(tx,ty);
+  if (state.mode==='attack-select'){
+    const occ=occupiedBy(tx,ty);
+    if (occ && occ.side==='foe' && isAdjacent(state.selected.tile,occ.tile)) showForecast(state.selected, occ);
+    else hideForecast();
+  }
+  if (state.mode==='player-idle'){ const o=occupiedBy(tx,ty); canvas.style.cursor=(o&&o===units.cao&&!o.acted)?'pointer':'default'; }
+  else if (state.mode==='move-select') canvas.style.cursor=(state.moveRange.has(state.hover)&&canStopOn(state.hover))?'pointer':'not-allowed';
+  else if (state.mode==='attack-select'){ const o=occupiedBy(tx,ty); canvas.style.cursor=(o&&o.side==='foe'&&isAdjacent(state.selected.tile,o.tile))?'crosshair':'not-allowed'; }
+  else if (state.mode==='magic-select'){ const o=occupiedBy(tx,ty); canvas.style.cursor=(o&&state.magicTargets.has(o))?'crosshair':'not-allowed'; }
+  else canvas.style.cursor='default';
+});
+canvas.addEventListener('click', (ev)=>{
+  if (state.battleOver || state.phase!=='player') return;
+  const {tx,ty}=canvasCoords(ev); if (!inBounds(tx,ty)) return;
+  const k=`${tx},${ty}`;
+  if (state.mode==='player-idle'){
+    const occ=occupiedBy(tx,ty);
+    if (occ===units.cao && !occ.acted) selectForMove(occ);
+  } else if (state.mode==='move-select'){
+    if (k===key(state.selected.tile)){ hideHighlights(); state.mode='menu'; openMenu(state.selected); }
+    else if (state.moveRange.has(k) && canStopOn(k)){
+      state.path=pathTo(state.parent, key(state.selected.tile), k); state.walkIdx=0; state.walkTimer=0;
+      state.mover=state.selected; state.onArrive=()=>{ state.mode='menu'; openMenu(state.selected); };
+      state.mode='moving'; hideHighlights(); playSE('cursor'); log(`曹操 移动至 (${tx},${ty})`,'dim');
+    } else cancelToIdle();
+  } else if (state.mode==='attack-select'){
+    const occ=occupiedBy(tx,ty);
+    if (occ && occ.side==='foe' && isAdjacent(state.selected.tile,occ.tile)){ state.activeUnit=units.cao; beginAttack(state.selected,occ); }
+    else { state.mode='menu'; openMenu(state.selected); }
+  } else if (state.mode==='magic-select'){
+    const occ=occupiedBy(tx,ty);
+    if (occ && state.magicTargets.has(occ)){ state.activeUnit=units.cao; beginCast(state.selected, occ, state.selected.magic); }
+    else { state.mode='menu'; openMenu(state.selected); }
+  } else if (state.mode==='menu'){
+    state.mode='player-idle'; hideMenu(); hideHighlights(); hideForecast();
+    hint('点击 <b>曹操</b> 进入移动模式');
+  }
+});
+
+// ---------- selection / menu ----------
+function selectForMove(u){
+  state.selected=u; playSE('select');
+  const {range,parent}=computeMoveRange(u); state.moveRange=range; state.parent=parent;
+  state.mode='move-select'; hideMenu();
+  hint('选择 <b>蓝色高亮格</b> 移动；点击曹操原地可直接开指令；点击范围外取消。森林移动消耗 2 且 +15% 防御。');
+}
+function openMenu(u){
+  playSE('cursor');
+  const rect=canvas.getBoundingClientRect(), sx=rect.width/canvas.width, sy=rect.height/canvas.height;
+  let left=(u.tile.x*TILE+TILE)*sx+6, top=(u.tile.y*TILE)*sy;
+  menu.innerHTML='';
+  const canAttack = attackTargetsAround(u).length>0;
+  const mtargets = magicTargetsInRange(u);
+  const canMagic = u.mp>=u.magic.mp && mtargets.length>0;
+  const canItem  = u.items.some(it=>it.count>0);
+  // cmdicon 真实标注: 100=攻击(剑) 101=策略(羽扇) 102=豆 103=道具(袋)
+  addMenuBtn('攻击','cmdicon/100', !canAttack, ()=> enterAttackSelect(u));
+  addMenuBtn(`策略·${u.magic.name}`, 'cmdicon/101', !canMagic, ()=> enterMagicSelect(u));
+  addMenuBtn('道具','cmdicon/103', !canItem, ()=> openItems(u));
+  addMenuBtn('状态','', false, ()=> openStatus());
+  addMenuBtn('待机','', false, ()=> waitEnd(u));
+  menu.classList.add('show');
+  // keep menu on-screen
+  const mw=menu.offsetWidth, mh=menu.offsetHeight;
+  if (left+mw > rect.width) left=(u.tile.x*TILE)*sx-mw-6;
+  if (top+mh > rect.height) top=rect.height-mh-4;
+  menu.style.left=Math.max(2,left)+'px'; menu.style.top=Math.max(2,top)+'px';
+  hint('选择指令：<b>攻击</b> / <b>法术</b> / <b>道具</b> / <b>状态</b> / <b>待机</b>。');
+}
+function addMenuBtn(label, iconPath, disabled, fn){
+  const b=document.createElement('button'); b.disabled=disabled;
+  if (iconPath){ const img=document.createElement('img'); img.src=`assets/images/${iconPath}.png`; img.onerror=()=>img.remove(); b.appendChild(img); }
+  else { const sp=document.createElement('span'); sp.className='noicon'; b.appendChild(sp); }
+  b.appendChild(document.createTextNode(label));
+  b.onclick=(e)=>{ e.stopPropagation(); if (!disabled) fn(); };
+  menu.appendChild(b);
+}
+function hideMenu(){ menu.classList.remove('show'); }
+function hideHighlights(){ state.moveRange=new Map(); state.parent=new Map(); state.hover=null; state.magicTargets=new Set(); }
+
+function enterAttackSelect(u){ hideMenu(); playSE('select'); state.mode='attack-select'; hint('点击 <b>黄框敌人</b> 完成攻击；点击别处返回菜单。'); }
+function enterMagicSelect(u){
+  hideMenu(); playSE('select'); state.mode='magic-select'; state.magicTargets=new Set(magicTargetsInRange(u));
+  hint(`<b>${u.magic.name}</b>（耗 MP ${u.magic.mp}，射程 ${u.magic.range}）：点击紫框敌人施放。`);
+}
+function waitEnd(u){ hideMenu(); playSE('select'); log('曹操 待机。','dim'); state.activeUnit=units.cao; endAction(u); }
+
+function cancelToIdle(){
+  hideMenu(); hideHighlights(); hideForecast();
+  state.mode='player-idle'; state.selected=null;
+  hint('点击 <b>曹操</b> 进入移动模式');
+}
+
+// ---------- attack ----------
+function faceToward(a, b){
+  const dx=b.tile.x-a.tile.x, dy=b.tile.y-a.tile.y;
+  if (Math.abs(dx)>=Math.abs(dy)) a.facing = dx>=0?'right':'left'; else a.facing = dy>=0?'down':'up';
+}
+function beginAttack(attacker, defender, isCounter){
+  state.mode='attacking'; state.atkAttacker=attacker; state.atkDefender=defender;
+  state.isCounter=!!isCounter; state.attackTimer=0; state.attackHitApplied=false;
+  if (!isCounter) state.activeUnit=attacker;
+  faceToward(attacker, defender);
+  defender.facing = (defender.tile.x>attacker.tile.x)?'left':(defender.tile.x<attacker.tile.x)?'right':(defender.tile.y>attacker.tile.y)?'up':'down';
+  const ag=ATKF[dirGroup(attacker.facing)]; state.atkList=ag.frames; state.atkHit=ag.hit;
+  attacker.anim={kind:'attack',t:0,frame:ag.frames[0]};
+  playSE('attack');
+  hideMenu(); hideHighlights(); hideForecast();
+  log(isCounter ? `<b>${attacker.name}</b> 回击 <b>${defender.name}</b>！` : `<b>${attacker.name}</b> → <b>${defender.name}</b> 发起攻击`, isCounter?'warn':'head');
+}
+function applyAttackHit(){
+  const a=state.atkAttacker, d=state.atkDefender;
+  const hit=hitChance(a,d), roll=Math.random()*100;
+  if (roll>=hit){ spawnPopup('Miss',d,'miss'); playSE('miss'); log(`　命中 ${hit}%（掷${roll.toFixed(1)}）→ 未命中`,'warn'); return; }
+  const calc=physDamage(a,d);
+  const cc=critChance(a,d), isCrit=(Math.random()*100)<cc;
+  let dmg=calc.dmg;
+  if (isCrit){ dmg=Math.floor(dmg*CRIT_MULT); a._whiteUntil=performance.now()+CRIT_FLASH_MS; playSE('crit'); }
+  else playSE('hit');
+  d.hp=Math.max(0,d.hp-dmg);
+  spawnPopup(String(dmg), d, isCrit?'crit':null); d._flashUntil=performance.now()+240;
+  const tdTxt = calc.td? ` [地形-${calc.td}%]`:'';
+  log(`　命中! r=${a.level}+25+(${calc.X}-${calc.Y})/2=${calc.base}${tdTxt} → <b>${dmg}</b>` + (isCrit?` <b style="color:#ff8888">会心 ×${CRIT_MULT}!</b>（${cc}%）`:''), isCrit?'crit':null);
+  updateHpBars();
+  if (d.hp<=0) killUnit(d);
+}
+function canCounter(defender, attacker){
+  if (defender.hp<=0) return false;
+  const melee = defender.force.hitarea===0 || defender.force.hitarea===1;
+  return melee && isAdjacent(defender.tile, attacker.tile);
+}
+function resolveAttackEnd(){
+  state.atkAttacker.anim={kind:'idle',t:0,frame:0};
+  const atkr=state.atkAttacker, def=state.atkDefender;
+  if (units.cao.hp<=0){ state.mode='done'; showDefeat(); return; }
+  if (livingEnemies().length===0){ state.mode='done'; showVictory(); return; }
+  if (def.hp>0 && !state.isCounter && canCounter(def, atkr)){ log(`${def.name} 反击！`,'warn'); beginAttack(def, atkr, true); return; }
+  endAction(state.activeUnit);
+}
+
+// ---------- magic ----------
+function beginCast(caster, target, magic){
+  caster.mp -= magic.mp; updateHpBars();
+  faceToward(caster, target);                 // 步战咏唱：原地面向目标 + 短暂青光，不再误用骑马必杀
+  caster.anim={kind:'idle',t:0,frame:0};
+  caster._castUntil = performance.now() + CAST_WINDUP_MS + CAST_EFFECT_MS;
+  state.castCaster=caster; state.castTarget=target; state.castMagic=magic;
+  state.castStage='windup'; state.castPhaseT=0; state.castHitApplied=false;
+  state.mode='casting';
+  hideMenu(); hideHighlights();
+  playSE('magic');
+  log(`<b>${caster.name}</b> 咏唱 <b>${magic.name}</b>！(MP -${magic.mp})`,'head');
+}
+function applyMagicHit(){
+  const c=state.castCaster, d=state.castTarget, calc=magicDamage(c,d);
+  d.hp=Math.max(0,d.hp-calc.dmg); spawnPopup(String(calc.dmg),d,'crit'); d._flashUntil=performance.now()+240;
+  log(`　${c.magic.name} 命中! 魔法伤害 r=${c.level}+25+(${calc.X}-${calc.Y})/2 → <b>${calc.dmg}</b>`,'warn');
+  updateHpBars(); if (d.hp<=0) killUnit(d);
+}
+function resolveMagicEnd(){
+  if (units.cao.hp<=0){ state.mode='done'; showDefeat(); return; }
+  if (livingEnemies().length===0){ state.mode='done'; showVictory(); return; }
+  endAction(state.activeUnit);
+}
+
+// ---------- items / status ----------
+function openItems(u){
+  hideMenu();
+  const list=document.getElementById('itemList'); list.innerHTML='';
+  u.items.forEach((it,idx)=>{
+    if (it.count<=0) return;
+    const row=document.createElement('div'); row.className='item-row';
+    row.innerHTML=`<img src="assets/images/itemicon/${it.icon}.png" onerror="this.remove()"><div><div class="nm">${it.name} ×${it.count}</div><div class="ds">回复 HP ${it.heal}</div></div>`;
+    row.onclick=()=> useItem(u, idx);
+    list.appendChild(row);
+  });
+  document.getElementById('itemModal').classList.add('show');
+}
+function useItem(u, idx){
+  const it=u.items[idx]; if (it.count<=0) return;
+  it.count--; const before=u.hp; u.hp=Math.min(u.hpMax, u.hp+it.heal);
+  document.getElementById('itemModal').classList.remove('show');
+  spawnPopup('+'+(u.hp-before), u, 'heal'); playSE('heal');
+  log(`曹操 使用 <b>${it.name}</b>，回复 HP ${u.hp-before}。`,'good');
+  updateHpBars(); state.activeUnit=units.cao; endAction(u);
+}
+function openStatus(){
+  const p=powerOf(units.cao);
+  document.getElementById('st-atkdef').textContent=`${p.attack} / ${p.defense}`;
+  document.getElementById('st-magcri').textContent=`${p.magic} / ${p.crit}`;
+  document.getElementById('statusModal').classList.add('show');
+}
+
+// ---------- turn system ----------
+function endAction(actor){
+  if (state.battleOver) return;
+  if (actor) actor.acted=true;
+  state.selected=null; state.atkAttacker=state.atkDefender=null; state.activeUnit=null;
+  hideMenu(); hideHighlights(); hideForecast();
+  if (state.phase==='player') beginEnemyPhase();
+  else setTimeout(processNextEnemy, 300);   // 敌军队列：轮到下一名敌人
+}
+function beginPlayerPhase(){
+  state.turn++; for (const u of unitList) u.acted=false;
+  state.phase='player'; state.mode='player-idle';
+  phasePill.className='phase-pill player'; phasePill.textContent=`我军回合 · 第 ${state.turn} 回合`;
+  showPhaseBanner('我军回合','pl');
+  hint('点击 <b>曹操</b> 进入移动模式。');
+}
+function beginEnemyPhase(){
+  state.phase='enemy'; state.mode='enemy';
+  phasePill.className='phase-pill enemy'; phasePill.textContent=`敌军回合 · 第 ${state.turn} 回合`;
+  showPhaseBanner('敌军回合','en');
+  state.enemyQueue = livingEnemies();
+  setTimeout(processNextEnemy, 950);
+}
+function processNextEnemy(){
+  if (state.battleOver) return;
+  if (!state.enemyQueue || state.enemyQueue.length===0){ beginPlayerPhase(); return; }
+  const e = state.enemyQueue.shift();
+  if (e.hp<=0){ processNextEnemy(); return; }
+  state.activeUnit = e;
+  runEnemyAI(e);
+}
+function runEnemyAI(e){
+  const c=units.cao;
+  if (c.hp<=0) return;
+  if (isAdjacent(e.tile, c.tile)){ beginAttack(e, c, false); return; }
+  const {range,parent}=computeMoveRange(e);
+  let best=null, bestScore=1e9;
+  for (const k of range.keys()){
+    if (!canStopOn(k)) continue;
+    const [x,y]=k.split(',').map(Number);
+    const md=Math.abs(x-c.tile.x)+Math.abs(y-c.tile.y);
+    const score=md*100 + range.get(k);
+    if (score<bestScore){ bestScore=score; best=k; }
+  }
+  if (!best || best===key(e.tile)){ log(`${e.name} 按兵不动。`,'dim'); endAction(e); return; }
+  state.path=pathTo(parent, key(e.tile), best); state.walkIdx=0; state.walkTimer=0; state.mover=e;
+  log(`${e.name} 逼近曹操…`,'dim'); state.mode='moving';
+  state.onArrive=()=>{ if (isAdjacent(e.tile, c.tile)) beginAttack(e, c, false); else endAction(e); };
+}
+function endTurnByPlayer(){
+  if (state.battleOver || state.phase!=='player') return;
+  if (['moving','attacking','casting'].includes(state.mode)) return;
+  playSE('cursor'); log('我军结束回合。','dim'); state.activeUnit=units.cao; endAction(units.cao);
+}
+
+// ---------- popups / bubbles / banners ----------
+function spawnPopup(text, atUnit, cls){
+  const rect=canvas.getBoundingClientRect(), sx=rect.width/canvas.width, sy=rect.height/canvas.height;
+  const p=document.createElement('div'); p.className='pop'+(cls?' '+cls:''); p.textContent=text;
+  p.style.left=((atUnit.px+TILE/2)*sx)+'px'; p.style.top=((atUnit.py)*sy)+'px';
+  popups.appendChild(p); setTimeout(()=>p.remove(),1200);
+}
+function showBubble(u, text){
+  const rect=canvas.getBoundingClientRect(), sx=rect.width/canvas.width, sy=rect.height/canvas.height;
+  const b=document.createElement('div'); b.className='bubble'; b.textContent=text;
+  b.style.left=((u.px+TILE/2)*sx)+'px'; b.style.top=((u.py-44)*sy)+'px';
+  popups.appendChild(b); setTimeout(()=>b.remove(),1600);
+}
+function showPhaseBanner(text, cls){
+  phaseBanner.innerHTML=`<span class="${cls}">${text}</span>`;
+  phaseBanner.classList.remove('show'); void phaseBanner.offsetWidth; phaseBanner.classList.add('show');
+}
+
+// ---------- forecast / terrain panels ----------
+function showForecast(attacker, defender){
+  const fc=document.getElementById('forecast');
+  const hit=hitChance(attacker,defender), cc=critChance(attacker,defender), calc=physDamage(attacker,defender);
+  document.getElementById('fc-vs').textContent=`${attacker.name} → ${defender.name}`;
+  document.getElementById('fc-dmg').textContent=`${calc.dmg}（会心 ${Math.floor(calc.dmg*CRIT_MULT)}）`;
+  document.getElementById('fc-hit').textContent=`${hit}%`;
+  document.getElementById('fc-crit').textContent=`${cc}%`;
+  const cEl=document.getElementById('fc-counter');
+  if (canCounter(defender, attacker)){
+    const ch=hitChance(defender,attacker), cd=physDamage(defender,attacker);
+    cEl.style.display=''; cEl.textContent=`敌方可回击：约 ${cd.dmg} 伤害（命中 ${ch}%）`;
+  } else { cEl.style.display=''; cEl.textContent='敌方无法回击（被击破或非近战）'; }
+  fc.classList.add('show');
+}
+function hideForecast(){ document.getElementById('forecast').classList.remove('show'); }
+function showTerrain(x,y){
+  const m=metaAt(x,y);
+  document.getElementById('terrainCoord').textContent=`(${x}, ${y})`;
+  document.getElementById('t-name').textContent=m.name;
+  document.getElementById('t-cost').textContent=m.pass?`${m.cost}`:'不可通行';
+  document.getElementById('t-def').textContent=m.def?`+${m.def}%`:'—';
+}
+
+// ---------- misc UI ----------
+function hint(html){ hintEl.innerHTML=html; }
+function log(html, cls){ const d=document.createElement('div'); d.className='l '+(cls||''); d.innerHTML=html; logEl.appendChild(d); logEl.scrollTop=logEl.scrollHeight; }
+function killUnit(u){ log(`<b>${u.name}</b> 被击破!`,'crit'); u.anim={kind:'idle',t:0,frame:0}; }
+function updateHpBars(){
+  const c=units.cao;
+  document.getElementById('hp-cao').style.width=`${Math.max(0,c.hp/c.hpMax*100)}%`;
+  document.getElementById('hp-cao-n').textContent=`${c.hp} / ${c.hpMax}`;
+  document.getElementById('mp-cao').style.width=`${Math.max(0,c.mp/c.mpMax*100)}%`;
+  document.getElementById('mp-cao-n').textContent=`${c.mp} / ${c.mpMax}`;
+  for (const e of enemyUnits){
+    const bar=document.getElementById('hp-'+e.id); if (!bar) continue;
+    bar.style.width=`${Math.max(0,e.hp/e.hpMax*100)}%`;
+    document.getElementById('hp-'+e.id+'-n').textContent=`${e.hp} / ${e.hpMax}`;
+    const card=document.querySelector(`[data-eid="${e.id}"]`);
+    if (card) card.style.opacity = e.hp>0?'1':'0.45';
+  }
+}
+function renderEnemyCards(){
+  const host=document.getElementById('enemyList'); if (!host) return; host.innerHTML='';
+  for (const e of enemyUnits){
+    const p=powerOf(e);
+    const card=document.createElement('section');
+    card.className='card enemy'; card.dataset.eid=e.id; card.style.padding='8px 12px';
+    card.innerHTML=
+      `<div class="unit-name" style="font-size:13px">${e.name} <span class="lv">Lv${e.level} · 黄巾军</span></div>`+
+      `<div class="bar-row"><span class="lbl" style="color:#e88">HP</span><div class="bar"><div class="bar-fill" id="hp-${e.id}"></div></div><span class="num" id="hp-${e.id}-n"></span></div>`+
+      `<div class="derived" style="margin-top:3px"><span class="k">攻</span><b>${p.attack}</b> · <span class="k">防</span><b>${p.defense}</b> · <span class="k">爆</span><b>${p.crit}</b> · <span class="k">移</span><b>${e.force.move}</b></div>`;
+    host.appendChild(card);
+  }
+}
+function showDerived(){
+  const p=powerOf(units.cao);
+  document.getElementById('atk-cao').textContent=p.attack; document.getElementById('def-cao').textContent=p.defense;
+  document.getElementById('mag-cao').textContent=p.magic;  document.getElementById('cri-cao').textContent=p.crit;
+}
+function showVictory(){ state.battleOver=true; playSE('win'); banner('胜　利','黄巾贼兵小队 已 被 全 歼', '#d6b46a'); }
+function showDefeat(){ state.battleOver=true; playSE('lose'); banner('败　北','曹操 被 击 破', '#e06b6b'); }
+function banner(title, sub, color){
+  const box=document.createElement('div'); box.className='banner';
+  box.innerHTML=`<div class="box" style="border-color:${color}"><h2 style="color:${color}">${title}</h2><p>${sub}</p><button>重新开始</button></div>`;
+  bannerHost.appendChild(box); box.querySelector('button').onclick=()=>location.reload();
+}
+
+// ---------- sound ----------
+// SE 文件分三组：Se_e_00..08(战斗效果音9) / Se_m_00..36(37) / Se00..42(43)。
+// 「哪个文件=哪个动作」无法从数据确定，下表是按组的合理映射；要精确化按耳朵改这里即可。
+const SE_MAP = {
+  select:'Se_e_01', cursor:'Se_e_06', cancel:'Se_e_04',
+  attack:'Se_e_00', hit:'Se_e_02', crit:'Se_e_03', miss:'Se_e_05',
+  magic:'Se_m_10', heal:'Se_m_18', win:'Se_e_07', lose:'Se_e_08',
+};
+let seOn=true, bgmOn=false; const _seCache={}; let bgmAudio=null;
+function playSE(kind){
+  if (!seOn) return; const name=SE_MAP[kind] || kind; if (!name) return;
+  try{ let a=_seCache[name]; if(!a){ a=_seCache[name]=new Audio(`assets/audio/se/${name}.wav`); } a.volume=0.55; a.currentTime=0; a.play().catch(()=>{}); }catch(e){}
+}
+function toggleBGM(){
+  bgmOn=!bgmOn; document.getElementById('btnBGM').classList.toggle('on',bgmOn);
+  if (bgmOn){ if(!bgmAudio){ bgmAudio=new Audio('assets/audio/bgm/06-AudioTrack 06.mp3'); bgmAudio.loop=true; bgmAudio.volume=0.35; } bgmAudio.play().catch(()=>{}); }
+  else if (bgmAudio) bgmAudio.pause();
+}
+
+// ---------- controls ----------
+document.getElementById('btnEndTurn').onclick=endTurnByPlayer;
+document.getElementById('btnRestart').onclick=()=>location.reload();
+document.getElementById('btnSE').onclick=function(){ seOn=!seOn; this.classList.toggle('on',seOn); this.textContent=seOn?'🔊 音效':'🔇 音效'; if(seOn) playSE('select'); };
+document.getElementById('btnBGM').onclick=toggleBGM;
+document.querySelectorAll('[data-close]').forEach(x=> x.onclick=()=>x.closest('.modal').classList.remove('show'));
+document.querySelectorAll('.modal').forEach(m=> m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('show'); }));
+window.addEventListener('keydown',(ev)=>{
+  if (ev.key==='Escape'){
+    document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'));
+    if (state.phase==='player' && !['player-idle','moving','attacking','casting'].includes(state.mode) && !state.battleOver) cancelToIdle();
+  } else if (ev.key==='Enter'){ endTurnByPlayer(); }
+});
+
+// ---------- boot ----------
+let ASSETS;
+(async function(){
+  try { ASSETS = await loadAssets(); }
+  catch(e){
+    document.body.innerHTML=`<div style="padding:40px;color:#e25b5b;font-family:monospace">资源加载失败: ${e.message}<br><br>请用 <code>python -m http.server</code> 起本地服务后再打开本页。</div>`;
+    return;
+  }
+  renderEnemyCards(); showDerived(); updateHpBars();
+  log('颍川之战 · 战斗开始。曹操迎击黄巾贼兵小队。','head');
+  log('公式: 物理 r = Lv+25+(X−Y)/2（机器码逆向确认）; 地形提供防御/回避。','dim');
+  showPhaseBanner('我军回合','pl');
+  requestAnimationFrame(frame);
+
+  // ---- test hooks ----
+  const dm=new URLSearchParams(location.search).get('demo');
+  if (dm==='attack'){
+    const e0=enemyUnits[0]; units.cao.tile={x:12,y:9}; units.cao.px=12*TILE; units.cao.py=9*TILE;
+    e0.tile={x:13,y:9}; e0.px=13*TILE; e0.py=9*TILE; state.selected=units.cao; state.mode='attack-select';
+  }
+  else if (dm==='move'){ selectForMove(units.cao); }   // 看移动+攻击范围显示
+  else if (dm==='exch'){
+    const e0=enemyUnits[0]; units.cao.tile={x:12,y:9}; units.cao.px=12*TILE; units.cao.py=9*TILE;
+    e0.tile={x:13,y:9}; e0.px=13*TILE; e0.py=9*TILE; e0.hp=e0.hpMax=200; updateHpBars();
+    state.activeUnit=units.cao; critChance=()=>100;
+    beginAttack(units.cao, e0, false);
+    for (let i=0;i<400 && state.mode==='attacking';i++) update(50);
+    log('[同步] mode='+state.mode+' 曹HP='+units.cao.hp+' 敌HP='+e0.hp,'dim');
+  }
+  else if (dm==='magic'){
+    const e0=enemyUnits[0]; e0.tile={x:10,y:9}; e0.px=10*TILE; e0.py=9*TILE;
+    units.cao.tile={x:9,y:9}; units.cao.px=9*TILE; units.cao.py=9*TILE; state.selected=units.cao;
+    enterMagicSelect(units.cao);
+  }
+  else if (dm==='castnow'){     // 同步验证法术管线
+    const e0=enemyUnits[0]; e0.tile={x:10,y:9}; e0.px=10*TILE; e0.py=9*TILE; e0.hp=e0.hpMax=200;
+    units.cao.tile={x:9,y:9}; units.cao.px=9*TILE; units.cao.py=9*TILE;
+    updateHpBars(); state.selected=units.cao; state.activeUnit=units.cao;
+    beginCast(units.cao, e0, units.cao.magic);
+    for (let i=0;i<800 && state.mode==='casting';i++) update(50);
+    log('[同步法术] mode='+state.mode+' 曹MP='+units.cao.mp+' 敌HP='+e0.hp,'dim');
+  }
+  else if (dm==='wind'){     // 冻结一帧旋风特效，便于查看
+    const e0=enemyUnits[0]; e0.tile={x:10,y:9}; e0.px=10*TILE; e0.py=9*TILE;
+    units.cao.tile={x:9,y:9}; units.cao.px=9*TILE; units.cao.py=9*TILE; units.cao.facing='right';
+    units.cao._castUntil=performance.now()+1e7;
+    state.effect={tile:{x:10,y:9}, t:CAST_EFFECT_MS*0.5}; state.mode='frozen';
+  }
+  else if (dm==='enemy'){ beginEnemyPhase(); }
+  else if (dm==='menu'){   // 截图用: 直接弹出指令菜单
+    const e0=enemyUnits[0]; e0.tile={x:9,y:11}; e0.px=9*TILE; e0.py=11*TILE;
+    units.cao.tile={x:8,y:11}; units.cao.px=8*TILE; units.cao.py=11*TILE;
+    state.selected=units.cao; state.mode='menu'; openMenu(units.cao);
+  }
+})();
+</script>
+</body>
+</html>
