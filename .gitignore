@@ -1,0 +1,12 @@
+# 编辑器
+.vscode/
+
+# 临时截图(根目录数字命名)
+/[0-9].png
+/[0-9][0-9].png
+
+# 逆向运行时抓取的临时日志/帧(快照日志已单独入库)
+tools/reverse/*_trace.log
+tools/reverse/frame*.png
+tools/reverse/bmp_*.png
+tools/reverse/dis_*.txt

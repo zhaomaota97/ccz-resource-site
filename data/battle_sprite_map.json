@@ -1,0 +1,2748 @@
+{
+ "note": "sprite=K<34?K*3+阵营色(0/1/2):K+68 ; K=具名case表 否则兵种表forceTable[force]",
+ "forceTable": [
+  5,
+  5,
+  5,
+  0,
+  1,
+  2,
+  6,
+  7,
+  8,
+  3,
+  4,
+  5,
+  9,
+  10,
+  11,
+  18,
+  19,
+  20,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  23,
+  23,
+  23,
+  14,
+  14,
+  14,
+  33,
+  34,
+  32,
+  31,
+  30,
+  23,
+  23,
+  39,
+  35,
+  36,
+  37,
+  38,
+  68,
+  69
+ ],
+ "units": [
+  {
+   "id": 0,
+   "name": "曹操",
+   "force": 0,
+   "force_name": "群雄",
+   "case": 0,
+   "K": 40,
+   "sprite_type": "专属单图",
+   "sprites": [
+    108
+   ]
+  },
+  {
+   "id": 1,
+   "name": "夏侯惇",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 1,
+   "K": 43,
+   "sprite_type": "专属单图",
+   "sprites": [
+    111
+   ]
+  },
+  {
+   "id": 2,
+   "name": "张辽",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 2,
+   "K": 46,
+   "sprite_type": "专属单图",
+   "sprites": [
+    114
+   ]
+  },
+  {
+   "id": 3,
+   "name": "关羽",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 3,
+   "K": 57,
+   "sprite_type": "专属单图",
+   "sprites": [
+    125
+   ]
+  },
+  {
+   "id": 4,
+   "name": "曹彰",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 5,
+   "name": "曹仁",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 6,
+   "name": "夏侯渊",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 7,
+   "name": "张郃",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 8,
+   "name": "曹丕",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 9,
+   "name": "庞德",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 10,
+   "name": "乐进",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 11,
+   "name": "李典",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 12,
+   "name": "曹洪",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 13,
+   "name": "徐晃",
+   "force": 6,
+   "force_name": "弓兵",
+   "case": 30,
+   "K": 6,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 14,
+   "name": "于禁",
+   "force": 6,
+   "force_name": "弓兵",
+   "case": 30,
+   "K": 6,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 15,
+   "name": "许褚",
+   "force": 21,
+   "force_name": "贼兵",
+   "case": 4,
+   "K": 73,
+   "sprite_type": "专属单图",
+   "sprites": [
+    141
+   ]
+  },
+  {
+   "id": 16,
+   "name": "典韦",
+   "force": 18,
+   "force_name": "武术家",
+   "case": 5,
+   "K": 70,
+   "sprite_type": "专属单图",
+   "sprites": [
+    138
+   ]
+  },
+  {
+   "id": 17,
+   "name": "貂蝉",
+   "force": 36,
+   "force_name": "舞娘",
+   "case": 6,
+   "K": 49,
+   "sprite_type": "专属单图",
+   "sprites": [
+    117
+   ]
+  },
+  {
+   "id": 18,
+   "name": "刘晔",
+   "force": 15,
+   "force_name": "轻炮车",
+   "case": 30,
+   "K": 18,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "id": 19,
+   "name": "司马懿",
+   "force": 33,
+   "force_name": "骑马策士",
+   "case": 7,
+   "K": 52,
+   "sprite_type": "专属单图",
+   "sprites": [
+    120
+   ]
+  },
+  {
+   "id": 20,
+   "name": "荀彧",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 21,
+   "name": "程昱",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 22,
+   "name": "郭嘉",
+   "force": 30,
+   "force_name": "道士",
+   "case": 30,
+   "K": 27,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "id": 23,
+   "name": "贾诩",
+   "force": 30,
+   "force_name": "道士",
+   "case": 30,
+   "K": 27,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "id": 24,
+   "name": "荀攸",
+   "force": 27,
+   "force_name": "风水士",
+   "case": 30,
+   "K": 24,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 25,
+   "name": "满宠",
+   "force": 27,
+   "force_name": "风水士",
+   "case": 30,
+   "K": 24,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 26,
+   "name": "夏侯恩",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 27,
+   "name": "文聘",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 28,
+   "name": "夏侯杰",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 29,
+   "name": "郭淮",
+   "force": 6,
+   "force_name": "弓兵",
+   "case": 30,
+   "K": 6,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 30,
+   "name": "曹安民",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 31,
+   "name": "曹昂",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 32,
+   "name": "刘备",
+   "force": 0,
+   "force_name": "群雄",
+   "case": 8,
+   "K": 76,
+   "sprite_type": "专属单图",
+   "sprites": [
+    144
+   ]
+  },
+  {
+   "id": 33,
+   "name": "张飞",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 9,
+   "K": 58,
+   "sprite_type": "专属单图",
+   "sprites": [
+    126
+   ]
+  },
+  {
+   "id": 34,
+   "name": "赵云",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 10,
+   "K": 59,
+   "sprite_type": "专属单图",
+   "sprites": [
+    127
+   ]
+  },
+  {
+   "id": 35,
+   "name": "诸葛亮",
+   "force": 45,
+   "force_name": "咒术士",
+   "case": 11,
+   "K": 56,
+   "sprite_type": "专属单图",
+   "sprites": [
+    124
+   ]
+  },
+  {
+   "id": 36,
+   "name": "黄忠",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 37,
+   "name": "魏延",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 38,
+   "name": "法正",
+   "force": 27,
+   "force_name": "风水士",
+   "case": 30,
+   "K": 24,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 39,
+   "name": "伊籍",
+   "force": 27,
+   "force_name": "风水士",
+   "case": 30,
+   "K": 24,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 40,
+   "name": "孙乾",
+   "force": 6,
+   "force_name": "弓兵",
+   "case": 30,
+   "K": 6,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 41,
+   "name": "糜竺",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 42,
+   "name": "糜芳",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 43,
+   "name": "简雍",
+   "force": 6,
+   "force_name": "弓兵",
+   "case": 30,
+   "K": 6,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 44,
+   "name": "廖化",
+   "force": 21,
+   "force_name": "贼兵",
+   "case": 30,
+   "K": 15,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    45,
+    46,
+    47
+   ]
+  },
+  {
+   "id": 45,
+   "name": "刘封",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 46,
+   "name": "关平",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 47,
+   "name": "周仓",
+   "force": 21,
+   "force_name": "贼兵",
+   "case": 30,
+   "K": 15,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    45,
+    46,
+    47
+   ]
+  },
+  {
+   "id": 48,
+   "name": "严颜",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 49,
+   "name": "马良",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 50,
+   "name": "马谡",
+   "force": 30,
+   "force_name": "道士",
+   "case": 30,
+   "K": 27,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "id": 51,
+   "name": "王甫",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 52,
+   "name": "沙摩可",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 53,
+   "name": "关兴",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 54,
+   "name": "张苞",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 55,
+   "name": "蒋琬",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 56,
+   "name": "费祎",
+   "force": 27,
+   "force_name": "风水士",
+   "case": 30,
+   "K": 24,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 57,
+   "name": "马超",
+   "force": 39,
+   "force_name": "西凉骑兵",
+   "case": 30,
+   "K": 33,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    99,
+    100,
+    101
+   ]
+  },
+  {
+   "id": 58,
+   "name": "马岱",
+   "force": 39,
+   "force_name": "西凉骑兵",
+   "case": 30,
+   "K": 33,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    99,
+    100,
+    101
+   ]
+  },
+  {
+   "id": 59,
+   "name": "王平",
+   "force": 6,
+   "force_name": "弓兵",
+   "case": 30,
+   "K": 6,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 60,
+   "name": "李严",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 61,
+   "name": "吴懿",
+   "force": 18,
+   "force_name": "武术家",
+   "case": 30,
+   "K": 12,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    36,
+    37,
+    38
+   ]
+  },
+  {
+   "id": 62,
+   "name": "吴兰",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 63,
+   "name": "雷铜",
+   "force": 18,
+   "force_name": "武术家",
+   "case": 30,
+   "K": 12,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    36,
+    37,
+    38
+   ]
+  },
+  {
+   "id": 64,
+   "name": "刘琦",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 65,
+   "name": "孟达",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 66,
+   "name": "关索",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 67,
+   "name": "刘禅",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 68,
+   "name": "张嶷",
+   "force": 18,
+   "force_name": "武术家",
+   "case": 30,
+   "K": 12,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    36,
+    37,
+    38
+   ]
+  },
+  {
+   "id": 69,
+   "name": "姜维",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 70,
+   "name": "张翼",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 71,
+   "name": "孟获",
+   "force": 42,
+   "force_name": "驯熊师",
+   "case": 30,
+   "K": 31,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    93,
+    94,
+    95
+   ]
+  },
+  {
+   "id": 72,
+   "name": "祝融",
+   "force": 36,
+   "force_name": "舞娘",
+   "case": 12,
+   "K": 79,
+   "sprite_type": "专属单图",
+   "sprites": [
+    147
+   ]
+  },
+  {
+   "id": 73,
+   "name": "孟优",
+   "force": 43,
+   "force_name": "驯虎师",
+   "case": 30,
+   "K": 30,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    90,
+    91,
+    92
+   ]
+  },
+  {
+   "id": 74,
+   "name": "刘辟",
+   "force": 21,
+   "force_name": "贼兵",
+   "case": 30,
+   "K": 15,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    45,
+    46,
+    47
+   ]
+  },
+  {
+   "id": 75,
+   "name": "龚都",
+   "force": 21,
+   "force_name": "贼兵",
+   "case": 30,
+   "K": 15,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    45,
+    46,
+    47
+   ]
+  },
+  {
+   "id": 76,
+   "name": "孙权",
+   "force": 0,
+   "force_name": "群雄",
+   "case": 13,
+   "K": 60,
+   "sprite_type": "专属单图",
+   "sprites": [
+    128
+   ]
+  },
+  {
+   "id": 77,
+   "name": "周瑜",
+   "force": 44,
+   "force_name": "都督",
+   "case": 14,
+   "K": 63,
+   "sprite_type": "专属单图",
+   "sprites": [
+    131
+   ]
+  },
+  {
+   "id": 78,
+   "name": "鲁肃",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 79,
+   "name": "诸葛瑾",
+   "force": 27,
+   "force_name": "风水士",
+   "case": 30,
+   "K": 24,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 80,
+   "name": "吕蒙",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 81,
+   "name": "陆逊",
+   "force": 44,
+   "force_name": "都督",
+   "case": 15,
+   "K": 65,
+   "sprite_type": "专属单图",
+   "sprites": [
+    133
+   ]
+  },
+  {
+   "id": 82,
+   "name": "潘璋",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 83,
+   "name": "徐盛",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 84,
+   "name": "甘宁",
+   "force": 41,
+   "force_name": "海盗",
+   "case": 30,
+   "K": 32,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    96,
+    97,
+    98
+   ]
+  },
+  {
+   "id": 85,
+   "name": "凌统",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 86,
+   "name": "周泰",
+   "force": 41,
+   "force_name": "海盗",
+   "case": 30,
+   "K": 32,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    96,
+    97,
+    98
+   ]
+  },
+  {
+   "id": 87,
+   "name": "蒋钦",
+   "force": 41,
+   "force_name": "海盗",
+   "case": 30,
+   "K": 32,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    96,
+    97,
+    98
+   ]
+  },
+  {
+   "id": 88,
+   "name": "张昭",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 89,
+   "name": "陈武",
+   "force": 6,
+   "force_name": "弓兵",
+   "case": 30,
+   "K": 6,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 90,
+   "name": "庞统",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 91,
+   "name": "黄盖",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 92,
+   "name": "全琮",
+   "force": 6,
+   "force_name": "弓兵",
+   "case": 30,
+   "K": 6,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 93,
+   "name": "董袭",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 94,
+   "name": "韩当",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 95,
+   "name": "太史慈",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 96,
+   "name": "丁奉",
+   "force": 18,
+   "force_name": "武术家",
+   "case": 30,
+   "K": 12,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    36,
+    37,
+    38
+   ]
+  },
+  {
+   "id": 97,
+   "name": "张纮",
+   "force": 30,
+   "force_name": "道士",
+   "case": 30,
+   "K": 27,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "id": 98,
+   "name": "程普",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 99,
+   "name": "孙坚",
+   "force": 0,
+   "force_name": "群雄",
+   "case": 16,
+   "K": 60,
+   "sprite_type": "专属单图",
+   "sprites": [
+    128
+   ]
+  },
+  {
+   "id": 100,
+   "name": "孙策",
+   "force": 0,
+   "force_name": "群雄",
+   "case": 17,
+   "K": 60,
+   "sprite_type": "专属单图",
+   "sprites": [
+    128
+   ]
+  },
+  {
+   "id": 101,
+   "name": "袁绍",
+   "force": 0,
+   "force_name": "群雄",
+   "case": 18,
+   "K": 67,
+   "sprite_type": "专属单图",
+   "sprites": [
+    135
+   ]
+  },
+  {
+   "id": 102,
+   "name": "逢纪",
+   "force": 27,
+   "force_name": "风水士",
+   "case": 30,
+   "K": 24,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 103,
+   "name": "郭图",
+   "force": 30,
+   "force_name": "道士",
+   "case": 30,
+   "K": 27,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "id": 104,
+   "name": "许攸",
+   "force": 27,
+   "force_name": "风水士",
+   "case": 30,
+   "K": 24,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 105,
+   "name": "沮授",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 106,
+   "name": "审配",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 107,
+   "name": "高览",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 108,
+   "name": "颜良",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 109,
+   "name": "文丑",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 110,
+   "name": "田丰",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 111,
+   "name": "淳于琼",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 112,
+   "name": "辛评",
+   "force": 15,
+   "force_name": "轻炮车",
+   "case": 30,
+   "K": 18,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "id": 113,
+   "name": "袁谭",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 114,
+   "name": "袁熙",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 115,
+   "name": "袁尚",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 116,
+   "name": "高干",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 117,
+   "name": "辛毗",
+   "force": 27,
+   "force_name": "风水士",
+   "case": 30,
+   "K": 24,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 118,
+   "name": "沮鹄",
+   "force": 6,
+   "force_name": "弓兵",
+   "case": 30,
+   "K": 6,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 119,
+   "name": "吕布",
+   "force": 39,
+   "force_name": "西凉骑兵",
+   "case": 19,
+   "K": 66,
+   "sprite_type": "专属单图",
+   "sprites": [
+    134
+   ]
+  },
+  {
+   "id": 120,
+   "name": "魏续",
+   "force": 39,
+   "force_name": "西凉骑兵",
+   "case": 30,
+   "K": 33,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    99,
+    100,
+    101
+   ]
+  },
+  {
+   "id": 121,
+   "name": "宋宪",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 122,
+   "name": "高顺",
+   "force": 39,
+   "force_name": "西凉骑兵",
+   "case": 30,
+   "K": 33,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    99,
+    100,
+    101
+   ]
+  },
+  {
+   "id": 123,
+   "name": "侯成",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 124,
+   "name": "曹性",
+   "force": 12,
+   "force_name": "弓骑兵",
+   "case": 30,
+   "K": 9,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 125,
+   "name": "臧霸",
+   "force": 21,
+   "force_name": "贼兵",
+   "case": 30,
+   "K": 15,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    45,
+    46,
+    47
+   ]
+  },
+  {
+   "id": 126,
+   "name": "陈宫",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 127,
+   "name": "董卓",
+   "force": 39,
+   "force_name": "西凉骑兵",
+   "case": 30,
+   "K": 33,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    99,
+    100,
+    101
+   ]
+  },
+  {
+   "id": 128,
+   "name": "张济",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 129,
+   "name": "郭汜",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 130,
+   "name": "徐荣",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 131,
+   "name": "李傕",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 132,
+   "name": "李儒",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 133,
+   "name": "樊稠",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 134,
+   "name": "华雄",
+   "force": 39,
+   "force_name": "西凉骑兵",
+   "case": 30,
+   "K": 33,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    99,
+    100,
+    101
+   ]
+  },
+  {
+   "id": 135,
+   "name": "李肃",
+   "force": 30,
+   "force_name": "道士",
+   "case": 30,
+   "K": 27,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "id": 136,
+   "name": "袁术",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 137,
+   "name": "纪灵",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 138,
+   "name": "马腾",
+   "force": 39,
+   "force_name": "西凉骑兵",
+   "case": 30,
+   "K": 33,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    99,
+    100,
+    101
+   ]
+  },
+  {
+   "id": 139,
+   "name": "韩遂",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 140,
+   "name": "张鲁",
+   "force": 30,
+   "force_name": "道士",
+   "case": 30,
+   "K": 27,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "id": 141,
+   "name": "张卫",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 142,
+   "name": "阎圃",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 143,
+   "name": "张绣",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 144,
+   "name": "胡车儿",
+   "force": 18,
+   "force_name": "武术家",
+   "case": 30,
+   "K": 12,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    36,
+    37,
+    38
+   ]
+  },
+  {
+   "id": 145,
+   "name": "陶谦",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 30,
+   "K": 3,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": 146,
+   "name": "张宝",
+   "force": 30,
+   "force_name": "道士",
+   "case": 30,
+   "K": 27,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "id": 147,
+   "name": "张梁",
+   "force": 30,
+   "force_name": "道士",
+   "case": 30,
+   "K": 27,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "id": 148,
+   "name": "梦梅",
+   "force": 46,
+   "force_name": "仙人",
+   "case": 30,
+   "K": 39,
+   "sprite_type": "专属单图",
+   "sprites": [
+    107
+   ]
+  },
+  {
+   "id": 149,
+   "name": "献帝",
+   "force": 51,
+   "force_name": "皇帝",
+   "case": 20,
+   "K": 68,
+   "sprite_type": "专属单图",
+   "sprites": [
+    136
+   ]
+  },
+  {
+   "id": 150,
+   "name": "杨修",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 151,
+   "name": "徐庶",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 152,
+   "name": "徐母",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 30,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 153,
+   "name": "王允",
+   "force": 24,
+   "force_name": "策士",
+   "case": 30,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 154,
+   "name": "甘夫人",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 30,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 155,
+   "name": "糜夫人",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 30,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 156,
+   "name": "邹夫人",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 30,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 157,
+   "name": "许子将",
+   "force": 27,
+   "force_name": "风水士",
+   "case": 30,
+   "K": 24,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 158,
+   "name": "曹嵩",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 30,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 159,
+   "name": "曹植",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 30,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 160,
+   "name": "刘璋",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 161,
+   "name": "公孙瓒",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 30,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 162,
+   "name": "鲁肃99",
+   "force": 24,
+   "force_name": "策士",
+   "case": 21,
+   "K": 82,
+   "sprite_type": "专属单图",
+   "sprites": [
+    150
+   ]
+  },
+  {
+   "id": 163,
+   "name": "刘备99",
+   "force": 0,
+   "force_name": "群雄",
+   "case": 22,
+   "K": 80,
+   "sprite_type": "专属单图",
+   "sprites": [
+    148
+   ]
+  },
+  {
+   "id": 164,
+   "name": "张飞99",
+   "force": 9,
+   "force_name": "轻骑兵",
+   "case": 23,
+   "K": 81,
+   "sprite_type": "专属单图",
+   "sprites": [
+    149
+   ]
+  },
+  {
+   "id": 165,
+   "name": "周瑜99",
+   "force": 44,
+   "force_name": "都督",
+   "case": 24,
+   "K": 64,
+   "sprite_type": "专属单图",
+   "sprites": [
+    132
+   ]
+  },
+  {
+   "id": 166,
+   "name": "孙坚99",
+   "force": 0,
+   "force_name": "群雄",
+   "case": 25,
+   "K": 61,
+   "sprite_type": "专属单图",
+   "sprites": [
+    129
+   ]
+  },
+  {
+   "id": 167,
+   "name": "孙策99",
+   "force": 0,
+   "force_name": "群雄",
+   "case": 26,
+   "K": 61,
+   "sprite_type": "专属单图",
+   "sprites": [
+    129
+   ]
+  },
+  {
+   "id": 168,
+   "name": "孙权99",
+   "force": 0,
+   "force_name": "群雄",
+   "case": 27,
+   "K": 61,
+   "sprite_type": "专属单图",
+   "sprites": [
+    129
+   ]
+  },
+  {
+   "id": 169,
+   "name": "吕蒙99",
+   "force": 24,
+   "force_name": "策士",
+   "case": 28,
+   "K": 82,
+   "sprite_type": "专属单图",
+   "sprites": [
+    150
+   ]
+  },
+  {
+   "id": 170,
+   "name": "诸葛亮1",
+   "force": 45,
+   "force_name": "咒术士",
+   "case": 29,
+   "K": 56,
+   "sprite_type": "专属单图",
+   "sprites": [
+    124
+   ]
+  },
+  {
+   "id": 171,
+   "name": "诸葛亮2",
+   "force": 45,
+   "force_name": "咒术士",
+   "case": 29,
+   "K": 56,
+   "sprite_type": "专属单图",
+   "sprites": [
+    124
+   ]
+  },
+  {
+   "id": 172,
+   "name": "诸葛亮3",
+   "force": 45,
+   "force_name": "咒术士",
+   "case": 29,
+   "K": 56,
+   "sprite_type": "专属单图",
+   "sprites": [
+    124
+   ]
+  },
+  {
+   "id": 173,
+   "name": "诸葛亮4",
+   "force": 45,
+   "force_name": "咒术士",
+   "case": 29,
+   "K": 56,
+   "sprite_type": "专属单图",
+   "sprites": [
+    124
+   ]
+  },
+  {
+   "id": 174,
+   "name": "富豪01",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 85,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 175,
+   "name": "富豪02",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 139,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 176,
+   "name": "富豪03",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 236,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 177,
+   "name": "农民01",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 131,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 178,
+   "name": "农民02",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 236,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 179,
+   "name": "农民03",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 8,
+   "K": 311,
+   "sprite_type": "专属单图",
+   "sprites": [
+    379
+   ]
+  },
+  {
+   "id": 180,
+   "name": "农民04",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 137,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 181,
+   "name": "士兵01",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 77,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 182,
+   "name": "士兵02",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 252,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 183,
+   "name": "士兵03",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 139,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 184,
+   "name": "士兵04",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 69,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 185,
+   "name": "士兵05",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 8,
+   "K": 76,
+   "sprite_type": "专属单图",
+   "sprites": [
+    144
+   ]
+  },
+  {
+   "id": 186,
+   "name": "士兵06",
+   "force": 3,
+   "force_name": "轻步兵",
+   "case": 37,
+   "K": 0,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 187,
+   "name": "黄巾军01",
+   "force": 40,
+   "force_name": "黄巾军",
+   "case": 255,
+   "K": 34,
+   "sprite_type": "专属单图",
+   "sprites": [
+    102
+   ]
+  },
+  {
+   "id": 188,
+   "name": "黄巾军02",
+   "force": 40,
+   "force_name": "黄巾军",
+   "case": 0,
+   "K": 41,
+   "sprite_type": "专属单图",
+   "sprites": [
+    109
+   ]
+  },
+  {
+   "id": 189,
+   "name": "侍女01",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 0,
+   "K": 41,
+   "sprite_type": "专属单图",
+   "sprites": [
+    109
+   ]
+  },
+  {
+   "id": 190,
+   "name": "侍女02",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 0,
+   "K": 41,
+   "sprite_type": "专属单图",
+   "sprites": [
+    109
+   ]
+  },
+  {
+   "id": 191,
+   "name": "侍女03",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 137,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 192,
+   "name": "文官01",
+   "force": 24,
+   "force_name": "策士",
+   "case": 69,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 193,
+   "name": "文官02",
+   "force": 24,
+   "force_name": "策士",
+   "case": 248,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 194,
+   "name": "文官03",
+   "force": 24,
+   "force_name": "策士",
+   "case": 131,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 195,
+   "name": "文官04",
+   "force": 24,
+   "force_name": "策士",
+   "case": 125,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 196,
+   "name": "文官05",
+   "force": 24,
+   "force_name": "策士",
+   "case": 248,
+   "K": 21,
+   "sprite_type": "兵种三色",
+   "sprites": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 197,
+   "name": "文官06",
+   "force": 24,
+   "force_name": "策士",
+   "case": 6,
+   "K": 49,
+   "sprite_type": "专属单图",
+   "sprites": [
+    117
+   ]
+  },
+  {
+   "id": 198,
+   "name": "赤兔马",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 119,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  },
+  {
+   "id": 199,
+   "name": "马",
+   "force": 52,
+   "force_name": "百姓",
+   "case": 82,
+   "K": 69,
+   "sprite_type": "专属单图",
+   "sprites": [
+    137
+   ]
+  }
+ ]
+}
