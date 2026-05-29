@@ -394,5 +394,221 @@
   "effarea": 0,
   "anim_kind": "meff",
   "anim_index": 10
+ },
+ {
+  "id": 44,
+  "name": "建言",
+  "type": 20,
+  "icon": 8,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 11
+ },
+ {
+  "id": 45,
+  "name": "献策",
+  "type": 20,
+  "icon": 8,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 12
+ },
+ {
+  "id": 46,
+  "name": "觉醒",
+  "type": 21,
+  "icon": 9,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 28
+ },
+ {
+  "id": 47,
+  "name": "大觉醒",
+  "type": 21,
+  "icon": 9,
+  "effarea": 2,
+  "anim_kind": "meff",
+  "anim_index": 28
+ },
+ {
+  "id": 48,
+  "name": "强行",
+  "type": 27,
+  "icon": 24,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 30
+ },
+ {
+  "id": 49,
+  "name": "练兵",
+  "type": 13,
+  "icon": 17,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 15
+ },
+ {
+  "id": 50,
+  "name": "练队",
+  "type": 13,
+  "icon": 17,
+  "effarea": 2,
+  "anim_kind": "meff",
+  "anim_index": 15
+ },
+ {
+  "id": 51,
+  "name": "昂扬",
+  "type": 14,
+  "icon": 18,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 16
+ },
+ {
+  "id": 52,
+  "name": "欢声",
+  "type": 14,
+  "icon": 18,
+  "effarea": 2,
+  "anim_kind": "meff",
+  "anim_index": 16
+ },
+ {
+  "id": 53,
+  "name": "奋起",
+  "type": 11,
+  "icon": 15,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 13
+ },
+ {
+  "id": 54,
+  "name": "鼓舞",
+  "type": 11,
+  "icon": 15,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 13
+ },
+ {
+  "id": 55,
+  "name": "坚固",
+  "type": 12,
+  "icon": 16,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 14
+ },
+ {
+  "id": 56,
+  "name": "强阵",
+  "type": 12,
+  "icon": 16,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 14
+ },
+ {
+  "id": 57,
+  "name": "回归",
+  "type": 22,
+  "icon": 14,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 29
+ },
+ {
+  "id": 58,
+  "name": "豪雨",
+  "type": 23,
+  "icon": 5,
+  "effarea": 0,
+  "anim_kind": "none",
+  "anim_index": 255
+ },
+ {
+  "id": 59,
+  "name": "晴明",
+  "type": 23,
+  "icon": 6,
+  "effarea": 0,
+  "anim_kind": "none",
+  "anim_index": 255
+ },
+ {
+  "id": 60,
+  "name": "昙天",
+  "type": 23,
+  "icon": 4,
+  "effarea": 0,
+  "anim_kind": "none",
+  "anim_index": 255
+ },
+ {
+  "id": 61,
+  "name": "气合",
+  "type": 11,
+  "icon": 15,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 13
+ },
+ {
+  "id": 62,
+  "name": "冥想",
+  "type": 20,
+  "icon": 8,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 31
+ },
+ {
+  "id": 63,
+  "name": "霸气",
+  "type": 26,
+  "icon": 19,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 17
+ },
+ {
+  "id": 64,
+  "name": "青龙",
+  "type": 25,
+  "icon": 28,
+  "effarea": 6,
+  "anim_kind": "mcall",
+  "anim_index": 106
+ },
+ {
+  "id": 65,
+  "name": "朱雀",
+  "type": 25,
+  "icon": 27,
+  "effarea": 2,
+  "anim_kind": "mcall",
+  "anim_index": 105
+ },
+ {
+  "id": 66,
+  "name": "玄武",
+  "type": 25,
+  "icon": 29,
+  "effarea": 0,
+  "anim_kind": "mcall",
+  "anim_index": 107
+ },
+ {
+  "id": 67,
+  "name": "白虎",
+  "type": 25,
+  "icon": 30,
+  "effarea": 0,
+  "anim_kind": "mcall",
+  "anim_index": 108
  }
 ]

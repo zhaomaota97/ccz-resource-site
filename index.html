@@ -701,7 +701,7 @@ createApp({
       tabs:[{k:'units',label:'武将'},{k:'items',label:'物品'},{k:'forces',label:'兵种'},{k:'magics',label:'法术'},{k:'terrains',label:'地形'},{k:'assets',label:'美术资源'},{k:'audio',label:'音乐音效'},{k:'video',label:'视频'},{k:'levels',label:'关卡地图'},{k:'anim',label:'单位动画'},{k:'text',label:'剧情/台词'},{k:'scripts',label:'剧本脚本'},{k:'mechanics',label:'战斗机制⚙'}],
       textCats:[{k:'stage_names',label:'关卡名'},{k:'unit_bio',label:'武将列传'},{k:'retire_lines',label:'撤退台词'},{k:'critical_lines',label:'暴击台词'},{k:'staff',label:'制作名单'}],
       homeIcon:{units:'🎖️',items:'🗡️',forces:'🐎',magics:'🔮',terrains:'🏔️',assets:'🎨',audio:'🎵',video:'🎬',levels:'🗺️',anim:'🌀',text:'📜',scripts:'📖',mechanics:'⚙️'},
-      homeDesc:{units:'200 名武将的五维属性、兵种、头像与列传',items:'104 件武器/防具/饰品/道具的数值与特效',forces:'53 种兵种的特性、攻击范围与基础数值',magics:'44 个法术的属性、消耗、射程与演出',terrains:'27 种地形对各兵种的防御/移动修正',assets:'22 个图库 2305 张美术资源(头像/立绘/图块…)',audio:'BGM 与音效，可在线播放',video:'过场动画(AVI 已转码 MP4)',levels:'58 关地图、单位编制与商店',anim:'兵种移动/攻击/必杀逐帧动画播放器',text:'关卡名/列传/撤退/暴击台词/制作名单',scripts:'逆向提取的完整剧本、对话与演出编排',mechanics:'反汇编得到的伤害公式/状态机/单挑编排'},
+      homeDesc:{units:'200 名武将的五维属性、兵种、头像与列传',items:'104 件武器/防具/饰品/道具的数值与特效',forces:'53 种兵种的特性、攻击范围与基础数值',magics:'68 个法术(含四圣兽召唤)的属性、消耗、射程与演出',terrains:'27 种地形对各兵种的防御/移动修正',assets:'22 个图库 2305 张美术资源(头像/立绘/图块…)',audio:'BGM 与音效，可在线播放',video:'过场动画(AVI 已转码 MP4)',levels:'58 关地图、单位编制与商店',anim:'兵种移动/攻击/必杀逐帧动画播放器',text:'关卡名/列传/撤退/暴击台词/制作名单',scripts:'逆向提取的完整剧本、对话与演出编排',mechanics:'反汇编得到的伤害公式/状态机/单挑编排'},
       schema:{
         units:{label:'武将',note:'32字节/条',search:r=>r.name+r.force_name,cols:[
           {k:'id',t:'序号'},{k:'name',t:'姓名'},{k:'level',t:'Lv'},{k:'force_name',t:'兵种'},
