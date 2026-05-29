@@ -57,16 +57,15 @@
     .cmd-menu{position:absolute;z-index:14;display:none;
       background:#f0f0f0;padding:2px;border:1px solid #000;box-shadow:2px 2px 6px #0007;}
     .cmd-menu.show{display:block}
-    .cmd-menu button{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+    .cmd-menu button{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;
       background:#f4f4f4;color:#0c0c0c;border:none;margin:1px 0;
-      padding:3px 9px;font:inherit;font-size:13px;font-weight:700;letter-spacing:.12em;
-      line-height:18px;cursor:pointer;white-space:nowrap;
+      padding:1px 5px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;
+      line-height:16px;cursor:pointer;white-space:nowrap;
       /* 两级 raised 斜角: 外 #fff/#707070, 内 #e4e4e4/#9a9a9a */
       box-shadow:inset 1px 1px 0 #fff, inset -1px -1px 0 #707070,
                  inset 2px 2px 0 #e4e4e4, inset -2px -2px 0 #9a9a9a;}
-    .cmd-menu button img{width:16px;height:16px;image-rendering:pixelated;flex-shrink:0}
-    .cmd-menu button img.r{transform:scaleX(-1)}   /* 右侧镜像图标 */
-    .cmd-menu button .lbl{min-width:40px;text-align:center}
+    .cmd-menu button img{width:14px;height:14px;image-rendering:pixelated;flex-shrink:0}
+    .cmd-menu button .lbl{min-width:32px;text-align:center}
     .cmd-menu button:active:not(:disabled){
       box-shadow:inset 1px 1px 0 #707070, inset -1px -1px 0 #fff,
                  inset 2px 2px 0 #9a9a9a, inset -2px -2px 0 #e4e4e4;}
@@ -788,7 +787,8 @@ function selectForMove(u){
 function openMenu(u){
   playSE('cursor');
   const rect=canvas.getBoundingClientRect(), sx=rect.width/canvas.width, sy=rect.height/canvas.height;
-  let left=(u.tile.x*TILE+TILE)*sx+6, top=(u.tile.y*TILE)*sy;
+  const ox=canvas.offsetLeft, oy=canvas.offsetTop;   // canvas 在 .stage 内的偏移(canvas 居中时不为0)
+  let left=ox+(u.tile.x*TILE+TILE)*sx+4, top=oy+(u.tile.y*TILE)*sy;
   menu.innerHTML='';
   const canAttack = attackTargetsAround(u).length>0;
   const mtargets = magicTargetsInRange(u);
@@ -801,11 +801,11 @@ function openMenu(u){
   addMenuBtn('状态','', false, ()=> openStatus());
   addMenuBtn('待机','cmdicon/103', false, ()=> waitEnd(u));
   menu.classList.add('show');
-  // keep menu on-screen
+  // keep menu on-screen(以 canvas 在 stage 内的范围为界)
   const mw=menu.offsetWidth, mh=menu.offsetHeight;
-  if (left+mw > rect.width) left=(u.tile.x*TILE)*sx-mw-6;
-  if (top+mh > rect.height) top=rect.height-mh-4;
-  menu.style.left=Math.max(2,left)+'px'; menu.style.top=Math.max(2,top)+'px';
+  if (left+mw > ox+rect.width) left=ox+(u.tile.x*TILE)*sx-mw-4;   // 放单位左侧
+  if (top+mh > oy+rect.height) top=oy+rect.height-mh-2;
+  menu.style.left=Math.max(ox+2,left)+'px'; menu.style.top=Math.max(oy+2,top)+'px';
   hint('选择指令：<b>攻击</b> / <b>法术</b> / <b>道具</b> / <b>状态</b> / <b>待机</b>。');
 }
 function addMenuBtn(label, iconPath, disabled, fn){
@@ -820,7 +820,7 @@ function addMenuBtn(label, iconPath, disabled, fn){
   const lab=document.createElement('span'); lab.className='lbl'; lab.textContent=label;
   b.appendChild(mkIcon(false));   // 左图标
   b.appendChild(lab);             // 居中文字
-  b.appendChild(mkIcon(true));    // 右图标(镜像)
+  b.appendChild(mkIcon(false));   // 右图标(与左同向, 不镜像)
   b.onclick=(e)=>{ e.stopPropagation(); if (!disabled) fn(); };
   menu.appendChild(b);
 }
