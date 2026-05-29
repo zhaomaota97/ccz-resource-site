@@ -1,0 +1,398 @@
+[
+ {
+  "id": 0,
+  "name": "灼热",
+  "type": 0,
+  "icon": 0,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 0
+ },
+ {
+  "id": 1,
+  "name": "烈火",
+  "type": 0,
+  "icon": 0,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 1
+ },
+ {
+  "id": 2,
+  "name": "火阵",
+  "type": 0,
+  "icon": 0,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 0
+ },
+ {
+  "id": 3,
+  "name": "火龙",
+  "type": 0,
+  "icon": 0,
+  "effarea": 1,
+  "anim_kind": "mcall",
+  "anim_index": 100
+ },
+ {
+  "id": 4,
+  "name": "爆焰",
+  "type": 0,
+  "icon": 0,
+  "effarea": 5,
+  "anim_kind": "meff",
+  "anim_index": 57
+ },
+ {
+  "id": 5,
+  "name": "浊流",
+  "type": 1,
+  "icon": 1,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 2
+ },
+ {
+  "id": 6,
+  "name": "激流",
+  "type": 1,
+  "icon": 1,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 3
+ },
+ {
+  "id": 7,
+  "name": "水阵",
+  "type": 1,
+  "icon": 1,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 2
+ },
+ {
+  "id": 8,
+  "name": "水龙",
+  "type": 1,
+  "icon": 1,
+  "effarea": 1,
+  "anim_kind": "mcall",
+  "anim_index": 101
+ },
+ {
+  "id": 9,
+  "name": "海啸",
+  "type": 1,
+  "icon": 1,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 3
+ },
+ {
+  "id": 10,
+  "name": "旋风",
+  "type": 3,
+  "icon": 2,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 4
+ },
+ {
+  "id": 11,
+  "name": "龙卷",
+  "type": 3,
+  "icon": 2,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 5
+ },
+ {
+  "id": 12,
+  "name": "风阵",
+  "type": 3,
+  "icon": 2,
+  "effarea": 2,
+  "anim_kind": "meff",
+  "anim_index": 4
+ },
+ {
+  "id": 13,
+  "name": "风龙",
+  "type": 3,
+  "icon": 2,
+  "effarea": 2,
+  "anim_kind": "mcall",
+  "anim_index": 102
+ },
+ {
+  "id": 14,
+  "name": "砂暴",
+  "type": 3,
+  "icon": 2,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 4
+ },
+ {
+  "id": 15,
+  "name": "落石",
+  "type": 2,
+  "icon": 3,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 6
+ },
+ {
+  "id": 16,
+  "name": "山岚",
+  "type": 2,
+  "icon": 3,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 7
+ },
+ {
+  "id": 17,
+  "name": "地阵",
+  "type": 2,
+  "icon": 3,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 6
+ },
+ {
+  "id": 18,
+  "name": "地龙",
+  "type": 2,
+  "icon": 3,
+  "effarea": 1,
+  "anim_kind": "mcall",
+  "anim_index": 103
+ },
+ {
+  "id": 19,
+  "name": "巨岩",
+  "type": 2,
+  "icon": 3,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 8
+ },
+ {
+  "id": 20,
+  "name": "诱惑",
+  "type": 5,
+  "icon": 7,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 31
+ },
+ {
+  "id": 21,
+  "name": "晕眩",
+  "type": 4,
+  "icon": 25,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 24
+ },
+ {
+  "id": 22,
+  "name": "谍报",
+  "type": 6,
+  "icon": 8,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 32
+ },
+ {
+  "id": 23,
+  "name": "钝兵",
+  "type": 9,
+  "icon": 22,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 20
+ },
+ {
+  "id": 24,
+  "name": "钝队",
+  "type": 9,
+  "icon": 22,
+  "effarea": 2,
+  "anim_kind": "meff",
+  "anim_index": 20
+ },
+ {
+  "id": 25,
+  "name": "虚脱",
+  "type": 10,
+  "icon": 23,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 21
+ },
+ {
+  "id": 26,
+  "name": "厌战",
+  "type": 10,
+  "icon": 23,
+  "effarea": 2,
+  "anim_kind": "meff",
+  "anim_index": 21
+ },
+ {
+  "id": 27,
+  "name": "压迫",
+  "type": 7,
+  "icon": 20,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 18
+ },
+ {
+  "id": 28,
+  "name": "威吓",
+  "type": 7,
+  "icon": 20,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 18
+ },
+ {
+  "id": 29,
+  "name": "咒骂",
+  "type": 8,
+  "icon": 21,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 19
+ },
+ {
+  "id": 30,
+  "name": "挑拨",
+  "type": 8,
+  "icon": 21,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 19
+ },
+ {
+  "id": 31,
+  "name": "谎报",
+  "type": 15,
+  "icon": 11,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 25
+ },
+ {
+  "id": 32,
+  "name": "谎言",
+  "type": 15,
+  "icon": 11,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 25
+ },
+ {
+  "id": 33,
+  "name": "毒烟",
+  "type": 16,
+  "icon": 10,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 23
+ },
+ {
+  "id": 34,
+  "name": "毒雾",
+  "type": 16,
+  "icon": 10,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 23
+ },
+ {
+  "id": 35,
+  "name": "定身",
+  "type": 17,
+  "icon": 12,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 26
+ },
+ {
+  "id": 36,
+  "name": "定军",
+  "type": 17,
+  "icon": 12,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 26
+ },
+ {
+  "id": 37,
+  "name": "封咒",
+  "type": 18,
+  "icon": 13,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 27
+ },
+ {
+  "id": 38,
+  "name": "八阵图",
+  "type": 24,
+  "icon": 26,
+  "effarea": 2,
+  "anim_kind": "mcall",
+  "anim_index": 104
+ },
+ {
+  "id": 39,
+  "name": "小补给",
+  "type": 19,
+  "icon": 7,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 9
+ },
+ {
+  "id": 40,
+  "name": "大补给",
+  "type": 19,
+  "icon": 7,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 10
+ },
+ {
+  "id": 41,
+  "name": "援队",
+  "type": 19,
+  "icon": 7,
+  "effarea": 1,
+  "anim_kind": "meff",
+  "anim_index": 9
+ },
+ {
+  "id": 42,
+  "name": "援军",
+  "type": 19,
+  "icon": 7,
+  "effarea": 2,
+  "anim_kind": "meff",
+  "anim_index": 10
+ },
+ {
+  "id": 43,
+  "name": "输送",
+  "type": 19,
+  "icon": 7,
+  "effarea": 0,
+  "anim_kind": "meff",
+  "anim_index": 10
+ }
+]
