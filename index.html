@@ -172,10 +172,23 @@
                   </div>
                   <div v-else class="text-slate-600 text-xs">（无兵种可装备）</div>
                 </div>
-                <div v-if="tab==='magics'" class="mt-3 text-xs flex items-center gap-2 flex-wrap">
-                  <span class="text-slate-500">法术动画（法术↔具体动画的精确映射在 exe 内，此处可浏览全部）：</span>
-                  <button @click="anim.type='meff';anim.id=0;tab='anim'" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600">▶ 法术特效 (Meff)</button>
-                  <button @click="anim.type='mcall';anim.id=0;tab='anim'" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600">▶ 必杀/召唤演出 (Mcall)</button>
+                <div v-if="tab==='magics'" class="mt-3">
+                  <div class="text-rose-400 text-xs mb-2">对应施法动画
+                    <span class="text-slate-500">（{{magicAnimLabel(r)}} · 逆向 exe 映射表 @0x4866c0；施法者本人的施法动作见<a class="text-amber-300 cursor-pointer" @click="anim.type='spc';anim.id=0;tab='anim'">单位动画/特技</a>）</span>
+                  </div>
+                  <div v-if="magicAnimInfo(r) && magicAnimInfo(r).anim_kind!=='none'" class="flex items-start gap-4 flex-wrap">
+                    <canvas id="magicCanvas" class="bg-slate-950 rounded border border-slate-700"
+                      style="image-rendering:pixelated;max-width:280px;height:auto"></canvas>
+                    <div class="flex flex-col gap-2 text-sm">
+                      <button @click="mp.playing=!mp.playing" class="px-3 py-1 rounded bg-slate-700 hover:bg-slate-600 w-20">{{mp.playing?'⏸ 暂停':'▶ 播放'}}</button>
+                      <div class="flex items-center gap-2 text-xs text-slate-400"><span>帧</span>
+                        <input type="range" min="0" :max="Math.max(0,mp.frames-1)" v-model.number="mp.step" @input="mp.playing=false;drawMagicPlayer()" class="w-32">
+                        <span>{{mp.step+1}}/{{mp.frames}}</span></div>
+                      <div class="flex items-center gap-2 text-xs text-slate-400"><span>速度</span>
+                        <input type="range" min="1" max="15" v-model.number="mp.fps" class="w-24"><span>{{mp.fps}}fps</span></div>
+                    </div>
+                  </div>
+                  <div v-else class="text-slate-600 text-xs">（此法术无独立特效动画）</div>
                 </div>
               </td>
             </tr>
@@ -667,6 +680,8 @@ createApp({
          note:'这些是反汇编的字符串/数据结构锚点，复刻者想自行验证或深挖时的入口。完整笔记见 tools/reverse/逆向笔记.md，工具见 tools/reverse/(disasm.py/xref.py/extract_strings.py)。'},
       ],
       anim:{type:'mov', id:0, frame:0, frames:1, fw:48, playing:true, fps:6, dir:'下', step:0},
+      magicAnimById:{},  // 法术id -> 动画映射(meff/mcall), 逆向 exe 表 @0x4866c0; 见 法术动画映射_逆向.md
+      mp:{kind:null, step:0, frames:1, fw:0, playing:true, fps:8},  // 法术界面内联动画播放器状态
       spriteOwners:{},   // sprite编号 -> 归属(武将/兵种)，逆向 Ekd5.exe 所得，见 战斗立绘映射_逆向.md
       spriteMap:{},      // 武将/兵种 -> 战斗 sprite (battle_sprite_map.json)
       // 各朝向对应的帧序号（按逐帧目视解码；ROM 未记录映射）
@@ -935,6 +950,47 @@ createApp({
         ctx.restore();
       }
     },
+    // ---- 法术界面内联动画(播放该法术对应的真实特效, 映射逆向自 exe 表 @0x4866c0) ----
+    magicAnimInfo(r){ return this.magicAnimById[r.id] || null; },
+    magicAnimLabel(r){
+      const a=this.magicAnimInfo(r);
+      if(!a || a.anim_kind==='none') return '无独立特效';
+      if(a.anim_kind==='mcall') return `大型召唤演出 · Mcall${String(a.anim_index-100).padStart(2,'0')}.E5`;
+      return `法术特效 · MEFF.E5 #${a.anim_index}（meff/${String(a.anim_index).padStart(3,'0')}）`;
+    },
+    initMagicPlayer(r){
+      const a=this.magicAnimInfo(r);
+      this.mp.step=0; this.mp.playing=true; this._mstrip=null; this._mframes=null;
+      if(!a || a.anim_kind==='none'){ this.mp.kind='none'; this.mp.frames=1; return; }
+      if(a.anim_kind==='mcall'){
+        this.mp.kind='mcall';
+        const bank=String(a.anim_index-100).padStart(2,'0');
+        const g=this.manifestGals.find(x=>x.key==='mcall');
+        const files=(g?g.files:[]).filter(f=>f.startsWith(bank+'_'));
+        this._mframes=files.map(f=>{ const im=new Image(); im.src=`assets/images/mcall/${f}`; return im; });
+        this.mp.frames=files.length||1;
+        if(this._mframes[0]) this._mframes[0].onload=()=>this.drawMagicPlayer();
+        this.$nextTick(()=>this.drawMagicPlayer());
+      } else {  // meff: 竖排方形帧
+        this.mp.kind='meff';
+        const img=new Image(); this._mstrip=img;
+        img.onload=()=>{ this.mp.fw=img.width; this.mp.frames=Math.max(1,Math.round(img.height/img.width)); this.mp.step=0; this.drawMagicPlayer(); };
+        img.src=`assets/images/meff/${String(a.anim_index).padStart(3,'0')}.png`;
+      }
+    },
+    drawMagicPlayer(){
+      const c=document.getElementById('magicCanvas'); if(!c) return;
+      const ctx=c.getContext('2d'); ctx.imageSmoothingEnabled=false;
+      if(this.mp.kind==='mcall' && this._mframes){
+        const im=this._mframes[Math.min(this.mp.step,this._mframes.length-1)];
+        if(!im||!im.complete||!im.width) return;
+        c.width=im.width; c.height=im.height; ctx.clearRect(0,0,c.width,c.height); ctx.drawImage(im,0,0);
+      } else if(this.mp.kind==='meff' && this._mstrip && this._mstrip.complete && this._mstrip.width){
+        const fw=this.mp.fw, scale=3;
+        c.width=fw*scale; c.height=fw*scale; ctx.clearRect(0,0,c.width,c.height);
+        ctx.drawImage(this._mstrip, 0, this.mp.step*fw, fw, fw, 0,0, fw*scale, fw*scale);
+      }
+    },
     classify(x){
       if (x.type) return x.type;   // 优先用 scripts.json 里固化的分类
       const t = x.t;
@@ -999,6 +1055,13 @@ createApp({
   },
   watch: {
     tab(v){ this.q=''; this.sortK=''; this.expanded=null; if(v==='anim') this.$nextTick(()=>this.loadAnim()); },
+    expanded(v){
+      if(v && typeof v==='string' && v.startsWith('magics')){
+        const id=parseInt(v.slice(6),10);
+        const r=(this.D.magics||[]).find(m=>m.id===id);
+        if(r) this.$nextTick(()=>this.initMagicPlayer(r));
+      }
+    },
   },
   mounted() {
     // 恢复上次浏览的页签
@@ -1020,11 +1083,17 @@ createApp({
     });
     // 单位动画逐帧循环（30fps 心跳，按 anim.fps 推进帧）
     this._acc = 0;
+    this._acc2 = 0;
     this._atimer = setInterval(()=>{
-      if (this.tab!=='anim' || !this.anim.playing) return;
-      if (++this._acc >= 30/this.anim.fps) { this._acc=0;
+      // 单位动画标签页
+      if (this.tab==='anim' && this.anim.playing && ++this._acc >= 30/this.anim.fps) { this._acc=0;
         const ready = this._aframes ? this._aframes.length>0 : (this._astrip && this._astrip.complete && this._astrip.width);
         if (ready) { const len=this.curSeq.list.length||1; this.anim.step=(this.anim.step+1)%len; this.drawAnim(); }
+      }
+      // 法术界面内联播放器
+      if (this.tab==='magics' && this.mp.playing && this.expanded && String(this.expanded).startsWith('magics')
+          && this.mp.frames>1 && ++this._acc2 >= 30/this.mp.fps) { this._acc2=0;
+        this.mp.step=(this.mp.step+1)%this.mp.frames; this.drawMagicPlayer();
       }
     }, 1000/30);
     const _v = '?v=' + Date.now();   // 绕过浏览器缓存，普通刷新即取最新数据
@@ -1033,6 +1102,7 @@ createApp({
     fetch('data/text.json'+_v).then(r=>r.json()).then(t=>{ this.T=t; });
     fetch('data/scripts.json'+_v).then(r=>r.json()).then(s=>{ this.scripts=s; this.scriptId=s.battles[0]?.id||0; this.levelId=s.battles[0]?.id||0; });
     fetch('data/terrain_map.json'+_v).then(r=>r.json()).then(t=>{ this.terrainMap=t; }).catch(()=>{});
+    fetch('data/magic_anim_map.json'+_v).then(r=>r.json()).then(a=>{ const m={}; a.forEach(x=>m[x.id]=x); this.magicAnimById=m; }).catch(()=>{});
     fetch('data/duels.json'+_v).then(r=>r.json()).then(d=>{ this.duels=d; });
     fetch('data/states.json'+_v).then(r=>r.json()).then(s=>{ this.states=s; }).catch(()=>{});
     fetch('data/sprite_owners.json'+_v).then(r=>r.json()).then(s=>{ this.spriteOwners=s; }).catch(()=>{});
