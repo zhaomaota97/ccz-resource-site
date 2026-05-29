@@ -1,0 +1,23 @@
+[harness] 持久守护启动, 等待游戏 ... (log -> C:\Users\Ning\Desktop\ccz-resource-site\tools\reverse\ai_trace.log)
+[init] base=0x400000 size=843776 arch=ia32
+[hooked] atkcore @ 0x438308
+[hooked] atkorch @ 0x43ad1c
+[hooked] atkexec @ 0x44e851
+[harness] attached pid 611884, 钩子已挂。请走到【敌方回合】让 AI 出手。
+[harness] pid 166036 跳过: unexpected error while attaching to process with pid 166036 (RtlCreateUserThread returned 0xc000010a)
+[harness] pid 68248 跳过: unexpected error while attaching to process with pid 68248 (RtlCreateUserThread returned 0xc000010a)
+
+=== HIT atkorch (off=4435228) ===
+  ecx=004b340c edx=00000000 eax=00000000 esi=0097ca60 edi=004817e0 esp=006cfe34
+  stack[esp..+0x1c]: 0044eb24 004b3d08 00000000 004b5f23 006cfe37 00449e01 00000073 006cfe09
+  backtrace: 0x44eb24 -> 0x449e01 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) ===
+  ecx=004b340c edx=00000000 eax=00000004 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a7f3 004b3412 00000004 00000008 000000ff 000000ff 00000001 004b340c
+  backtrace: 0x43a7f3 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x449e01 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615
+
+=== HIT atkcore (off=4424456) ===
+  ecx=004b340c edx=00000002 eax=0a423904 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a832 004b3412 0a423904 00000004 000000ff 000000ff 00000001 004b340c
+  backtrace: 0x43a832 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x449e01 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615
