@@ -1,0 +1,310 @@
+[harness] 持久守护启动, 等待游戏 ... (log -> C:\Users\Ning\Desktop\ccz-resource-site\tools\reverse\ai_trace.log)
+[init] base=0x400000 size=843776 arch=ia32
+[hooked] atkcore @ 0x438308
+[hooked] atkorch @ 0x43ad1c
+[hooked] atkexec @ 0x44e851
+[harness] attached pid 611884, 钩子已挂。请走到【敌方回合】让 AI 出手。
+[harness] pid 166036 跳过: unexpected error while attaching to process with pid 166036 (RtlCreateUserThread returned 0xc000010a)
+[harness] pid 68248 跳过: unexpected error while attaching to process with pid 68248 (RtlCreateUserThread returned 0xc000010a)
+
+=== HIT atkexec (off=4515921) mode=7143036 ===
+  ecx=004b3d08 edx=00000000 eax=004b3d08 esi=0097ca60 edi=004817e0 esp=006cfe58
+  stack[esp..+0x1c]: 0044eebf 004b3d08 ffffff23 006cfe7c 0044eff6 00000000 004b3d08 0044a83b
+  backtrace: 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkorch (off=4435228) mode=4141091 ===
+  ecx=004b3214 edx=00000000 eax=409d0d11 esi=0097ca60 edi=004817e0 esp=006cfe34
+  stack[esp..+0x1c]: 0044eb24 004b3d08 00000000 003f3023 00000029 004b3d01 004b3d73 00000200
+  backtrace: 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=4 ===
+  ecx=004b3214 edx=00000000 eax=00000002 esi=0097ca60 edi=004817e0 esp=006cfdf8
+  stack[esp..+0x1c]: 0043b346 004b321a 00000000 00000004 000000ff 000000ff 00000001 00000002
+  backtrace: 0x43b346 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkorch (off=4435228) mode=4141091 ===
+  ecx=004b325c edx=000005c8 eax=00000000 esi=0097ca60 edi=004817e0 esp=006cfe34
+  stack[esp..+0x1c]: 0044eb24 004b3d08 00000000 003f3023 0000002b 004b3d01 004b3d73 00000201
+  backtrace: 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=4 ===
+  ecx=004b325c edx=00000000 eax=00000002 esi=0097ca60 edi=004817e0 esp=006cfdf8
+  stack[esp..+0x1c]: 0043b346 004b3262 00000000 00000004 000000ff 000000ff 00000001 00000002
+  backtrace: 0x43b346 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkorch (off=4435228) mode=4141091 ===
+  ecx=004b3280 edx=000005c8 eax=00000000 esi=0097ca60 edi=004817e0 esp=006cfe34
+  stack[esp..+0x1c]: 0044eb24 004b3d08 00000000 003f3023 0000002c 004b3d01 004b3d73 00000202
+  backtrace: 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b3280 edx=00000000 eax=00000004 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a7f3 004b3286 00000004 00000008 000000ff 000000ff 00000001 004b3280
+  backtrace: 0x43a7f3 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b3280 arg1=004b3286 arg2=00000004
+      actor[0x40]: None
+  [名册快照] i: HP MP force
+     # 0: HP= 352 MP= 80 force=  2  bytes=None
+     # 1: HP= 361 MP= 61 force= 11  bytes=None
+     # 2: HP= 323 MP= 62 force= 11  bytes=None
+     # 3: HP= 297 MP= 50 force= 11  bytes=None
+     # 4: HP= 272 MP= 42 force= 11  bytes=None
+     # 5: HP= 135 MP= 21 force=  9  bytes=None
+     # 6: HP= 230 MP= 42 force= 13  bytes=None
+     # 7: HP= 217 MP= 39 force= 13  bytes=None
+     # 8: HP= 231 MP= 47 force= 13  bytes=None
+     # 9: HP= 366 MP= 52 force=  5  bytes=None
+     #10: HP= 268 MP= 40 force=  4  bytes=None
+     #11: HP= 396 MP= 64 force=  5  bytes=None
+     #12: HP= 146 MP= 19 force=  3  bytes=None
+     #13: HP= 155 MP= 24 force=  6  bytes=None
+     #14: HP= 272 MP= 58 force=  8  bytes=None
+     #15: HP= 369 MP= 71 force= 23  bytes=None
+     #16: HP= 262 MP= 63 force= 20  bytes=None
+     #17: HP= 228 MP= 82 force= 38  bytes=None
+     #18: HP= 303 MP= 75 force= 17  bytes=None
+     #19: HP= 335 MP=142 force= 35  bytes=None
+     #20: HP= 280 MP=133 force= 26  bytes=None
+     #21: HP= 239 MP=117 force= 26  bytes=None
+     #22: HP= 218 MP=138 force= 32  bytes=None
+     #23: HP= 172 MP= 96 force= 31  bytes=None
+     #24: HP= 238 MP=154 force= 29  bytes=None
+     #25: HP= 237 MP=153 force= 29  bytes=None
+     #26: HP= 230 MP= 36 force= 10  bytes=None
+     #27: HP= 240 MP= 38 force= 10  bytes=None
+     #28: HP= 250 MP= 40 force= 11  bytes=None
+     #29: HP= 214 MP= 41 force=  8  bytes=None
+     #30: HP= 145 MP= 19 force= 12  bytes=None
+     #31: HP= 140 MP= 18 force=  9  bytes=None
+     #32: HP= 260 MP= 62 force=  2  bytes=None
+     #33: HP= 280 MP= 46 force= 11  bytes=None
+     #34: HP= 325 MP= 55 force= 11  bytes=None
+     #35: HP= 221 MP=201 force= 45  bytes=None
+     #36: HP= 325 MP= 55 force= 14  bytes=None
+     #37: HP= 325 MP= 55 force= 11  bytes=None
+     #38: HP= 200 MP=130 force= 29  bytes=None
+     #39: HP= 200 MP=130 force= 29  bytes=None
+     #40: HP= 250 MP= 50 force=  8  bytes=None
+     #41: HP= 250 MP= 40 force= 14  bytes=None
+     #42: HP= 250 MP= 40 force= 14  bytes=None
+     #43: HP= 250 MP= 50 force=  8  bytes=None
+     #44: HP= 270 MP= 54 force= 23  bytes=None
+     #45: HP= 356 MP= 51 force=  5  bytes=None
+     #46: HP= 280 MP= 46 force= 11  bytes=None
+     #47: HP= 280 MP= 56 force= 23  bytes=None
+     #48: HP= 255 MP= 41 force= 11  bytes=None
+     #49: HP= 258 MP=124 force= 26  bytes=None
+     #50: HP= 209 MP=126 force= 32  bytes=None
+     #51: HP= 314 MP= 44 force=  5  bytes=None
+     #52: HP= 100 MP= 10 force=  9  bytes=None
+     #53: HP= 280 MP= 46 force= 11  bytes=None
+     #54: HP= 100 MP= 10 force=  9  bytes=None
+     #55: HP= 254 MP=122 force= 26  bytes=None
+     #56: HP= 203 MP=132 force= 29  bytes=None
+     #57: HP= 380 MP= 50 force= 39  bytes=None
+     #58: HP= 380 MP= 50 force= 39  bytes=None
+     #59: HP= 250 MP= 50 force=  8  bytes=None
+  [M8-返回] eax=000000ff 选中目标(低字节)=255  (无目标)
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b3280 edx=004b3286 eax=000000ff esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a859 004b3286 000000ff 00000008 000000ff 000000ff 00000001 004b3280
+  backtrace: 0x43a859 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b3280 arg1=004b3286 arg2=000000ff
+      actor[0x40]: None
+  [M8-返回] eax=0a423900 选中目标(低字节)=0  (目标#0)
+
+=== HIT atkcore (off=4424456) mode=2 ===
+  ecx=004b3280 edx=004b3223 eax=006cfdfc esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a8b4 006cfdfc 000000ff 00000002 004b3223 004b2c13 00000001 004b3280
+  backtrace: 0x43a8b4 -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=2 ===
+  ecx=004b3280 edx=006cfdfc eax=004b3280 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a8e1 006cfdfc 000000ff 00000002 004b3223 00000013 00000000 004b3280
+  backtrace: 0x43a8e1 -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=4 ===
+  ecx=004b3280 edx=004b3286 eax=0a4dabd8 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a93d 004b3286 00000004 00000004 000000ff 000000ff 00000001 004b3280
+  backtrace: 0x43a93d -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkorch (off=4435228) mode=4141091 ===
+  ecx=004b32a4 edx=000005c8 eax=00000000 esi=0097ca60 edi=004817e0 esp=006cfe34
+  stack[esp..+0x1c]: 0044eb24 004b3d08 00000000 003f3023 0000002d 004b3d01 004b3d73 00000203
+  backtrace: 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b32a4 edx=00000000 eax=00000004 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a7f3 004b32aa 00000004 00000008 000000ff 000000ff 00000001 004b32a4
+  backtrace: 0x43a7f3 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b32a4 arg1=004b32aa arg2=00000004
+      actor[0x40]: None
+  [M8-返回] eax=000000ff 选中目标(低字节)=255  (无目标)
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b32a4 edx=004b32aa eax=000000ff esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a859 004b32aa 000000ff 00000008 000000ff 000000ff 00000001 004b32a4
+  backtrace: 0x43a859 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b32a4 arg1=004b32aa arg2=000000ff
+      actor[0x40]: None
+  [M8-返回] eax=0a423904 选中目标(低字节)=4  (目标#4)
+
+=== HIT atkcore (off=4424456) mode=2 ===
+  ecx=004b32a4 edx=004b3224 eax=006cfdfc esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a8b4 006cfdfc 000000ff 00000002 004b3224 004b2c12 00000001 004b32a4
+  backtrace: 0x43a8b4 -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=2 ===
+  ecx=004b32a4 edx=006cfdfc eax=004b32a4 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a8e1 006cfdfc 000000ff 00000002 004b3224 00000012 00000000 004b32a4
+  backtrace: 0x43a8e1 -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=4 ===
+  ecx=004b32a4 edx=004b32aa eax=0a4dabd8 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a93d 004b32aa 00000004 00000004 000000ff 000000ff 00000001 004b32a4
+  backtrace: 0x43a93d -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkorch (off=4435228) mode=4141091 ===
+  ecx=004b32c8 edx=000005c8 eax=00000000 esi=0097ca60 edi=004817e0 esp=006cfe34
+  stack[esp..+0x1c]: 0044eb24 004b3d08 00000000 003f3023 0000002e 004b3d01 004b3d73 00000204
+  backtrace: 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b32c8 edx=00000000 eax=00000004 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a7f3 004b32ce 00000004 00000008 000000ff 000000ff 00000001 004b32c8
+  backtrace: 0x43a7f3 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b32c8 arg1=004b32ce arg2=00000004
+      actor[0x40]: None
+  [M8-返回] eax=000000ff 选中目标(低字节)=255  (无目标)
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b32c8 edx=004b32ce eax=000000ff esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a859 004b32ce 000000ff 00000008 000000ff 000000ff 00000001 004b32c8
+  backtrace: 0x43a859 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b32c8 arg1=004b32ce arg2=000000ff
+      actor[0x40]: None
+  [M8-返回] eax=0a423905 选中目标(低字节)=5  (目标#5)
+
+=== HIT atkcore (off=4424456) mode=2 ===
+  ecx=004b32c8 edx=004b3224 eax=006cfdfc esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a8b4 006cfdfc 000000ff 00000002 004b3224 004b2d14 00000001 004b32c8
+  backtrace: 0x43a8b4 -> 0x43141f -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=2 ===
+  ecx=004b32c8 edx=006cfdfc eax=004b32c8 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a8e1 006cfdfc 000000ff 00000002 004b3224 00000014 00000000 004b32c8
+  backtrace: 0x43a8e1 -> 0x43141f -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=4 ===
+  ecx=004b32c8 edx=004b32ce eax=0a4dabd8 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a93d 004b32ce 00000004 00000004 000000ff 000000ff 00000001 004b32c8
+  backtrace: 0x43a93d -> 0x43141f -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkorch (off=4435228) mode=4141091 ===
+  ecx=004b32ec edx=000005c8 eax=00000000 esi=0097ca60 edi=004817e0 esp=006cfe34
+  stack[esp..+0x1c]: 0044eb24 004b3d08 00000000 003f3023 0000002f 004b3d01 004b3d73 00000205
+  backtrace: 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b32ec edx=00000000 eax=00000004 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a7f3 004b32f2 00000004 00000008 000000ff 000000ff 00000001 004b32ec
+  backtrace: 0x43a7f3 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b32ec arg1=004b32f2 arg2=00000004
+      actor[0x40]: None
+  [M8-返回] eax=000000ff 选中目标(低字节)=255  (无目标)
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b32ec edx=004b32f2 eax=000000ff esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a859 004b32f2 000000ff 00000008 000000ff 000000ff 00000001 004b32ec
+  backtrace: 0x43a859 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b32ec arg1=004b32f2 arg2=000000ff
+      actor[0x40]: None
+  [M8-返回] eax=0a423900 选中目标(低字节)=0  (目标#0)
+
+=== HIT atkcore (off=4424456) mode=2 ===
+  ecx=004b32ec edx=004b3225 eax=006cfdfc esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a8b4 006cfdfc 000000ff 00000002 004b3225 004b2c13 00000001 004b32ec
+  backtrace: 0x43a8b4 -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=2 ===
+  ecx=004b32ec edx=006cfdfc eax=004b32ec esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a8e1 006cfdfc 000000ff 00000002 004b3225 00000013 00000000 004b32ec
+  backtrace: 0x43a8e1 -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=4 ===
+  ecx=004b32ec edx=004b32f2 eax=0a4dabd8 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a93d 004b32f2 00000004 00000004 000000ff 000000ff 00000001 004b32ec
+  backtrace: 0x43a93d -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkorch (off=4435228) mode=4141091 ===
+  ecx=004b33a0 edx=000005c8 eax=00000000 esi=0097ca60 edi=004817e0 esp=006cfe34
+  stack[esp..+0x1c]: 0044eb24 004b3d08 00000000 003f3023 00000034 004b3d01 004b3d73 00000206
+  backtrace: 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b33a0 edx=00000000 eax=00000004 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a7f3 004b33a6 00000004 00000008 000000ff 000000ff 00000001 004b33a0
+  backtrace: 0x43a7f3 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b33a0 arg1=004b33a6 arg2=00000004
+      actor[0x40]: None
+  [M8-返回] eax=0a423902 选中目标(低字节)=2  (目标#2)
+
+=== HIT atkcore (off=4424456) mode=4 ===
+  ecx=004b33a0 edx=00000002 eax=0a423904 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a832 004b33a6 0a423904 00000004 000000ff 000000ff 00000001 004b33a0
+  backtrace: 0x43a832 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkorch (off=4435228) mode=4141091 ===
+  ecx=004b33c4 edx=000005c8 eax=00000000 esi=0097ca60 edi=004817e0 esp=006cfe34
+  stack[esp..+0x1c]: 0044eb24 004b3d08 00000000 003f3023 00000035 004b3d01 004b3d73 00000207
+  backtrace: 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b33c4 edx=00000000 eax=00000004 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a7f3 004b33ca 00000004 00000008 000000ff 000000ff 00000001 004b33c4
+  backtrace: 0x43a7f3 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b33c4 arg1=004b33ca arg2=00000004
+      actor[0x40]: None
+  [M8-返回] eax=0a423900 选中目标(低字节)=0  (目标#0)
+
+=== HIT atkcore (off=4424456) mode=4 ===
+  ecx=004b33c4 edx=00000000 eax=0a423904 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a832 004b33ca 0a423904 00000004 000000ff 000000ff 00000001 004b33c4
+  backtrace: 0x43a832 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkorch (off=4435228) mode=4141091 ===
+  ecx=004b33e8 edx=000005bd eax=00000000 esi=0097ca60 edi=004817e0 esp=006cfe34
+  stack[esp..+0x1c]: 0044eb24 004b3d08 00000000 003f3023 00000036 004b3d01 004b3d73 00000208
+  backtrace: 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b33e8 edx=00000000 eax=00000004 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a7f3 004b33ee 00000004 00000008 000000ff 000000ff 00000001 004b33e8
+  backtrace: 0x43a7f3 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b33e8 arg1=004b33ee arg2=00000004
+      actor[0x40]: None
+  [M8-返回] eax=0a423905 选中目标(低字节)=5  (目标#5)
+
+=== HIT atkcore (off=4424456) mode=4 ===
+  ecx=004b33e8 edx=00000005 eax=0a423904 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a832 004b33ee 0a423904 00000004 000000ff 000000ff 00000001 004b33e8
+  backtrace: 0x43a832 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkorch (off=4435228) mode=4141091 ===
+  ecx=004b340c edx=000005bd eax=00000000 esi=0097ca60 edi=004817e0 esp=006cfe34
+  stack[esp..+0x1c]: 0044eb24 004b3d08 00000000 003f3023 00000037 004b3d01 004b3d73 00000209
+  backtrace: 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+
+=== HIT atkcore (off=4424456) mode=8 ===
+  ecx=004b340c edx=00000000 eax=00000004 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a7f3 004b3412 00000004 00000008 000000ff 000000ff 00000001 004b340c
+  backtrace: 0x43a7f3 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f
+  [M8-选目标] 行动单位 ecx=004b340c arg1=004b3412 arg2=00000004
+      actor[0x40]: None
+  [M8-返回] eax=0a423900 选中目标(低字节)=0  (目标#0)
+
+=== HIT atkcore (off=4424456) mode=4 ===
+  ecx=004b340c edx=00000000 eax=0a423904 esi=0097ca60 edi=004817e0 esp=006cfddc
+  stack[esp..+0x1c]: 0043a832 004b3412 0a423904 00000004 000000ff 000000ff 00000001 004b340c
+  backtrace: 0x43a832 -> 0x43131c -> 0x43b325 -> 0x44eb24 -> 0x44eebf -> 0x44eff6 -> 0x44a83b -> 0x44f149 -> 0x42c323 -> 0x42c025 -> 0x42b952 -> 0x4755e1 -> 0x47c633 -> 0x47c615 -> 0x48191f

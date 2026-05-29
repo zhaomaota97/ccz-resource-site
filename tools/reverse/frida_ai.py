@@ -26,10 +26,26 @@ send({tag:'init', base: mod.base.toString(16), size: mod.size, arch: Process.arc
 
 var ANCHORS = ANCHORS_JSON;
 
-function hexd(p, n){
-  try { return Memory.readByteArray(p, n); } catch(e){ return null; }
+function hexs(p, n){  // 内存 -> hex 字符串
+  try { var b=new Uint8Array(Memory.readByteArray(p,n)); var s='';
+    for (var i=0;i<b.length;i++){ s+=('0'+b[i].toString(16)).slice(-2); } return s;
+  } catch(e){ return null; }
+}
+// 名册数组快照: 读各单位 HP(+0x1c,u16) / 兵种force(+0x2b) / 一些坐标候选字节
+function roster(n){
+  var out=[];
+  for (var i=0;i<n;i++){
+    var rec = UNIT_ARR.add(i*0x48);
+    try {
+      out.push({i:i, hp:rec.add(0x1c).readU16(), mp:rec.add(0x20).readU8()&0xff,
+                force:rec.add(0x2b).readU8()&0xff,
+                b: hexs(rec, 0x30)});  // 前0x30字节, 离线找坐标
+    } catch(e){ break; }
+  }
+  return out;
 }
 
+var rosterSent = false;
 Object.keys(ANCHORS).forEach(function(off){
   var name = ANCHORS[off];
   var addr = mod.base.add(parseInt(off) - BASE0);
@@ -38,22 +54,33 @@ Object.keys(ANCHORS).forEach(function(off){
       onEnter: function(args){
         var sp = this.context.esp;
         var ctx = this.context;
-        // 栈上前 8 个 dword (返回地址 + 参数)
         var stack = [];
         for (var i=0;i<8;i++){ try{ stack.push(sp.add(i*4).readU32()>>>0); }catch(e){ stack.push(0);} }
-        // FUZZY 回溯(无符号目标), 转成模块相对偏移
         var bt = [];
         try {
           Thread.backtrace(ctx, Backtracer.FUZZY).slice(0,16).forEach(function(a){
             var rel = a.sub(mod.base);
-            // 只保留落在主模块内的(0..size)
             if (rel.compare(ptr(mod.size)) < 0) bt.push('0x'+(parseInt(rel.toString(16),16)+BASE0).toString(16));
           });
         } catch(e){}
-        send({tag:'hit', fn:name, off:off,
+        // mode = arg3 = [esp+0x0c]
+        var mode = stack[3];
+        this.is_m8 = (name === 'atkcore' && mode === 8);
+        send({tag:'hit', fn:name, off:off, mode:mode,
               ecx: ctx.ecx>>>0, edx: ctx.edx>>>0, eax: ctx.eax>>>0,
               esi: ctx.esi>>>0, edi: ctx.edi>>>0, esp: sp>>>0,
               stack: stack, bt: bt});
+        if (this.is_m8){
+          // 行动单位记录(ecx, 战斗结构 0x40 字节) + 名册快照(首次)
+          send({tag:'m8enter', ecx: ctx.ecx>>>0, actor: hexs(ptr(ctx.ecx>>>0), 0x40),
+                arg1: stack[1], arg2: stack[2]});
+          if (!rosterSent){ rosterSent = true; send({tag:'roster', units: roster(60)}); }
+        }
+      },
+      onLeave: function(ret){
+        if (this.is_m8){
+          send({tag:'m8ret', eax: ret.toInt32()>>>0, low: ret.toInt32() & 0xff});
+        }
       }
     });
     send({tag:'hooked', fn:name, at: addr.toString(16)});
@@ -84,10 +111,20 @@ def on_message(msg, data, fh=None):
         log(f"[hookfail] {p['fn']}: {p['err']}", fh)
     elif t == 'hit':
         st = ' '.join(f'{x:08x}' for x in p['stack'])
-        log(f"\n=== HIT {p['fn']} (off={p['off']}) ===", fh)
+        log(f"\n=== HIT {p['fn']} (off={p['off']}) mode={p.get('mode')} ===", fh)
         log(f"  ecx={p['ecx']:08x} edx={p['edx']:08x} eax={p['eax']:08x} esi={p['esi']:08x} edi={p['edi']:08x} esp={p['esp']:08x}", fh)
         log(f"  stack[esp..+0x1c]: {st}", fh)
         log(f"  backtrace: {' -> '.join(p['bt'])}", fh)
+    elif t == 'm8enter':
+        log(f"  [M8-选目标] 行动单位 ecx={p['ecx']:08x} arg1={p['arg1']:08x} arg2={p['arg2']:08x}", fh)
+        log(f"      actor[0x40]: {p['actor']}", fh)
+    elif t == 'm8ret':
+        log(f"  [M8-返回] eax={p['eax']:08x} 选中目标(低字节)={p['low']}  ({'无目标' if p['low']==255 else '目标#'+str(p['low'])})", fh)
+    elif t == 'roster':
+        log("  [名册快照] i: HP MP force", fh)
+        for u in p['units']:
+            if u['hp'] or u['force']:
+                log(f"     #{u['i']:>2}: HP={u['hp']:>4} MP={u['mp']:>3} force={u['force']:>3}  bytes={u['b']}", fh)
 
 def attach_pid(pid):
     dev = frida.get_local_device()
