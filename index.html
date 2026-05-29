@@ -844,7 +844,7 @@ createApp({
         if (g.dir==='face' && fmap[num]) { label=fmap[num].join('/'); named=true; }
         else if (g.dir==='pmapobj' && pmap[num]) { label=pmap[num].join('/'); named=true; }
         else if (g.dir==='item') { const it=items.find(x=>x.icon===num); if(it){label=it.name;named=true;} }
-        else if (g.dir==='magic_icon') { const m=magics.find(x=>x.icon+100===num); if(m){label=m.name;named=true;} }
+        else if (g.dir==='magic_icon') { const m=magics.find(x=>x.icon*2+100===num); if(m){label=m.name;named=true;} }
         else if (g.dir==='unit_mov'||g.dir==='unit_atk'||g.dir==='unit_spc') { const o=this.spriteOwners[num]; if(o&&o.label){ label='#'+num+' '+o.label.replace(/^(武将|兵种): /,''); named=true; } }
         else label='#'+label;
         return {file:fn, label, named};
@@ -1117,7 +1117,8 @@ function unitBSpriteNum(uid){ const m=window._spriteMap; if(!m||!m.units)return 
 function unitBSpriteSrc(uid){ const n=unitBSpriteNum(uid); return n==null?'':`assets/images/unit_mov/${pad(n)}.png`; }
 function forceBSpriteNum(fid){ const m=window._spriteMap; if(!m||!m.forceTable)return null; const K=m.forceTable[fid]; return (K==null)?null:(K<34?K*3:K+68); }
 function forceBSpriteSrc(fid){ const n=forceBSpriteNum(fid); return n==null?'':`assets/images/unit_mov/${pad(n)}.png`; }
-function magicIconSrc(i){ return `assets/images/magic_icon/${pad(i+100)}.png`; }
+// 图标成对存储(62文件=31对, 100..161); icon字段是逻辑序号, 实际图标=icon*2+100(首帧)
+function magicIconSrc(i){ return `assets/images/magic_icon/${pad(i*2+100)}.png`; }
 function hitareaSrc(i){ return `assets/images/hitarea/${pad(i)}.png`; }
 function effareaSrc(i){ return `assets/images/effarea/${pad(i)}.png`; }
 function unitName(id){ return (window._D?.units||[]).find(u=>u.id===id)?.name || '#'+id; }
