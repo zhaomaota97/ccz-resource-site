@@ -855,7 +855,7 @@ createApp({
         else if (g.dir==='item') { const it=items.find(x=>x.icon===num); if(it){label=it.name;named=true;} }
         else if (g.dir==='magic_icon') { const m=magics.find(x=>num>=100 && Math.floor((num-100)/2)===x.icon); if(m){label=m.name+(num%2? ' (大)':' (小)');named=true;} }
         else if (g.dir==='unit_mov'||g.dir==='unit_atk'||g.dir==='unit_spc') { const o=this.spriteOwners[num]; if(o&&o.label){ label='#'+num+' '+o.label.replace(/^(武将|兵种): /,''); named=true; } }
-        else if (g.dir==='cmdicon') { const cm={100:'攻击',101:'策略',102:'豆(回血)',103:'道具'}; if(cm[num]){label=cm[num];named=true;} }
+        else if (g.dir==='cmdicon') { const cm={100:'攻击(剑)',101:'策略(羽)',102:'道具(豆)',103:'待命(靴)'}; if(cm[num]){label=cm[num];named=true;} }
         else label='#'+label;
         return {file:fn, label, named};
       });
