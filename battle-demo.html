@@ -546,12 +546,17 @@ const magicTargetsInRange = (caster)=>{
 
 // ---------- main loop ----------
 let lastTs=0;
-function frame(ts){ const dt=Math.min(50, ts-lastTs||16); lastTs=ts; update(dt); draw(); requestAnimationFrame(frame); }
+let _errLogged=false;
+function frame(ts){ const dt=Math.min(50, ts-lastTs||16); lastTs=ts;
+  try{ update(dt); draw(); }
+  catch(e){ if(!_errLogged){ _errLogged=true; try{ log('[ERR] '+e.message,'crit'); }catch(_){} console.error(e); } }
+  requestAnimationFrame(frame); }   // 出错也继续循环, 不让整局冻结
 
 function update(dt){
   if (state.mode==='moving'){
+    const u = state.mover, step = state.path && state.path[state.walkIdx];
+    if (!u || !step){ state.mode='idle'; return; }   // 防御: 无效路径不再崩溃
     state.walkTimer += dt;
-    const u = state.mover, step = state.path[state.walkIdx];
     const sx=u.tile.x*TILE, sy=u.tile.y*TILE, txp=step.x*TILE, typ=step.y*TILE;
     const t = Math.min(1, state.walkTimer/MOVE_TILE_MS);
     u.px = sx+(txp-sx)*t; u.py = sy+(typ-sy)*t;
@@ -564,6 +569,7 @@ function update(dt){
       u.tile.x=step.x; u.tile.y=step.y; u.px=txp; u.py=typ; state.walkTimer=0; state.walkIdx++;
       if (state.walkIdx>=state.path.length){
         u.anim={kind:'idle',t:0,frame:0};
+        state.mode='idle';   // 先离开 moving, 防止下一帧越界(onArrive 若需要会再设模式)
         const cb=state.onArrive; state.onArrive=null; if (cb) cb();
       }
     }
